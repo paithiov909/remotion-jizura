@@ -28,10 +28,11 @@ AE/CEP連携は対象外。2026-10-04にパッケージをルートへ移し、�
 
 ## リポジトリ整理（2026-10-04）
 
-ルート化・旧版保持・パス更新・単一lockfile・CI更新の実装とローカル検証は完了。
+ルート化・旧版保持・パス更新・単一lockfile・CI更新とprivate GitHub公開は完了。
 10case/77 PNGの変更前後一致、実Player/Studio・外部tarball利用を確認した。
-[整理・検証記録](REPOSITORY-MIGRATION.md)を参照。新しいprivate GitHub移行は
-`main` の履歴を維持し、旧JIZURAリポジトリを変更しない形で行う。
+[整理・検証記録](REPOSITORY-MIGRATION.md)を参照。
+[paithiov909/remotion-jizura](https://github.com/paithiov909/remotion-jizura) はprivate・既定 `main`。
+履歴を維持し、GitHubからの新規cloneとCIも通過した。旧JIZURAリポジトリは変更していない。
 
 ## 各スレッドの作業入口
 

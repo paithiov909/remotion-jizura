@@ -100,8 +100,32 @@ layout without changing the discovery API shape or effect behavior.
 
 ## Git and publication
 
-Preserve `remotion` ancestry, rename the reorganized branch to `main`, and publish
-only that branch to new private `paithiov909/remotion-jizura`. Preserve the former
-local `main` as `archive/jizura-main`; preserve the former remote as `legacy-origin`.
+Published to [paithiov909/remotion-jizura](https://github.com/paithiov909/remotion-jizura)
+on 2026-10-04. Visibility is **private**, the default branch is **main**, and
+`refs/heads/main` is the only published branch.
+
+The [layout implementation commit](https://github.com/paithiov909/remotion-jizura/commit/d5fbfb8fee1eda96a9dc88a35a5ec664908ca985)
+retains the original `remotion` ancestry. The former local `main` is retained as
+`archive/jizura-main` at `8da975fb362d966b065217618aedafd5a35a39e0`. `legacy-origin`
+points at the original JIZURA repository; `origin` points at the new repository.
+The original GitHub `remotion` ref remains
+`ae26b8fd678c10856517aef92599868b3a6a9e16`.
+
+A fresh clone from the private GitHub repository confirmed the root manifest,
+retained legacy sources and absence of inherited dependencies/build artifacts.
+`npm ci --no-audit --no-fund --prefer-offline` and `npm run check` both passed,
+including all 64 Node contracts. The clone HEAD matched the layout commit above.
+
+Push-triggered GitHub CI passed for the implementation commit:
+[package/retained-source checks](https://github.com/paithiov909/remotion-jizura/actions/runs/37174999437)
+and [i18n checks](https://github.com/paithiov909/remotion-jizura/actions/runs/37174999397).
+Redundant manual dispatches were canceled once those automatic runs were confirmed.
+This publication-record update changes documentation only and skips another CI run.
+
+The first HTTPS push was rejected because the existing OAuth token lacked
+`workflow` scope. User-completed GitHub device authentication added that scope,
+after which the same implementation commit was pushed successfully. Existing
+SSH authentication was checked but was unavailable; no SSH keys were changed.
+
 No history rewrite, mirror push, force push, release, npm publish or mutation of
-the original GitHub repository is part of the migration.
+the original GitHub repository was performed.
