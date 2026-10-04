@@ -119,7 +119,8 @@ including all 64 Node contracts. The clone HEAD matched the layout commit above.
 Push-triggered GitHub CI passed for the implementation commit:
 [package/retained-source checks](https://github.com/paithiov909/remotion-jizura/actions/runs/37174999437)
 and [i18n checks](https://github.com/paithiov909/remotion-jizura/actions/runs/37174999397).
-Redundant manual dispatches were canceled once those automatic runs were confirmed.
+The redundant manual package-check run was canceled once the automatic runs
+were confirmed; the manual i18n run had already finished.
 This publication-record update changes documentation only and skips another CI run.
 
 The first HTTPS push was rejected because the existing OAuth token lacked
