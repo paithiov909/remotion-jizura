@@ -5,9 +5,9 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[root README](../../README.md)、[作業一覧](README.md)、
+- [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、08〜13の結果。
-- [API](API.md)、[package README](../../remotion-jizura/README.md)、
+- [API](API.md)、[package README](../../README.md)、
   08の比較例、09の構成確認、10の実動接続、11のcatalog、12の検証手順、13の新effect例。
 
 ## 目的・成果物
@@ -61,7 +61,7 @@ AIにも人間にも分かる利用手順と、実際の操作・描画で確認
 
 ### 実装・決定と変更ファイル
 
-- `remotion-jizura/examples/review-loop/model.tsx`：4Cut、24fps、288frame/12秒の固定入力、
+- `examples/review-loop/model.tsx`：4Cut、24fps、288frame/12秒の固定入力、
   brief、実catalog検索結果と選定理由、独立3修正と累積revised。時間・Cut/effect seed・
   font identity・style・全paramsを保存する。ラベルは開発例専用、公開Cut IDではない。
   組み込み宣言はscalar JSON、caller wave/ruleはimport済みfactoryへscalar設定を戻す。
@@ -92,25 +92,25 @@ AIにも人間にも分かる利用手順と、実際の操作・描画で確認
 ### 実行command・検証結果
 
 すべてrepo rootから。Chrome/render/buildは重ねず、render concurrency1を明示した。
-新commandは`node remotion-jizura/tests/loop-validation.mjs`（任意`--ui-only`）と
-`JIZURA_STUDIO_URL=http://localhost:3114 node remotion-jizura/tests/loop-studio.mjs`。
+新commandは`node tests/loop-validation.mjs`（任意`--ui-only`）と
+`JIZURA_STUDIO_URL=http://localhost:3114 node tests/loop-studio.mjs`。
 前提font/Chrome/ffmpeg、JSONによる往復、CLI render手順は
-[例README](../../remotion-jizura/examples/review-loop/README.md)へまとめた。
+[例README](../../examples/review-loop/README.md)へまとめた。
 
 | command | 実測結果・証拠の範囲 |
 | --- | --- |
 | `npm run check:remotion` | 最終strict TS/TSX、ESM/d.ts build、64/64 Node契約成功。font Node契約はmock。新しい例も型検査対象 |
-| `node remotion-jizura/tests/loop-validation.mjs` | 5案×20frameの100 Player/export PNGがraw差0。独立3修正の有意差と別Cutの固定、measured snapshotの対応、累積button、before/after、storage/JSON、復元/逆seek、StrictMode再mount、arrival/finale loop成功。不正入力5種を拒否。run-JaUVoL |
+| `node tests/loop-validation.mjs` | 5案×20frameの100 Player/export PNGがraw差0。独立3修正の有意差と別Cutの固定、measured snapshotの対応、累積button、before/after、storage/JSON、復元/逆seek、StrictMode再mount、arrival/finale loop成功。不正入力5種を拒否。run-JaUVoL |
 | 同commandの動画/代表例 | original/revised各288frame・12秒のH264動画、concurrency1、ffprobe/全decode、各6代表frameの平均channel差最大1.331854。1080p/縦長各2案×4frameの16代表PNGと16再exportを採取。縦長8件はpreview/export/再export raw差0、1080p8件の差は下記へ保存 |
 | 同commandのfont試験 | 600msの遅延font、cold/preloadedのframe/準備観測、元/解決URL付きmissing font失敗、caller所有Faceのunmount/StrictMode cleanup成功。最終Face0 |
-| `npm run studio:remotion -- --port=3114 --no-open --public-dir=../dist/remotion/stage04/assets` / `JIZURA_STUDIO_URL=http://localhost:3114 node remotion-jizura/tests/loop-studio.mjs` | 実save backendでoriginal→arrival-slower→rise-center→finale-window→revised→originalをsourceへ保存、full reload後frame84/180/240の18PNG raw差0。各保存sourceからfresh bundle/defaultPropsでframe240の6PNGも差0。sourceを完全復元、今回のStudioは停止済み。UI Save-button手操作とは別 |
-| `node remotion-jizura/tests/port-validation.mjs --case=center,combined,custom,image-combined,mixed,slideLeft,shrink,jitter,brackets --stills-only --output=dist/remotion/stage14/ports` | 段階12の9case、68代表PNG、53旧source参考比較raw差0、順/逆seek/cache/StrictMode/edit/restore/clear/parameter/negative gate成功。combined33frameのconcurrency1/2 raw差0。画像caseの6sampleにおけるCanvas→screenshot丸めは既存取得経路条件で判定。run-06HxrM。動画は省略 |
-| `npm exec --workspace remotion-jizura -- vite build --config examples/player/vite.config.mjs --outDir ../../../dist/remotion/stage14/player` | 新routeを含むproduction bundle成功。生成font/bundleはignored dist |
+| `npm run studio:remotion -- --port=3114 --no-open --public-dir=artifacts/remotion/stage04/assets` / `JIZURA_STUDIO_URL=http://localhost:3114 node tests/loop-studio.mjs` | 実save backendでoriginal→arrival-slower→rise-center→finale-window→revised→originalをsourceへ保存、full reload後frame84/180/240の18PNG raw差0。各保存sourceからfresh bundle/defaultPropsでframe240の6PNGも差0。sourceを完全復元、今回のStudioは停止済み。UI Save-button手操作とは別 |
+| `node tests/port-validation.mjs --case=center,combined,custom,image-combined,mixed,slideLeft,shrink,jitter,brackets --stills-only --output=artifacts/remotion/stage14/ports` | 段階12の9case、68代表PNG、53旧source参考比較raw差0、順/逆seek/cache/StrictMode/edit/restore/clear/parameter/negative gate成功。combined33frameのconcurrency1/2 raw差0。画像caseの6sampleにおけるCanvas→screenshot丸めは既存取得経路条件で判定。run-06HxrM。動画は省略 |
+| `npm exec -- vite build --config examples/player/vite.config.mjs --outDir ../../artifacts/remotion/stage14/player` | 新routeを含むproduction bundle成功。生成font/bundleはignored dist |
 | `npm run check` | 保持したroot型/i18n/engine/effect契約、4target build、出力/registry、日英AE object-model mock成功。Adobe/CEP実機の証拠ではない |
 | `npm run spike:build` / `npm run spike:test` | 保存spike build、Node VM/muxer/AE model mock成功。実機検証とは分ける |
 | `node --check`（loop-validation.mjs / loop-studio.mjs）、`python3 /tmp/jizura-stage14-doc-check.py`、`git diff --check` | 最終構文・ローカルリンク・変更/未追跡の空白を確認。結果は最終追記を参照 |
 
-主証拠はignored `dist/remotion/stage14/run-JaUVoL/`。入力/props file hash・解決props、
+主証拠はignored `artifacts/remotion/stage14/run-JaUVoL/`。入力/props file hash・解決props、
 measured snapshot、catalog選定結果・reviews、Player/export/restore/JSON PNG、動画/filmstrip、
 環境/font/source hash、操作・loop・font/performance JSON、Studio source保存/reload記録を保持する。
 生成物を採用済みbaselineにはしていない。font/OFLは既存stage04 assetsを使う。
@@ -190,11 +190,11 @@ resolveSceneを使うcaller側sidecarで、Cut.fx指定を新設していない�
 HTML-in-Canvas flag、software WebGL2 blurのswangle、nesting拒否の条件を守る。
 Studio literal displacementのnative保存backend・再読み込み・別renderは検証済み。
 amount等computed値のGUI保存全般やUI Saveボタン確認は未実施。
-[実例](../../remotion-jizura/examples/image-effects/README.md)と[10の結果](10-remotion-effects.md)を入口にする。
+[実例](../../examples/image-effects/README.md)と[10の結果](10-remotion-effects.md)を入口にする。
 
 ## 段階11の選択入口（2026-10-03）
 
-[実Player catalog](../../remotion-jizura/examples/catalog/README.md)は`/?catalog`で利用できる。
+[実Player catalog](../../examples/catalog/README.md)は`/?catalog`で利用できる。
 getEffectCatalog/searchEffectsのmetadataと用途3例から候補の理由・params・条件を確認し、
 08/09/10比較例へ移れる。caller定義/標準画像effectsはimportと実行境界を分け、
 検索entryをCut宣言として使わない。未移植候補は[EFFECT-CANDIDATES](EFFECT-CANDIDATES.md)の別report。
@@ -204,7 +204,7 @@ getEffectCatalog/searchEffectsのmetadataと用途3例から候補の理由・pa
 ## 段階13からの入口（2026-10-03）
 
 新5factory/型とparameterの確定契約は[API追補](API.md#段階13の明示effect追加2026-10-03)。
-[FirstEffectBatch](../../remotion-jizura/examples/batch/README.md)を`/?batch`/Studioで表示でき、
+[FirstEffectBatch](../../examples/batch/README.md)を`/?batch`/Studioで表示でき、
 `/?catalog`は新5件を含む17件、package catalogは13件。新5件は明示指定専用、
 既存自動候補/seedは変えない。組み込みの意味情報はfactory.metadataではなくcatalogから得る。
 

@@ -5,10 +5,10 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
+- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
 - [段階01](01-api-contract.md)の結果と[確定API](API.md)。
-- [ルートpackage.json](../../package.json)、[tsconfig.json](../../tsconfig.json)、
-  [.gitignore](../../.gitignore)、[既存BUILD.md](../v1x/BUILD.md)。
+- [ルートpackage.json](../../legacy/jizura/package.json)、[tsconfig.json](../../legacy/jizura/tsconfig.json)、
+  [.gitignore](../../.gitignore)、[既存BUILD.md](../../legacy/jizura/docs/v1x/BUILD.md)。
 
 ## 目的と成果物
 
@@ -20,7 +20,7 @@
 1. 共通計画の配置をもとに最小構成を作る。npm workspaceを第一候補として、
    単一ルートロックファイルで旧参照ビルドと共存させる。
 2. React・Remotionの採用バージョンを公式資料で確認し、peer dependencyと開発依存、
-   Remotion関連パッケージ間のバージョン整合を記録する。旧 `VERSION` は流用しない。
+   Remotion関連パッケージ間のバージョン整合を記録する。旧 `legacy/jizura/VERSION` は流用しない。
 3. TSXを扱う専用TS設定、公開entry・型・exports、ビルド出力を整える。
    旧TS設定の検査範囲を維持する。生成出力・動画・レポートの無視設定を追加する。
 4. Scene・Cutの最小外形と空のCompositionを作る。未実装機能を成功したように振る舞わせず、
@@ -55,7 +55,7 @@ font未使用ならフォント準備は不要。APIの全動作やfactory実eff
 ### 決定と実装範囲
 
 - npm workspace `remotion-jizura/` と単一ルート `package-lock.json` を採用。
-  新package versionは `0.1.0-alpha.0`。旧 `VERSION` は流用しない。
+  新package versionは `0.1.0-alpha.0`。旧 `legacy/jizura/VERSION` は流用しない。
 - npm registryで採用時の公開版を確認：React/React DOMと各型19.3.0、
   Remotion/CLIと推移的なRemotion関連packageは4.0.532。
   React・React DOM・Remotionはexact peer dependencyと開発依存を両方記載。
@@ -93,17 +93,17 @@ font未使用ならフォント準備は不要。APIの全動作やfactory実eff
 ### コマンドと実際の検証
 
 すべてrepo rootから実行。Node26.10.0、npm11.19.1、Chrome154.0.8037.97。
-採用依存と全コマンド・出力先は[パッケージREADME](../../remotion-jizura/README.md)にも記載。
+採用依存と全コマンド・出力先は[パッケージREADME](../../README.md)にも記載。
 
 | 実行 | 結果 |
 | --- | --- |
 | `npm ci --cache /tmp/jizura-remotion-npm-cache --fetch-retries=0 --fetch-timeout=15000` | clean install成功、269 package追加、audit脆弱性0。sandbox内ではesbuild実行EPERMのため通常環境で再実行 |
 | `npm run check:remotion` | 専用型検査、公開propsのcompile-only正例/不正例、build、5件のNode雛形契約テスト成功。最終再実行はsandboxのspawnSync EPERMを避け通常環境で実施 |
 | `npm run typecheck:remotion` | 最終source・example・consumer型検査成功。例の型解決はsrcへmappingして未buildのcloneでも検査可能 |
-| `npm pack --workspace remotion-jizura --dry-run --json --cache /tmp/jizura-remotion-npm-cache` | prepack build成功、19ファイル。dist JS/型、README、LICENSE、manifestのみ。examples/tests/source/依存/レポートなし |
+| `npm pack --dry-run --json --cache /tmp/jizura-remotion-npm-cache` | prepack build成功、19ファイル。dist JS/型、README、LICENSE、manifestのみ。examples/tests/source/依存/レポートなし |
 | `npm run studio:remotion -- --port=3102 --no-open` | 起動・bundle成功。headless Chromeで `/EmptyScene` の実Studio表示を取得し目視確認 |
 | `npm run build:remotion`（Studio起動中） | 再build・Studio再bundle成功。一時entry解決エラーなし、表示を再取得して確認 |
-| `node dist/remotion/studio-check.mjs` | 一時検証用（非公開/無視対象）。viewport1280×800、DPR2でもCanvas属性640×360、CSS100%、背景pixel `[22,50,79,255]`、画面エラーなし |
+| `node artifacts/remotion/studio-check.mjs` | 一時検証用（非公開/無視対象）。viewport1280×800、DPR2でもCanvas属性640×360、CSS100%、背景pixel `[22,50,79,255]`、画面エラーなし |
 | `npm run still:remotion -- --browser-executable=/usr/bin/google-chrome` | frame0 PNG実書き出し成功。ffmpeg raw RGBA確認で640×360全pixelがopaque #16324F |
 | `npm run render:remotion -- --browser-executable=/usr/bin/google-chrome` | H.264 MP4実書き出し成功。ffprobeで640×360、24fps、24frame、1秒、ffmpegで全decode成功 |
 | `npm run check` | 旧typecheck/i18n/engine/effects、4種build、syntax/output/effect catalog、日英AE mock成功 |
@@ -111,7 +111,7 @@ font未使用ならフォント準備は不要。APIの全動作やfactory実eff
 | package source import境界確認 | 相対importはpackage内、外部はReact/Remotionのみ。公開コードは移植元への参照なし |
 | 文書local link / `git diff --check` | Markdown13ファイル138リンク、欠落0。新規18ファイルも別途空白検査成功 |
 
-描画証拠（すべて無視対象）：`dist/remotion/studio.png`、`studio-result.json`、
+描画証拠（すべて無視対象）：`artifacts/remotion/studio.png`、`studio-result.json`、
 `still.png`、`empty.mp4`、`output-result.json`。
 pack一覧は `/tmp/jizura-stage02-pack.json`、旧検証logは
 `/tmp/jizura-stage02-reference-check.log`。生成物・依存はcommit対象外。

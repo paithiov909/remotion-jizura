@@ -5,12 +5,12 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[root README](../../README.md)、[作業一覧](README.md)、
+- [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、09〜12の結果。
-- [API](API.md)、[package README](../../remotion-jizura/README.md)、12で作成した追加/検証手順。
-- [旧layouts](../../effects/core/layouts.ts)、[旧animation](../../effects/core/animation.ts)、
-  [旧decor](../../effects/core/decor.ts)、対象ごとの`effects/packs/`、
-  [カタログfixture](../../tests/baseline/v1/registry.json)。
+- [API](API.md)、[package README](../../README.md)、12で作成した追加/検証手順。
+- [旧layouts](../../legacy/jizura/effects/core/layouts.ts)、[旧animation](../../legacy/jizura/effects/core/animation.ts)、
+  [旧decor](../../legacy/jizura/effects/core/decor.ts)、対象ごとの`legacy/jizura/effects/packs/`、
+  [カタログfixture](../../legacy/jizura/tests/baseline/v1/registry.json)。
 
 ## 目的・成果物
 
@@ -20,7 +20,7 @@
 ## 対象の確定表
 
 段階11で5件を確定した。詳細は[選定資料](EFFECT-CANDIDATES.md)と
-[注釈source](../../remotion-jizura/scripts/legacy-catalog-rules.mjs)。12の完了後にこの順序で着手する。
+[注釈source](../../scripts/legacy-catalog-rules.mjs)。12の完了後にこの順序で着手する。
 全5件を段階13で実装した。初期7件は新規移植数に含めない。対象の再選定は不要。
 
 | 順序 | 旧group/ID | 公開factory名 | 特徴・必要処理 | 主な確認 |
@@ -89,19 +89,19 @@ parameter名/型/範囲は13で実装・検証して確定する。vcolsは縦�
 新5件はautoSelect=false、既存CANDIDATES/順序/省略seed/生成parameterは維持した。
 受理IDを自動候補から分離し、新IDも独自定義によるshadowを拒否する。
 既定catalog13件、caller/標準例を含む一覧17件。`batch` routeの実Player/Studio Compositionと
-[公開利用例](../../remotion-jizura/examples/batch/README.md)へ接続した。
+[公開利用例](../../examples/batch/README.md)へ接続した。
 公開TextPlacement/GlyphTransformは拡張せず、mixedの内部glyph item/index/rotation、
 shrinkのitem再計測、motionのitem別seedを追加した。resolveScene/onInspectのshapeは維持する。
 
 ### 変更ファイル
 
-- 公開型/解決/情報：`remotion-jizura/src/types.ts`、`index.ts`、`catalog-types.ts`、`catalog.ts`、
-  `effects/declarations.ts`、新`effects/batch-schema.ts`、`core/scene-plan.ts`、`core/scripts.ts`。
+- 公開型/解決/情報：`src/types.ts`、`index.ts`、`catalog-types.ts`、`catalog.ts`、
+  `legacy/jizura/effects/declarations.ts`、新`legacy/jizura/effects/batch-schema.ts`、`core/scene-plan.ts`、`core/scripts.ts`。
 - 計測/描画：新`src/canvas/mixed.ts`、`geometry.ts`、`service.ts`、`effect-frame.ts`、
   `src/effects/motion.ts`、`math.ts`、`decor.ts`。
 - 例：新`examples/batch/FirstEffectBatch.tsx`/`README.md`、`StudioRoot.tsx`、`player/main.tsx`、
   `catalog/CatalogPlayer.tsx`/`media.mjs`/`README.md`。
-- inventory：`remotion-jizura/scripts/legacy-catalog-rules.mjs`/`inventory-legacy.mjs`。選定注釈へ実装/比較evidenceを追加、stage11の生成物を保つ任意outputを追加。
+- inventory：`scripts/legacy-catalog-rules.mjs`/`inventory-legacy.mjs`。選定注釈へ実装/比較evidenceを追加、stage11の生成物を保つ任意outputを追加。
 - tests：新`batch.test.mjs`/`batch-types.tsx`/`batch-gates.jsx`/`batch-consumer.mjs`、
   `port-cases.ts`/`port-model.tsx`/`port-entry.jsx`/`port-validation.mjs`、`effect-reference.jsx`、
   `catalog.test.mjs`/`catalog-validation.mjs`/`catalog-entry.jsx`/`catalog-browser.mjs`、
@@ -111,23 +111,23 @@ shrinkのitem再計測、motionのitem別seedを追加した。resolveScene/onIn
 ### 実行commandと証拠
 
 repo rootから順次実行し、重いbuild/Chromeを重ねない。Nodeのfont/metric stubと実Chromium・実tarballを分ける。
-新commandは`node remotion-jizura/tests/batch-consumer.mjs`。
-共通commandへ`--output=dist/remotion/stage13`を追加し、毎回新規runへ保存する。
+新commandは`node tests/batch-consumer.mjs`。
+共通commandへ`--output=artifacts/remotion/stage13`を追加し、毎回新規runへ保存する。
 
 | command | 実行結果・範囲 |
 | --- | --- |
 | `npm run check:remotion` | strict TS/TSX/ESM/d.ts build、64/64 Node契約成功。新5件のfactory/metadata範囲、shadow拒否、旧slide/jitter callback、item shrink/spacing、不変planを含む。Node metric/fontはstub/mock |
-| `node remotion-jizura/tests/port-validation.mjs --list` | 既存23＋新21、全44caseの選定理由を確認 |
-| `node remotion-jizura/tests/port-validation.mjs --case=mixed,mixed-nine,mixed-ten,mixed-sixteen,mixed-portrait,mixed-low,mixed-high,slideLeft,slide-single,slide-multiline,batch-one-frame,shrink,jitter,jitter-zero,jitter-quantized,brackets,brackets-low,brackets-high,batch,mixed-breathe-shrink --output=dist/remotion/stage13` | run-P58Sfwの20case/143代表PNG、全件Player/direct対export raw差0。edited20PNG/復元・逆seek・StrictMode再mount/cache再生成/不変plan、可視anchor/gap/Scene終了clear、Canvas状態/font/handle cleanup、stale propsの実PNG negative gate成功 |
+| `node tests/port-validation.mjs --list` | 既存23＋新21、全44caseの選定理由を確認 |
+| `node tests/port-validation.mjs --case=mixed,mixed-nine,mixed-ten,mixed-sixteen,mixed-portrait,mixed-low,mixed-high,slideLeft,slide-single,slide-multiline,batch-one-frame,shrink,jitter,jitter-zero,jitter-quantized,brackets,brackets-low,brackets-high,batch,mixed-breathe-shrink --output=artifacts/remotion/stage13` | run-P58Sfwの20case/143代表PNG、全件Player/direct対export raw差0。edited20PNG/復元・逆seek・StrictMode再mount/cache再生成/不変plan、可視anchor/gap/Scene終了clear、Canvas状態/font/handle cleanup、stale propsの実PNG negative gate成功 |
 | 同runの並列/動画/旧参考 | jitter-quantizedとbatchの各33frameをconcurrency1/2で比較しraw差0。7本32frame/約1.33秒動画をconcurrency1で生成しffprobe/全decode。旧source参考143比較のうち134件raw差0。brackets-low4sampleは最大1137pixel/255、high5sampleは最大3992pixel/223。新pad/strokeと旧固定18/2.2の意図した差であり、一般許容差やbaseline更新で隠さない |
-| `node remotion-jizura/tests/batch-consumer.mjs` | repo外/tmpへ実tarball install、workspace linkなし、公開型/deep import拒否/packed内部・peer imports170件、新例6案×5frameの30PNGをlocal Remotionとraw差0、旧LyricsDemo11PNG回帰。6本60frame/2.5秒動画とfilmstripをconcurrency1で生成し全decode。reportはstage13/batch-consumer-result.json |
-| `node remotion-jizura/tests/catalog-browser.mjs` | 最終17entryのmetadata/3用途query/名前・groupfilter/選択・seek、実Player17PNG対同条件の元例raw差0。14動画URLは生成fileとbyte一致。新例Player時間を60frameへ合わせた最終状態で再実行成功。stage13/catalog/catalog-result.jsonへ保存 |
-| `JIZURA_EFFECT_COMPARE_ONLY=1 node remotion-jizura/tests/effect-browser.mjs` | 既存7effectの283旧参照frame raw差0。seed0/差、量子化、逆seek/Sequence/StrictMode/複数Scene/再mount/cache/cleanup回帰。PNG/MP4 export部分は省略 |
-| `node remotion-jizura/tests/port-validation.mjs --case=center,pop,wipe,drift,breathe,kasumi,checker,combined,one-frame,quantized,custom,image-combined --stills-only --compare-to=/home/paithiov909/Documents/JIZURA/dist/remotion/stage12/run-TIYWRS --output=dist/remotion/stage13` | 既存12case/84PNGの過去run回帰が全件raw差0。preview対exportは81件raw差0、画像3件は既存取得丸め条件raw最大1/alpha差0/premultiplied差0。旧参考69sample差0、combined並列33frame差0、独自/画像例のseek/edit復元/cleanup成功。run-AlXDU2 |
-| `node remotion-jizura/tests/port-validation.mjs --case=mixed,slideLeft,shrink,jitter,jitter-quantized,brackets,batch --stills-only --compare-to=/home/paithiov909/Documents/JIZURA/dist/remotion/stage13/run-P58Sfw --output=dist/remotion/stage13` | 新7caseの独立run57PNGもraw差0。並列2compositionを再確認。jitter/quantized/batchはhold量1・pIn1・pOut0に固定した異stepで実画素変化を検出。run-VMzdPU |
-| `node remotion-jizura/scripts/inventory-legacy.mjs --output=dist/remotion/stage13` | 旧860件のgroup/ID/order/name/pack/specialをfixtureへ照合、measure呼出0、新5件の実装/evidence注釈付きreport。旧選定分類を保持 |
+| `node tests/batch-consumer.mjs` | repo外/tmpへ実tarball install、workspace linkなし、公開型/deep import拒否/packed内部・peer imports170件、新例6案×5frameの30PNGをlocal Remotionとraw差0、旧LyricsDemo11PNG回帰。6本60frame/2.5秒動画とfilmstripをconcurrency1で生成し全decode。reportはstage13/batch-consumer-result.json |
+| `node tests/catalog-browser.mjs` | 最終17entryのmetadata/3用途query/名前・groupfilter/選択・seek、実Player17PNG対同条件の元例raw差0。14動画URLは生成fileとbyte一致。新例Player時間を60frameへ合わせた最終状態で再実行成功。stage13/catalog/catalog-result.jsonへ保存 |
+| `JIZURA_EFFECT_COMPARE_ONLY=1 node tests/effect-browser.mjs` | 既存7effectの283旧参照frame raw差0。seed0/差、量子化、逆seek/Sequence/StrictMode/複数Scene/再mount/cache/cleanup回帰。PNG/MP4 export部分は省略 |
+| `node tests/port-validation.mjs --case=center,pop,wipe,drift,breathe,kasumi,checker,combined,one-frame,quantized,custom,image-combined --stills-only --compare-to=/home/paithiov909/Documents/JIZURA/artifacts/remotion/stage12/run-TIYWRS --output=artifacts/remotion/stage13` | 既存12case/84PNGの過去run回帰が全件raw差0。preview対exportは81件raw差0、画像3件は既存取得丸め条件raw最大1/alpha差0/premultiplied差0。旧参考69sample差0、combined並列33frame差0、独自/画像例のseek/edit復元/cleanup成功。run-AlXDU2 |
+| `node tests/port-validation.mjs --case=mixed,slideLeft,shrink,jitter,jitter-quantized,brackets,batch --stills-only --compare-to=/home/paithiov909/Documents/JIZURA/artifacts/remotion/stage13/run-P58Sfw --output=artifacts/remotion/stage13` | 新7caseの独立run57PNGもraw差0。並列2compositionを再確認。jitter/quantized/batchはhold量1・pIn1・pOut0に固定した異stepで実画素変化を検出。run-VMzdPU |
+| `node scripts/inventory-legacy.mjs --output=artifacts/remotion/stage13` | 旧860件のgroup/ID/order/name/pack/specialをfixtureへ照合、measure呼出0、新5件の実装/evidence注釈付きreport。旧選定分類を保持 |
 
-`node remotion-jizura/tests/port-validation.mjs --case=jitter-high --stills-only --output=dist/remotion/stage13`
+`node tests/port-validation.mjs --case=jitter-high --stills-only --output=artifacts/remotion/stage13`
 は追加上端amount4の縦長/複数行case成功、6PNG raw差0、旧参考6sampleも差0、
 保持量を固定したstep間の実画素変化/逆seek/edit復元を確認した（run-cObviH）。
 新caseは計21、代表PNGは20case143＋上端6の149件、旧参考149sampleの140件raw差0。
@@ -152,7 +152,7 @@ Studio実操作/保存、別OS/font/GPU、Adobe/CEP実機を今回確認した�
 
 ### 目視・条件と残る限界
 
-新20caseの主証拠はignored `dist/remotion/stage13/run-P58Sfw/`。
+新20caseの主証拠はignored `artifacts/remotion/stage13/run-P58Sfw/`。
 case/input/edited-input/browser JSON、prepared/静止geometry/frame state/motions/gates、
 preview/export/legacy/edit/stale PNG、comparison、review.mp4/filmstrip、環境/font/hashを保持する。
 同runのreview.jsonへ担当agentの目視artifact/所見を記入、user=unconfirmed、regression=candidateを保持。
@@ -182,7 +182,7 @@ slideのstagger/alpha、jitterのstep/seed/閾値、bracketsのnull/current box/
 共有helper/自動選択を広げずに5件を完了できたが、mixedは全文placementだけでは不足し、
 item中心縮小と強調写像を移植単位の見積もりに含める必要がある。
 
-14は[新例](../../remotion-jizura/examples/batch/README.md)、`/?catalog`の17件、API追補、
+14は[新例](../../examples/batch/README.md)、`/?catalog`の17件、API追補、
 PORTINGと本結果を使う。調整入口はmixed.mode/rotAmp/smallK/accentIdx、jitter.amount、
 brackets.pad/stroke/accent、Cutの入退場frame数。混在layoutの変更でitem数が変わればmotion seedも変わる。
 明示Cut/effect seed、時間、font/全paramsを保存し、他Cutの固定を検証する。
@@ -193,7 +193,7 @@ vcolsは縦組metrics/約物/mask経路の別調査が必要で延期を維持�
 
 [追加・検証手順](PORTING.md)と[レビューtemplate](PORT-REVIEW-TEMPLATE.md)を使う。
 `tests/port-cases.ts`へ理由付きcase、`port-model.tsx`へ明示factory接続を追加し、
-`node remotion-jizura/tests/port-validation.mjs --case=追加case`でPNG/入力/計画/動画を取得する。
+`node tests/port-validation.mjs --case=追加case`でPNG/入力/計画/動画を取得する。
 geometry採取にはglyph位置/advance/強調index/色、item中心/size/track、motions、step/current boxを含む。
 mixed/shrink/jitter/brackets固有の式/関係のgateと旧adapterは13で足す。12のJSON採取だけで
 未実装5件を検証済みとはしない。既存自動候補と公開caller型を先に広げない。

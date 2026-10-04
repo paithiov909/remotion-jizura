@@ -1,27 +1,37 @@
 # Remotion向けパッケージの作業入口
 
+> Repository layout changed on 2026-10-04. See the [migration record](REPOSITORY-MIGRATION.md) for current paths, commands and validation; earlier results remain historical evidence.
+
 ## 目的と現在地
 
 2026-10-02に、このブランチの目的を旧JIZURAのv1.x移行から、
 Remotion内のcanvasへJIZURAのリリックモーションを直接描画する独立パッケージの開発へ変更した。
-移植元の整理は完了した。`remotion-jizura/` に独立パッケージの叩き台を作り、
+移植元の整理は完了した。当時の子ワークスペースに独立パッケージの叩き台を作り、
 7effectでRemotionのプレビュー・書き出し・外部利用を検証した。
 同日に初期開発の共通計画と7段階の引き継ぎメモを作成した。
-同日の段階01で[API契約](API.md)を確定した。段階02で[パッケージ雛形](../../remotion-jizura/README.md)と
+同日の段階01で[API契約](API.md)を確定した。段階02で[パッケージ雛形](../../README.md)と
 Remotion依存を追加し、空SceneのStudio表示・PNG・MP4書き出しを確認した。
 段階03でparser・時間配分・seed・宣言/parameter検証・計測前計画と計測サービス境界を実装した。
 段階04で実フォント・文字計測と静止Canvas描画を接続し、Studio・PNG・参照pixel比較を確認した。
 段階05でCut選択・進行/量子化評価を接続し、境界PNG・Sequence・逆順取得・短い動画を確認した。
 段階06で7effectを接続し、参照283frameの画素差0と実PNG/動画・seek/cache再生成を確認した。
 段階07でPartA/PartB・Player・外部tarballを検証し、初期7段階を完了した。
-[全体の検証記録と制約](VALIDATION.md)・[利用手順](../../remotion-jizura/README.md)を参照。
+[全体の検証記録と制約](VALIDATION.md)・[利用手順](../../README.md)を参照。
 
 2026-10-03に次の方針を採用した。AIがRemotionコードを組み、人間がデザイン・モーションを
 見て直すフローに向け、表現の拡充・選択・局所調整・再現を優先する。
 [拡張計画](EXTENSION-PLAN.md)と08〜14のメモを作成した。2026-10-04に14も実施し、08〜14の実装・技術検証は完了。
 14の1080p画素差とユーザーレビュー未確認は別途引き継ぐ。
 旧版の完全互換は目標にせず、LRC/audio解析/拍スナップは利用側のツールで扱う。
-AE/CEP連携は対象外。大きなrepository構造・導入・配布の決定は後段へ置く。
+AE/CEP連携は対象外。2026-10-04にパッケージをルートへ移し、旧版を
+`legacy/jizura/` に保存した。[構造変更・private GitHub移行](REPOSITORY-MIGRATION.md)を参照。
+
+## リポジトリ整理（2026-10-04）
+
+ルート化・旧版保持・パス更新・単一lockfile・CI更新の実装とローカル検証は完了。
+10case/77 PNGの変更前後一致、実Player/Studio・外部tarball利用を確認した。
+[整理・検証記録](REPOSITORY-MIGRATION.md)を参照。新しいprivate GitHub移行は
+`main` の履歴を維持し、旧JIZURAリポジトリを変更しない形で行う。
 
 ## 各スレッドの作業入口
 
@@ -67,30 +77,30 @@ docs/remotion/EXTENSION-PLAN.md、docs/remotion/08-review-workbench.mdを読み�
 
 ## 参照順
 
-1. `engine/index.ts`：エンジンの生成と初期化順。
-2. `engine/renderer.ts`：canvasのフレーム描画。`engine/text.ts` の文字計測や
-   `engine/planner.ts` の計画処理と合わせて依存関係を確認する。
-3. `effects/index.ts` と `effects/types.ts`：グループ、登録順、コールバックの契約。
-4. `effects/core/` と `effects/packs/`：移植対象の実装。
-5. `tests/baseline/v1/registry.json` とプロジェクト・プラン・PNG：ID、順序、選択結果、描画の比較資料。
-6. [エフェクトの追加契約](../EXPRESSION_PACKS.md)と[旧エンジン移行結果](../v1x/04-engine-modules.md)：
+1. `legacy/jizura/engine/index.ts`：エンジンの生成と初期化順。
+2. `legacy/jizura/engine/renderer.ts`：canvasのフレーム描画。`legacy/jizura/engine/text.ts` の文字計測や
+   `legacy/jizura/engine/planner.ts` の計画処理と合わせて依存関係を確認する。
+3. `legacy/jizura/effects/index.ts` と `legacy/jizura/effects/types.ts`：グループ、登録順、コールバックの契約。
+4. `legacy/jizura/effects/core/` と `legacy/jizura/effects/packs/`：移植対象の実装。
+5. `legacy/jizura/tests/baseline/v1/registry.json` とプロジェクト・プラン・PNG：ID、順序、選択結果、描画の比較資料。
+6. [エフェクトの追加契約](../../legacy/jizura/docs/EXPRESSION_PACKS.md)と[旧エンジン移行結果](../../legacy/jizura/docs/v1x/04-engine-modules.md)：
    既存の公開境界と動的な内部状態の制約。
 
 ## 残す資料の位置づけ
 
-- `engine/`・`effects/` と比較テストを移植元の中心として残す。
+- `legacy/jizura/engine/`・`legacy/jizura/effects/` と比較テストを移植元の中心として残す。
 - ブラウザUI、i18n、WebMCP、AE/CEP、既存ビルドや検証ツールは、現時点では
   依存関係や元の挙動を調べる資料として残す。将来のパッケージにすべて含めるという意味ではない。
-- [旧移行計画](../v1x/README.md)の01–07の結果と、その後の未実施タスクを区別する。
+- [旧移行計画](../../legacy/jizura/docs/v1x/README.md)の01–07の結果と、その後の未実施タスクを区別する。
   モックの成功は実機AEの互換性の証明ではない。
 - 旧製品の多言語READMEと変更履歴は `docs/legacy/` にまとめる。
-- `VERSION` とルートの `package.json` は旧アプリの参照ビルド用。
+- `legacy/jizura/VERSION` とルートの `package.json` は旧アプリの参照ビルド用。
   新パッケージ名は仮称 `remotion-jizura`、パッケージのバージョンは段階02で決める。
 
 ## 次の作業
 
 初期01〜07と拡張08〜14の実装・技術検証は完了。
-[14の結果](14-review-loop.md)と[統合レビュー例](../../remotion-jizura/examples/review-loop/README.md)を次の入口にする。
+[14の結果](14-review-loop.md)と[統合レビュー例](../../examples/review-loop/README.md)を次の入口にする。
 17件catalogからの選定理由、4Cut/12秒のコード、局所3修正、同じJSONのPlayer/Studio/render往復、
 100代表PNGの一致、2動画、遅延font/性能実測を確認した。
 ユーザーdesign/motion承認、1080p swangleの文字端微差と画像有効時の性能は未解決/未確認。
@@ -101,4 +111,4 @@ decor/rings・dots、enter/slideRの方向統合は精査候補。vcolsは縦組
 [PORTING](PORTING.md)、[候補資料](EFFECT-CANDIDATES.md)、[拡張計画](EXTENSION-PLAN.md)から別途scopeを決める。
 過去の検証記録と制約はその時点の実績として保持する。
 
-[整理記録](CLEANUP.md)・[ルートREADME](../../README.md)
+[整理記録](CLEANUP.md)・[ルートREADME](../../legacy/jizura/README.md)

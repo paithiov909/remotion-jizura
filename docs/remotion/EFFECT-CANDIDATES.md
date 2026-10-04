@@ -1,16 +1,16 @@
 # 旧カタログの分類と最初の移植群
 
-段階11（2026-10-03）の選定資料。分類source/reportの15精査・860件という当時の記録は保持し、13の5件の実装結果は下記へ追補する。[実行可能な検索一覧](../../remotion-jizura/examples/catalog/README.md)とは分離する。
-旧通常カタログをgroup/IDと登録順で集計し、[fixture](../../tests/baseline/v1/registry.json)へ照合した。
+段階11（2026-10-03）の選定資料。分類source/reportの15精査・860件という当時の記録は保持し、13の5件の実装結果は下記へ追補する。[実行可能な検索一覧](../../examples/catalog/README.md)とは分離する。
+旧通常カタログをgroup/IDと登録順で集計し、[fixture](../../legacy/jizura/tests/baseline/v1/registry.json)へ照合した。
 style/fontは数えず、order外の特殊layout title/interludeも通常860件に加えない。
 
 ```sh
-node remotion-jizura/scripts/inventory-legacy.mjs
+node scripts/inventory-legacy.mjs
 ```
 
-機械reportはignored `dist/remotion/stage11/legacy-inventory.json`。
-追跡するsourceは[分類規則・注釈](../../remotion-jizura/scripts/legacy-catalog-rules.mjs)と
-[集計script](../../remotion-jizura/scripts/inventory-legacy.mjs)。公開packageはこれらや旧sourceをimportしない。
+機械reportはignored `artifacts/remotion/stage11/legacy-inventory.json`。
+追跡するsourceは[分類規則・注釈](../../scripts/legacy-catalog-rules.mjs)と
+[集計script](../../scripts/inventory-legacy.mjs)。公開packageはこれらや旧sourceをimportしない。
 登録順・ID/name/pack/specialがfixtureと違う場合、重複、未知group、古い注釈IDで失敗する。
 engine初期化だけに計測context stubを用い、plan/measure/renderは実行しない。画素・依存互換の証拠ではない。
 
@@ -53,8 +53,8 @@ parameterの型・範囲や内部helperは13の実装結果で確定する。**�
 | 5 | decor/brackets → brackets | 現在boxの4隅へマークが0.35秒で開き退場で閉じる | Canvas polyline、pad=18+box高さ12%、前面、palette、全glyph非表示/null fallback・縦長/透明 |
 
 詳細なfeatures/helpers/adaptation/casesは上記注釈sourceへ保持し、reportのbatchにも同じ順序で出す。
-原型は[core layouts](../../effects/core/layouts.ts)、[core animation](../../effects/core/animation.ts)、
-[enter pack](../../effects/packs/enter.ts)、[core decor](../../effects/core/decor.ts)。
+原型は[core layouts](../../legacy/jizura/effects/core/layouts.ts)、[core animation](../../legacy/jizura/effects/core/animation.ts)、
+[enter pack](../../legacy/jizura/effects/packs/enter.ts)、[core decor](../../legacy/jizura/effects/core/decor.ts)。
 
 mixedは複数fontを単一の解決fontへ適応する。大小と配置を表現の中心として保持する。
 09の公開layout callbackは各placementで本文全体を描くため、mixedの各文字size/回転/位置を表現できない。
@@ -85,5 +85,5 @@ callerの公開TextPlacement/GlyphTransformを先に広げない。12ではこ�
 implementation=ported-stage13、comparison=stage13-adapted-reference-recorded、13のevidenceを加えた。
 選定分類のcountsは旧7ported/5selectedのまま、実装数は合計12。比較は単一font/cap/強調/seed
 adapterを含み、bracketsの新pad/stroke端点は旧固定値と差がある。ユーザー承認とは扱わない。
-`node remotion-jizura/scripts/inventory-legacy.mjs --output=dist/remotion/stage13`で
+`node scripts/inventory-legacy.mjs --output=artifacts/remotion/stage13`で
 860件の登録順/ID照合と現在注釈を再生成でき、段階11の生成reportを上書きしない。

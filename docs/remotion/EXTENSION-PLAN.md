@@ -1,5 +1,7 @@
 # remotion-jizura 表現拡充・レビュー体験の開発計画
 
+> Repository layout changed on 2026-10-04. See the [migration record](REPOSITORY-MIGRATION.md) for current paths, commands and validation; earlier results remain historical evidence.
+
 作成日：2026-10-03。ブランチ：`remotion`。状態：08〜14は実装・技術検証完了（14完了2026-10-04）。1080p差・ユーザー承認は結果へ分けて記録。
 初期01〜07の[計画](PLAN.md)・[API](API.md)・[検証記録](VALIDATION.md)を前提とする。
 [作業一覧](README.md)から各タスクへ進む。
@@ -26,7 +28,8 @@ AIがRemotionのコードを組み、人間がデザイン・モーションを�
 LRC入出力、拍スナップ、音声解析、旧おまかせの再現、旧JSON読み込み、旧編集UI、
 AE/CEP連携、全effectの一括移植、複雑なCut overlap/transitionは対象外。
 外部で決めた時間・進行度を利用しやすくすることは、担当APIの範囲で検討する。
-大きなrepository構造変更、導入方式・対応版の拡大、npm公開、サイト配布、CI全面刷新は後段で決める。
+2026-10-04にrepositoryをルートパッケージへ整理し、private GitHub移行と必要なCI更新を行う。
+導入方式・対応版の拡大、npm公開、サイト配布、CI全面刷新は別途決める。
 今回のレビュー例・検証に必要な局所的な登録形式やscriptsの整備は各タスクで行える。
 
 ## タスクと順序
@@ -207,7 +210,7 @@ item数変更のmotion seedへの影響を渡した。14の統合例/UXと次の
 Player/Studio/renderへ往復し、変更対象外のCut、復元、計測snapshotと画像の対応を確認。
 640×360の5案100PNGはraw差0、2本の12秒動画、実Studio6保存/18PNG/6fresh bundle、
 共通harness9case68PNG/旧参考53比較/並列1・2、root/spikeとproduction bundleも確認した。
-詳細なcommand・目視・制約は[14の結果](14-review-loop.md)、手順は[統合例](../../remotion-jizura/examples/review-loop/README.md)。
+詳細なcommand・目視・制約は[14の結果](14-review-loop.md)、手順は[統合例](../../examples/review-loop/README.md)。
 
 遅延fontのpreloadはScene準備前へ待機を移したが総時間削減ではない。1080p/縦長の代表16PNGと
 時間を採取し、縦長はpreview/export/再exportが一致、1080pは文字端maxRaw1の差を未解決として保存。

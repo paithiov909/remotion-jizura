@@ -5,11 +5,11 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[root README](../../README.md)、[作業一覧](README.md)、
+- [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、08/09の結果。
-- [API](API.md)、[package README](../../remotion-jizura/README.md)、
-  [Scene canvas](../../remotion-jizura/src/react/JizuraScene.tsx)、
-  [旧画面効果](../../effects/packs/fxB.ts)、[旧renderer](../../engine/renderer.ts)。
+- [API](API.md)、[package README](../../README.md)、
+  [Scene canvas](../../src/react/JizuraScene.tsx)、
+  [旧画面効果](../../legacy/jizura/effects/packs/fxB.ts)、[旧renderer](../../legacy/jizura/engine/renderer.ts)。
 - 採用Remotion版の公開型・公式[Effects](https://www.remotion.dev/docs/effects)、
   [createEffect](https://www.remotion.dev/docs/create-effect)、[HTML-in-canvas](https://www.remotion.dev/docs/html-in-canvas)。
 
@@ -100,7 +100,7 @@ Sequence frame - Cut.fromから標準/独自画像fxを発火する。空白と�
 
 ### 変更ファイル
 
-- 本体：`remotion-jizura/src/effects/slice-glitch.ts`、`src/index.ts`。
+- 本体：`src/effects/slice-glitch.ts`、`src/index.ts`。
 - 依存：`remotion-jizura/package.json`、root `package-lock.json`。
   @remotion/effects4.0.532は例のdev依存。packed library importsは既存peer/内部だけ。
 - 例：`examples/image-effects/ImageEffects.tsx`、`ImageEffectsPlayer.tsx`、`README.md`、
@@ -113,7 +113,7 @@ Sequence frame - Cut.fromから標準/独自画像fxを発火する。空白と�
 ### 実行command・結果
 
 すべてrepo rootから。新commandは下表の3つのimage-effects mjs。
-生成物はignored `dist/remotion/stage10/`。fontは段階04のNoto Sans JP700/normal、
+生成物はignored `artifacts/remotion/stage10/`。fontは段階04のNoto Sans JP700/normal、
 SHA256 `c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`。
 Node26.10.0、React19.3.0、Remotion/effects4.0.532、Chrome154、640×360/24fps、preview DPR2。
 
@@ -121,14 +121,14 @@ Node26.10.0、React19.3.0、Remotion/effects4.0.532、Chrome154、640×360/24fps
 | --- | --- |
 | `npm install --workspace remotion-jizura --save-dev --save-exact @remotion/effects@4.0.532 --cache /tmp/jizura-remotion-npm-cache --fetch-retries=0 --fetch-timeout=15000 --no-audit --no-fund` | 採用版をroot lockへ追加。npmの既存esbuild install-script warningは残る |
 | `npm run check:remotion` | 最終53/53 Node契約、strict型/ESM/d.ts build成功。native EffectDescriptorの型、文字decorへの誤渡し、parameter異常とkey/disabledを含む |
-| `node remotion-jizura/tests/image-effects-browser.mjs` | 実Player45sample、7案、逆seek、同seed/frame、seed差、量変更/復元、StrictMode再mount、Sequence offset24、最終owned font0。独立image/背景込み/文字層とalphaを確認 |
+| `node tests/image-effects-browser.mjs` | 実Player45sample、7案、逆seek、同seed/frame、seed差、量変更/復元、StrictMode再mount、Sequence offset24、最終owned font0。独立image/背景込み/文字層とalphaを確認 |
 | 同commandのPNG | 保存input JSON再読込→Composition再解決→45PNG。26件raw画素差0、19件raw RGB最大差1、全件alpha差0・丸めたpremultiplied RGB差0。最初の不一致は39pixel、raw平均channel差0.0000477431、premultiplied差0で、Canvas PNG対screenshotのunpremultiply丸めを実測。許容条件はこの取得経路だけに限定 |
 | 同commandの動画 | scene/combinedをframe0..119、concurrency2、H.264 CRF1/yuv444p、5秒/120frame。ffprobeと全frame decode成功。lossyでありPNG完全一致や全動画frameの画素照合とは区別 |
 | 同commandの1080p | 1920×1080のframe12/24/47 PNG成功。fresh-browser renderStill（起動/font/capture/blur/slice/PNG込み）10.415/9.316/9.955秒。別の30frame Canvas2D slice+toDataURLは中央値37ms（純applyだけの時間ではない）。同ホストで他checksも動いた測定で、24fpsの安定preview性能を保証しない |
-| `npm run studio:remotion -- --port=3110 --no-open --public-dir=../dist/remotion/stage04/assets` / `node remotion-jizura/tests/image-effects-studio.mjs` | 実Studio native save-effect-props backendでdisplacement .05→.1→.05、source読取・full reload・各別bundle PNG。可視差/復元成功、3PNGもalpha/premultiplied一致・raw最大1。sourceは正確に復元、起動したStudioは検証後停止。UI Saveボタンは未確認 |
-| `node remotion-jizura/tests/image-effects-consumer.mjs` | 実tarballをrepo外 `/tmp` へinstall、workspace linkなし。strict TS、deep import拒否、packed imports153件を確認。native7PNG＋旧LyricsDemo11PNGが対応renderと全画素一致。必要な標準effectsはconsumer自身に別途install |
-| `npm exec --workspace remotion-jizura -- vite build --config examples/player/vite.config.mjs --outDir ../../../dist/remotion/stage10/player` | 新しいPlayer入口のproduction bundle成功。既存use-client/outDir/chunk-size warningのみ |
-| `node remotion-jizura/tests/custom-browser.mjs` | 段階09の2実Player・22PNG全画素一致、逆seek/局所変更/identity swap/StrictMode/cleanup、60frame動画decodeを回帰確認 |
+| `npm run studio:remotion -- --port=3110 --no-open --public-dir=artifacts/remotion/stage04/assets` / `node tests/image-effects-studio.mjs` | 実Studio native save-effect-props backendでdisplacement .05→.1→.05、source読取・full reload・各別bundle PNG。可視差/復元成功、3PNGもalpha/premultiplied一致・raw最大1。sourceは正確に復元、起動したStudioは検証後停止。UI Saveボタンは未確認 |
+| `node tests/image-effects-consumer.mjs` | 実tarballをrepo外 `/tmp` へinstall、workspace linkなし。strict TS、deep import拒否、packed imports153件を確認。native7PNG＋旧LyricsDemo11PNGが対応renderと全画素一致。必要な標準effectsはconsumer自身に別途install |
+| `npm exec -- vite build --config examples/player/vite.config.mjs --outDir ../../artifacts/remotion/stage10/player` | 新しいPlayer入口のproduction bundle成功。既存use-client/outDir/chunk-size warningのみ |
+| `node tests/custom-browser.mjs` | 段階09の2実Player・22PNG全画素一致、逆seek/局所変更/identity swap/StrictMode/cleanup、60frame動画decodeを回帰確認 |
 | `npm run check` | 保存参照4target build、型/i18n/engine/effect/output/AE ja/en object-model mock成功。Adobe/CEP実機ではない |
 | `npm run spike:build` / `npm run spike:test` | 保存spike build、Node VM/AE model mock成功。実Adobe証拠ではない |
 | `node --check`（追加mjs4本） / `python3 /tmp/jizura-stage10-doc-check.py` / `git diff --check` | 構文成功。変更/追加26file、Markdown10本のlocal link162件、追跡/未追跡の末尾空白を検査し、欠落/空白エラー0 |
@@ -169,5 +169,5 @@ decorはlibraryがsave/restoreするCanvas2Dの図形描画で、画像effectで
 Sceneは引き続き通常DOM canvas。内部ref・全画素加工・標準effects propsは公開していない。
 10ではこの境界を前提に採用版の公開APIで接続を試す。独自文字motionのschemaへ
 画像fxを押し込めない。新しい出力callback等が必要なら09の契約を明示的に拡張する。
-実例は[custom README](../../remotion-jizura/examples/custom/README.md)、
-実描画入口は `node remotion-jizura/tests/custom-browser.mjs`。
+実例は[custom README](../../examples/custom/README.md)、
+実描画入口は `node tests/custom-browser.mjs`。

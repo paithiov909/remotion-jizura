@@ -5,7 +5,7 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
+- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
 - 段階01〜06の結果、[確定API](API.md)、パッケージREADMEとexamples。
 - 採用Remotion版の静止画・動画書き出し、並列実行、公開依存に関する公式資料。
 
@@ -54,7 +54,7 @@ PartAのparse結果は3Cut・各20frame、利用側でNoto Sans JP 700を準備�
 
 7候補がすべて描画に接続済み。`EffectSamples` のmode（fixed/partial/automatic/disabled/
 seedDifferent/repeated）、offset、motionFpsを利用できる。PartA/PartB統合は本段階の作業。
-`npm run check:remotion` は41件Node契約、`node remotion-jizura/tests/effect-browser.mjs` は
+`npm run check:remotion` は41件Node契約、`node tests/effect-browser.mjs` は
 参照283frame・全61並列PNG・MP4/Sequence/seek/cache再生成の回帰入口。
 固定font・環境・adapterの差・出力は[06の結果](06-effect-port.md)を参照する。
 
@@ -96,14 +96,14 @@ Canvas所有でcleanup/seed分離済み。Player・外部pack consumer・他環�
 | コマンド | 結果 |
 | --- | --- |
 | `npm run check:remotion` | strict型検査、ESM/型build、41件Node契約成功。Node fontはmock |
-| `node remotion-jizura/tests/scene-browser.mjs` | 実Playerのseek/再mount/複数Scene/seed変更・復元/遅延font/再生/失敗cleanup成功。全120frame×concurrency1/2の240PNGと独立直描画が全画素一致 |
+| `node tests/scene-browser.mjs` | 実Playerのseek/再mount/複数Scene/seed変更・復元/遅延font/再生/失敗cleanup成功。全120frame×concurrency1/2の240PNGと独立直描画が全画素一致 |
 | 同Remotion still/動画 | Cut/Scene境界・最終frame・110→3→110を比較。H.264/CRF1/yuv444p、640×360/24fps/120frame/5秒、全decode・frame識別成功。最大channel差127、frame平均差最大0.892535。PNG一致と圧縮差を区別 |
-| `npm run studio:remotion -- --port=3107 --no-open --public-dir=../dist/remotion/stage04/assets` / `node remotion-jizura/tests/studio-validation.mjs` | 実Studioの13frame・繰り返しseekが直描画/PNGと画素差0、ready=true・handle0。実画面を取得・目視 |
+| `npm run studio:remotion -- --port=3107 --no-open --public-dir=artifacts/remotion/stage04/assets` / `node tests/studio-validation.mjs` | 実Studioの13frame・繰り返しseekが直描画/PNGと画素差0、ready=true・handle0。実画面を取得・目視 |
 | `npm run player:remotion -- --host=127.0.0.1 --port=3108 --strictPort` / `node /tmp/jizura-stage07-player-page.mjs` | 通常React Player例を実配信・ready・寸法・font・初回画面を確認。frame80のharness画面も目視 |
-| `npm exec --workspace remotion-jizura -- vite build --config examples/player/vite.config.mjs` | Player production bundle成功、生成物は無視対象 |
-| `node remotion-jizura/tests/consumer-validation.mjs` | 実tarball57ファイル・105import確認。repo外consumerの公開entry/strict型検査・境界11PNGが全画素一致。workspaceリンクなし |
-| `node remotion-jizura/tests/effect-browser.mjs` | 283参照frame画素差0、修正後の5mode PNG・固定例61並列PNG/短い動画・cache/seek回帰成功 |
-| `node remotion-jizura/tests/canvas-browser.mjs` / `node remotion-jizura/tests/frame-browser.mjs` | 04の4subset画素差0、font/cleanupと05の整数境界/Sequence/seek/50PNG/動画回帰成功 |
+| `npm exec -- vite build --config examples/player/vite.config.mjs` | Player production bundle成功、生成物は無視対象 |
+| `node tests/consumer-validation.mjs` | 実tarball57ファイル・105import確認。repo外consumerの公開entry/strict型検査・境界11PNGが全画素一致。workspaceリンクなし |
+| `node tests/effect-browser.mjs` | 283参照frame画素差0、修正後の5mode PNG・固定例61並列PNG/短い動画・cache/seek回帰成功 |
+| `node tests/canvas-browser.mjs` / `node tests/frame-browser.mjs` | 04の4subset画素差0、font/cleanupと05の整数境界/Sequence/seek/50PNG/動画回帰成功 |
 | `npm run check` / `npm run spike:build` / `npm run spike:test` | 旧4種build・syntax/catalog・日英AE mockとspike成功。Adobe実機ではない |
 | `node --check`（scene-browser/consumer-validation/studio-validation/effect-browser） / `python3 /tmp/jizura-stage07-doc-check.py` / `git diff --check` | mjs構文成功、Markdown14ファイル183ローカルリンク欠落0、追跡/未追跡ファイルの空白エラー0 |
 

@@ -5,12 +5,12 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
+- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
 - 段階01〜05の結果、[確定API](API.md)、パッケージREADME。
-- [基本layout](../../effects/core/layouts.ts)、[基本animation](../../effects/core/animation.ts)、
-  [decor](../../effects/packs/decor.ts)、[decorB](../../effects/packs/decorB.ts)、
-  [planner](../../engine/planner.ts)、[effectの型](../../effects/types.ts)。
-- [effect追加契約](../EXPRESSION_PACKS.md)、[registry baseline](../../tests/baseline/v1/registry.json)。
+- [基本layout](../../legacy/jizura/effects/core/layouts.ts)、[基本animation](../../legacy/jizura/effects/core/animation.ts)、
+  [decor](../../legacy/jizura/effects/packs/decor.ts)、[decorB](../../legacy/jizura/effects/packs/decorB.ts)、
+  [planner](../../legacy/jizura/engine/planner.ts)、[effectの型](../../legacy/jizura/effects/types.ts)。
+- [effect追加契約](../../legacy/jizura/docs/EXPRESSION_PACKS.md)、[registry baseline](../../legacy/jizura/tests/baseline/v1/registry.json)。
 
 ## 目的と成果物
 
@@ -58,10 +58,10 @@ fragments cacheをseed別に分離して0seedを保持する。glyph全体のfad
 
 ## 段階05からの実装入口（2026-10-03）
 
-[evaluateFrame](../../remotion-jizura/src/core/frame.ts) は整数active判定の後にローカル秒・
+[evaluateFrame](../../src/core/frame.ts) は整数active判定の後にローカル秒・
 pIn/pOut・holdAmount・stepとapply条件を返す。`activeCutIndex` は時間順のplan indexで、
 宣言indexは `cut.prepared.declarationIndex` に残る。外側Sequenceの開始位置は加算しない。
-[createCanvasFrame / drawFrame](../../remotion-jizura/src/canvas/frame.ts) は
+[createCanvasFrame / drawFrame](../../src/canvas/frame.ts) は
 `ScenePlan<CutGeometry>` とframeから、当該Cutのitem/glyph/font/boxを作業用に複製する。
 06はこの入口へenter→hold→exitと背面→文字→前面を接続し、char/piece/clip等も毎frame生成する。
 boxは04の静止geometryのコピーなので、center完成後は静止fallbackと当該frameのboxを更新する。
@@ -69,8 +69,8 @@ boxは04の静止geometryのコピーなので、center完成後は静止fallbac
 
 05の `TimedCuts` は全motion/decorを無効化した静止文字の切り替え例。
 テスト内のsin/scale変形はJIZURA effectの移植ではない。
-`npm run check:remotion`、`node remotion-jizura/tests/frame-browser.mjs`、
-`node remotion-jizura/tests/canvas-browser.mjs` を回帰の入口にする。
+`npm run check:remotion`、`node tests/frame-browser.mjs`、
+`node tests/canvas-browser.mjs` を回帰の入口にする。
 35件のNode契約・境界/Sequence PNG・50frame書き出しと検証条件は[05の結果](05-remotion-frames.md)を参照。
 
 ## 結果・引き継ぎ
@@ -83,13 +83,13 @@ boxは04の静止geometryのコピーなので、center完成後は静止fallbac
 
 | ID / group | 移植元 | 移植先（package内） | 保持した依存・比較 |
 | --- | --- | --- | --- |
-| center / layout | `effects/core/layouts.ts` center/splitLines/splitWords | `src/canvas/center.ts` | sxを含むfit、track優先、ox/oy、accent、sub、under。改行・Latin・日本語・強調を比較 |
-| pop / enter | `effects/core/animation.ts` pop | `src/effects/motion.ts` | glyph index/全glyph数、outBack/outCubic、effect.itemSeed。単独・組み合わせ画素差0 |
+| center / layout | `legacy/jizura/effects/core/layouts.ts` center/splitLines/splitWords | `src/canvas/center.ts` | sxを含むfit、track優先、ox/oy、accent、sub、under。改行・Latin・日本語・強調を比較 |
+| pop / enter | `legacy/jizura/effects/core/animation.ts` pop | `src/effects/motion.ts` | glyph index/全glyph数、outBack/outCubic、effect.itemSeed。単独・組み合わせ画素差0 |
 | wipe / enter | 同wipe、layouts drawFx | `src/effects/motion.ts`、`src/canvas/effect-frame.ts` | 入場前のmeasure、seedの方向、clip、バー。両方向で画素差0 |
 | breathe / hold | 同breathe、mainDrawのamt | 同motion/effect-frame | ローカル秒とholdAmount、size/trackを変えて再組版。単独・組み合わせ画素差0 |
-| drift / exit | 同drift、`engine/text.ts` drawPieces/fragList、`ui/services/fonts.js` | 同motion/effect-frame、`src/canvas/glyphs.ts` | 連結成分、polygon断片、移動/回転/stretch/alpha。単独・組み合わせ画素差0 |
-| kasumi / decor back | `effects/packs/decorB.ts` kasumiとrrPath/part/stroke | `src/effects/decor.ts` | 解決済みP.seed、n/right、lt/ltb、paletteの明暗/contrast。画素差0 |
-| checkerStrip / decor front | `effects/packs/decor.ts` checkerStripとcornerSpot/rects/segs | 同decor | vの3種類、right/low、accent、当該frame bbox。画素差0 |
+| drift / exit | 同drift、`legacy/jizura/engine/text.ts` drawPieces/fragList、`legacy/jizura/ui/services/fonts.js` | 同motion/effect-frame、`src/canvas/glyphs.ts` | 連結成分、polygon断片、移動/回転/stretch/alpha。単独・組み合わせ画素差0 |
+| kasumi / decor back | `legacy/jizura/effects/packs/decorB.ts` kasumiとrrPath/part/stroke | `src/effects/decor.ts` | 解決済みP.seed、n/right、lt/ltb、paletteの明暗/contrast。画素差0 |
+| checkerStrip / decor front | `legacy/jizura/effects/packs/decor.ts` checkerStripとcornerSpot/rects/segs | 同decor | vの3種類、right/low、accent、当該frame bbox。画素差0 |
 
 `src/effects/math.ts` はutilのhash参照、乱数値、easing、lum/contrastの必要部分だけ。
 全7候補がruntimeに接続済み。自動候補順・等確率はAPI v1どおりで、旧重み/history/適合抽選は
@@ -153,18 +153,18 @@ previewはviewport1280×800・DPR2、Canvasはdesign解像度。12 motionFpsも�
 | 実行 | 結果・証拠の範囲 |
 | --- | --- |
 | `npm run check:remotion` | strict型検査・ESM/型build・41件Node契約成功。6件追加でcenter reflow/Style/subtitle、旧pop/driftのcallback値、polygon面積/seed0、scratch/bbox、group独立性。font Node部分はmock |
-| `node remotion-jizura/tests/effect-browser.mjs` の参照比較 | 19条件（7候補、wipe両方向、checker v0/1/2、日本語/Latin/明示改行、部分/全固定、自動、無効化、seed違い、重複decor）とCut境界。**283frameの全pixel差0**。基本frame0/1/3/8/14/24/30/43/48/55/59/60、fixedは0..60すべて。geometry差は1e-9未満 |
+| `node tests/effect-browser.mjs` の参照比較 | 19条件（7候補、wipe両方向、checker v0/1/2、日本語/Latin/明示改行、部分/全固定、自動、無効化、seed違い、重複decor）とCut境界。**283frameの全pixel差0**。基本frame0/1/3/8/14/24/30/43/48/55/59/60、fixedは0..60すべて。geometry差は1e-9未満 |
 | 同preview/cache確認 | 各条件で0→55→10→55→30→1→59→30一致。cache破棄・別Cut seed・seed0 polygon分離・motionFps12の隣接姿勢一致。StrictMode、Sequence offset12、複数Scene、再mount、plan再生成と直接canvas一致。最終face/handle0 |
 | 同Remotion `renderStill` | frame0/3/10/30/43/48/55/59/60、frame55再取得、offset12 local3/30/55/60。直接描画/繰り返し/Sequence画素一致。自動/部分/無効化/seed違い/重複例のPNGも取得 |
 | 同 `renderFrames` | concurrency2、0..60の61PNG。全frameが独立した直接描画のPNGと全pixel一致。前frame残留・非連続取得との差なし |
 | 同 `renderMedia` / ffprobe / ffmpeg | H.264 CRF1/yuv444p、concurrency2、640×360/24fps/61frame（約2.542秒）。全decode成功。各動画frameは対応PNGが全61候補中の最小差（同画素の同率を許可）。圧縮差はchannel最大129、frame平均channel差最大1.426193。PNG完全一致とは区別 |
-| `node remotion-jizura/tests/canvas-browser.mjs` | 04の静止subset4条件の画素差0、caller face・準備失敗・StrictMode・cleanup成功。歴史的subsetはtest-only serviceで比較し、完成centerの証拠と区別 |
-| `node remotion-jizura/tests/frame-browser.mjs` | 05の整数境界、D1、空白/範囲外、Sequence12/60、seek、遅いfont準備、50PNGと短いMP4の回帰成功。新centerで再検証、05当時の静止geometry画素を固定するテストではない |
-| `npm run studio:remotion -- --port=3106 --no-open --public-dir=../dist/remotion/stage04/assets` / `node dist/remotion/stage06/studio-check.mjs` | 実Studio bundle・EffectSamples表示、0→55→10→55→30→60。frame55一致、ready=true、Canvas640×360、handle0、render errorなし。確認後停止 |
-| `node --check remotion-jizura/tests/effect-browser.mjs` / `node --check remotion-jizura/tests/effects.test.mjs` | 成功。JSX/参照adapterはVite bundleと実行で検証 |
+| `node tests/canvas-browser.mjs` | 04の静止subset4条件の画素差0、caller face・準備失敗・StrictMode・cleanup成功。歴史的subsetはtest-only serviceで比較し、完成centerの証拠と区別 |
+| `node tests/frame-browser.mjs` | 05の整数境界、D1、空白/範囲外、Sequence12/60、seek、遅いfont準備、50PNGと短いMP4の回帰成功。新centerで再検証、05当時の静止geometry画素を固定するテストではない |
+| `npm run studio:remotion -- --port=3106 --no-open --public-dir=artifacts/remotion/stage04/assets` / `node artifacts/remotion/stage06/studio-check.mjs` | 実Studio bundle・EffectSamples表示、0→55→10→55→30→60。frame55一致、ready=true、Canvas640×360、handle0、render errorなし。確認後停止 |
+| `node --check tests/effect-browser.mjs` / `node --check tests/effects.test.mjs` | 成功。JSX/参照adapterはVite bundleと実行で検証 |
 | `python3 /tmp/jizura-stage06-check.py` / `git diff --check` | 変更Markdown8ファイル101ローカルリンク欠落0、公開source88importはpackage内とReact/Remotionのみ、新規/既存差分の空白エラーなし。geometry差最大2.274e-13 |
 
-比較画像・JSON・動画は無視対象 `dist/remotion/stage06/`：`effect-result.json`、
+比較画像・JSON・動画は無視対象 `artifacts/remotion/stage06/`：`effect-result.json`、
 `{case}-{frame}-target.png` / `-reference.png`、`frame-*.png`、`frames/`、
 `effects.mp4`、`studio.png`、`studio-result.json`。
 fixed退出frame55のpolygon断片、hold frame30とStudioを目視確認した。
@@ -185,7 +185,7 @@ sandbox内のbuildは `spawnSync tsc EPERM` のため、許可されたsandbox�
 Studioのdefault props source保存は05と同じ「Cannot find root file in project」警告があり、
 表示/seek/書き出しとsource保存の証拠を区別する。commit・push・publish・releaseは行っていない。
 
-[段階07](07-scene-validation.md)はEffectSamplesと `node remotion-jizura/tests/effect-browser.mjs` を
+[段階07](07-scene-validation.md)はEffectSamplesと `node tests/effect-browser.mjs` を
 回帰入口に、共通計画のPartA/PartB・120frame例、Player、並列書き出しの再現性、
 packしたパッケージの外部consumer検証と利用文書を完成させる。
 06ではPartA/PartB統合・外部install・npm公開は実施していない。

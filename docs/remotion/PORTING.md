@@ -2,31 +2,31 @@
 
 段階12で追加した開発用harness。公開APIや保存project形式ではない。
 [API](API.md)、[候補5件](13-first-effect-batch.md)、[結果](12-port-validation.md)と併用する。
-旧source・baselineを保持し、生成物はignored `dist/remotion/stage12/run-*/`へ毎回新規保存する。
+旧source・baselineを保持し、生成物はignored `artifacts/remotion/stage12/run-*/`へ毎回新規保存する。
 
 ## 実行と前提
 
 repo root、Node26.10.0、root lockfileの依存、local Chrome、ffmpeg/ffprobeが必要。
-package READMEの[固定font取得](../../remotion-jizura/README.md#development)で
-`dist/remotion/stage04/assets/NotoSansJP.ttf`とOFLを用意する。
+package READMEの[固定font取得](../../README.md#development)で
+`artifacts/remotion/stage04/assets/NotoSansJP.ttf`とOFLを用意する。
 font SHA256は`c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`。
 異なるfontを同じ回帰条件へ黙って代入しない。`JIZURA_BROWSER`でChromeの絶対pathを指定できる。
 serverはharnessが起動・停止し、既存Studio/Playerを必要としない。
 
 ```sh
 npm run check:remotion
-node remotion-jizura/tests/port-validation.mjs --list
-node remotion-jizura/tests/port-validation.mjs
-node remotion-jizura/tests/port-validation.mjs --case=combined,custom,image-combined
-node remotion-jizura/tests/port-validation.mjs --case=combined --stills-only
-node remotion-jizura/tests/port-validation.mjs --case=mixed,slideLeft,shrink,jitter,brackets,batch --output=dist/remotion/stage13
+node tests/port-validation.mjs --list
+node tests/port-validation.mjs
+node tests/port-validation.mjs --case=combined,custom,image-combined
+node tests/port-validation.mjs --case=combined --stills-only
+node tests/port-validation.mjs --case=mixed,slideLeft,shrink,jitter,brackets,batch --output=artifacts/remotion/stage13
 # 過去の完了runの絶対pathを指定する。raw PNG比較で、採用状態は自動変更しない。
-node remotion-jizura/tests/port-validation.mjs --case=center,custom,image-combined --stills-only --compare-to=/absolute/path/to/dist/remotion/stage12/run-XXXXXX
+node tests/port-validation.mjs --case=center,custom,image-combined --stills-only --compare-to=/absolute/path/to/artifacts/remotion/stage12/run-XXXXXX
 ```
 
 段階12当時は23case/7動画。段階13で21case/7動画を追加し、現在の全runは44case/14動画。`video:true`を指定したcaseは自動でMP4を取得する。
 `--stills-only`は動画取得だけを省略し、代表PNG・seek/remount・negative gate・指定caseの
-並列比較は実行する。`--output=dist/remotion/stage13`は保存先parentだけを変え、run directoryを毎回新規作成する。
+並列比較は実行する。`--output=artifacts/remotion/stage13`は保存先parentだけを変え、run directoryを毎回新規作成する。
 全case全parameter全frameの総当たりではない。
 Chrome/build/render checksを重ねず、この16GB hostでは通常concurrency1、combinedの
 PNG比較だけconcurrency1/2を順次実行する。文字はGL既定（gl:null）、画像fxはswangle。
@@ -42,9 +42,9 @@ PNG比較だけconcurrency1/2を順次実行する。文字はGL既定（gl:null
    native画像factoryは10の別境界。Scene/Cutの文字decorへ画像descriptorを渡さない。
 3. 11のcatalogに説明・params意味/範囲/default・制約・source/evidence・視覚例を追加する。
    suitabilityは仮説。13の5件は明示指定専用、autoSelect=false。初期候補順を維持する。
-4. [port-cases.ts](../../remotion-jizura/tests/port-cases.ts)へ一意のcase ID、条件とreasonを追加する。
+4. [port-cases.ts](../../tests/port-cases.ts)へ一意のcase ID、条件とreasonを追加する。
    IDはharnessだけの識別子。Cutの公開ID/seedへ転用しない。各caseを単独で追試できる。
-   [port-model.tsx](../../remotion-jizura/tests/port-model.tsx)のpreset→factory接続を追加する。
+   [port-model.tsx](../../tests/port-model.tsx)のpreset→factory接続を追加する。
    scalar入力だけを保存し、import済みfactoryを再生成する。独自宣言をJSON復元しない。
 5. 型/契約・invalid paramsを先に確認し、focused harnessと既存固定例回帰を実行する。
    公開export変更は実tarball consumer、build経路変更はroot/spike checksも行う。
@@ -71,7 +71,7 @@ CompositionはScene終了frameより1frame長くし、rendererによる範囲外
 背景だけのgap・Scene終了のalpha全0は独立に作ったblank画像と照合する。
 独立画像caseはgapでも原画像を保持して加工だけを無効化し、境界のpass-throughを比較する。
 
-13向けの拡張箇所は[port-entry.jsx](../../remotion-jizura/tests/port-entry.jsx)のgeometry採取。
+13向けの拡張箇所は[port-entry.jsx](../../tests/port-entry.jsx)のgeometry採取。
 `createCanvasFrame`→`prepareEffectItems`の後にstate/step/current box/motionsと
 itemの中心・size・track・全glyphの位置/advance/色/codePointIndexをJSONへ保存する。
 mixedの個別glyph配置/強調、shrinkのitem中心/track、jitterの同step/隣step、
@@ -104,10 +104,10 @@ MP4はlossy、透明は合成される。ffprobe/全decodeは動画成立の証�
 
 ```sh
 # すべて意図した非zero終了。通常成功commandとは別に実行する。
-node remotion-jizura/tests/port-validation.mjs --case=center --stills-only --inject=parameter
-node remotion-jizura/tests/port-validation.mjs --case=center --stills-only --inject=empty
-node remotion-jizura/tests/port-validation.mjs --case=center --stills-only --inject=pixels
-node remotion-jizura/tests/port-validation.mjs --case=center --stills-only --inject=stale-props
+node tests/port-validation.mjs --case=center --stills-only --inject=parameter
+node tests/port-validation.mjs --case=center --stills-only --inject=empty
+node tests/port-validation.mjs --case=center --stills-only --inject=pixels
+node tests/port-validation.mjs --case=center --stills-only --inject=stale-props
 ```
 
 `result.json`のstatus/failure.stage/message、case.json、browser.json、input/edited-input、

@@ -179,10 +179,10 @@ Cut文字列にはsourceを付けず、内部のlineTextは自分の本文とす
 - `numCuts`の既定は `"auto"`。数値指定は初期版では **非対応** とし、公開型はautoのみ。
   型を通らない入力も実行時に `E_NUM_CUTS` とする。正数でも受理しない。
   手動境界と各行の数値割当の相互作用を持ち込まず、まずautoを実装する。
-- autoは既存[planner](../../engine/planner.ts)の `segments` の **script分類fallback** と
+- autoは既存[planner](../../legacy/jizura/engine/planner.ts)の `segments` の **script分類fallback** と
   `chunkText` を移植する。`Intl.Segmenter`は呼ばない。`segType`、utilの文字分類、
   漢字→ひらがな継続条件、chunkの結合、長いchunkの分割、末尾1文字の結合を保持する。
-  長いchunkの `splitLines` は[layouts](../../effects/core/layouts.ts)の同関数とLatin判定を使う。
+  長いchunkの `splitLines` は[layouts](../../legacy/jizura/effects/core/layouts.ts)の同関数とLatin判定を使う。
   `phraseChunks`は適用しない。実装をパッケージ内へ分離し、本文へのoffsetを保持する。
   chunk境界の空白は捨て、chunk内部は正規化済み空白を保持する。
   新parserはLRC・BPM・コメント・metadata・`|`注釈・末尾 `!`・間奏構文を認識しない。
@@ -321,7 +321,7 @@ sx以下を生成する。各生成器の乱数呼出順は旧コードの順を
 
 ### seed導出（契約version 1）
 
-`h`、`sid`、`rng`は[util](../../engine/util.ts)の数値hash、UTF-16 FNV-1a、mulberry32を
+`h`、`sid`、`rng`は[util](../../legacy/jizura/engine/util.ts)の数値hash、UTF-16 FNV-1a、mulberry32を
 そのままパッケージ内へ移植する。引数省略は旧hどおり0として扱う。
 乱数をframe評価で順次消費せず、plan時にparamsを確定する。
 
@@ -580,8 +580,8 @@ Remotion/Reactの採用版・workspace・パッケージversion・コマンド�
 初期01〜07の契約に、公開値 `defineLayoutEffect`、`defineMotionEffect`、
 `defineDecorEffect`、`resolveScene` と `JizuraScene.onInspect` を追加した。
 初期の7factory、候補順・抽選・seed・時間・無効化の契約は維持する。
-型の正確な入口は [custom-types.ts](../../remotion-jizura/src/custom-types.ts) と
-[inspection.ts](../../remotion-jizura/src/inspection.ts)。内部ScenePlanは引き続き非公開。
+型の正確な入口は [custom-types.ts](../../src/custom-types.ts) と
+[inspection.ts](../../src/inspection.ts)。内部ScenePlanは引き続き非公開。
 
 ### 定義・宣言・metadata
 
@@ -681,8 +681,8 @@ font/寸法/全体Styleの変更、固定していない時間再配分、effect
 画素不変を保証しない。同ID/同paramsでcallbackを差し替えた場合も再計測するため、
 React memoには私有identityを使う。この値はseedにも公開snapshotにも含めない。
 
-例は [custom/effects.tsx](../../remotion-jizura/examples/custom/effects.tsx) と
-[CustomEffects.tsx](../../remotion-jizura/examples/custom/CustomEffects.tsx)。
+例は [custom/effects.tsx](../../examples/custom/effects.tsx) と
+[CustomEffects.tsx](../../examples/custom/CustomEffects.tsx)。
 実装・検証・未確認条件は [09の結果](09-custom-effects.md)を参照。
 
 段階11で組み込みの意味metadata/searchを追加した。09のfactory.metadataと
@@ -693,7 +693,7 @@ inspection内の独自metadataは変更せず、選択情報は下記の別catal
 公開値 `sliceGlitch` と型 `SliceGlitchParams` を追加した。
 これはRemotionの `createEffect` による `EffectDescriptor` を返す画像factoryで、
 09のglyph/layout/decor宣言とは型・schema・実行境界を分ける。
-型・実装は [slice-glitch.ts](../../remotion-jizura/src/effects/slice-glitch.ts)。
+型・実装は [slice-glitch.ts](../../src/effects/slice-glitch.ts)。
 `JizuraScene`/`JizuraCut` のprops、初期7effect、自動候補・seed、inspectionは変更しない。
 
 ```tsx
@@ -739,7 +739,7 @@ JIZURA接続は利用側の単一 `HtmlInCanvas` wrapperを採用した。
 wrapper外のDOM/背景は加工対象外。複数Scene/任意DOM全合成の保証は今回未測定。
 独立画像は公開 `CanvasImage` で同factoryを使用する。
 
-[実例](../../remotion-jizura/examples/image-effects/ImageEffects.tsx)は同じCut宣言を
+[実例](../../examples/image-effects/ImageEffects.tsx)は同じCut宣言を
 resolveSceneへ渡し、解決済み `[from,end)`、Cut seed、frame-fromから加工を発火する。
 空白はdisabled、Cut開始でframe0へ戻り、終了frameでは無効化する。
 これはcaller側のsidecarで、新しいCut.fx/decor指定や保存project契約ではない。
@@ -761,8 +761,8 @@ computed amount/seed/frame/disabled等の自由なGUI書換えやUI Saveボタ�
 ## 段階11のcatalog/search契約（2026-10-03）
 
 公開値`getEffectCatalog`、`searchEffects`と型`CatalogEntry`、`CatalogParameter`、
-`CatalogQuery`を追加した。[型](../../remotion-jizura/src/catalog-types.ts)と
-[意味情報・検索](../../remotion-jizura/src/catalog.ts)がpackage内のsource。
+`CatalogQuery`を追加した。[型](../../src/catalog-types.ts)と
+[意味情報・検索](../../src/catalog.ts)がpackage内のsource。
 
 ```ts
 getEffectCatalog(): readonly CatalogEntry[];
@@ -779,7 +779,7 @@ catalogはコードを持たない深いfreeze済みJSONデータで、同じrea
 autoSelect=trueは既存7件だけ。旧未移植候補は別reportで管理し、この取得結果に入れない。
 
 callerの独自factoryや標準Remotion packageは既定catalogへ登録しない。
-[例のcatalog](../../remotion-jizura/examples/catalog/entries.tsx)は09のfactory.metadataから
+[例のcatalog](../../examples/catalog/entries.tsx)は09のfactory.metadataから
 scalar schemaを変換し、独自3件と標準blurをcaller所有の一覧へ補う（全12件）。
 独自metadataそのものや既存inspectionのshapeは維持する。
 caller提供の一覧は呼出側で保持・検証する。検索は実行用registryやfactory lookupを提供しない。
@@ -809,7 +809,7 @@ groupは完全一致、tags/uses/conditionsは各指定値が同じfieldに完�
 すべてのfilterをANDし、入力順を保つ。省略/空queryは全件、該当なしは空配列。
 結果配列はfreezeするがcallerのentryは変異・freezeしない。ランキング/自然言語推論はない。
 
-[検索例と実Player一覧](../../remotion-jizura/examples/catalog/README.md)に
+[検索例と実Player一覧](../../examples/catalog/README.md)に
 静かな保持・短いキメ・控えめな装飾の例、条件、再生成commandを記録する。
 [旧候補の分類と確定5件](EFFECT-CANDIDATES.md)は公開実行APIとは分ける。
 
@@ -861,4 +861,4 @@ bracketsはfront。現在frameの論理glyph boxを使い、nullでは旧中央f
 大きいpad/stroke、縦長やoffsetの組み合わせではcanvas端へ触れ、clipされうる。
 線を自動で内側へfitする仕様ではない。端点入力の技術成立と推奨presetは区別する。
 
-[実装・技術検証と制約](13-first-effect-batch.md)、[公開利用例](../../remotion-jizura/examples/batch/README.md)を参照。
+[実装・技術検証と制約](13-first-effect-batch.md)、[公開利用例](../../examples/batch/README.md)を参照。

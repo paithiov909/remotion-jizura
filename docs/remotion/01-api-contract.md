@@ -6,11 +6,11 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
-- [engine/index.ts](../../engine/index.ts)、[planner.ts](../../engine/planner.ts)、
-  [renderer.ts](../../engine/renderer.ts)、[text.ts](../../engine/text.ts)、[util.ts](../../engine/util.ts)。
-- [effectの型](../../effects/types.ts)、[基本layout](../../effects/core/layouts.ts)、
-  [基本animation](../../effects/core/animation.ts)、[フォントサービス](../../ui/services/fonts.js)。
+- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
+- [legacy/jizura/engine/index.ts](../../legacy/jizura/engine/index.ts)、[planner.ts](../../legacy/jizura/engine/planner.ts)、
+  [renderer.ts](../../legacy/jizura/engine/renderer.ts)、[text.ts](../../legacy/jizura/engine/text.ts)、[util.ts](../../legacy/jizura/engine/util.ts)。
+- [effectの型](../../legacy/jizura/effects/types.ts)、[基本layout](../../legacy/jizura/effects/core/layouts.ts)、
+  [基本animation](../../legacy/jizura/effects/core/animation.ts)、[フォントサービス](../../legacy/jizura/ui/services/fonts.js)。
 
 ## 目的と成果物
 

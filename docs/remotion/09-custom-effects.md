@@ -5,13 +5,13 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[root README](../../README.md)、[作業一覧](README.md)、
+- [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、08の結果。
-- [API](API.md)、[初期検証](VALIDATION.md)、[package README](../../remotion-jizura/README.md)。
-- [公開型](../../remotion-jizura/src/types.ts)、[宣言](../../remotion-jizura/src/effects/declarations.ts)、
-  [ScenePlan](../../remotion-jizura/src/core/scene-plan.ts)、[描画](../../remotion-jizura/src/canvas/effect-frame.ts)、
-  [計測](../../remotion-jizura/src/canvas/service.ts)、[外部consumer検証](../../remotion-jizura/tests/consumer-validation.mjs)。
-- [旧追加契約](../EXPRESSION_PACKS.md)は参考とし、新APIにAE宣言や旧global facadeを持ち込まない。
+- [API](API.md)、[初期検証](VALIDATION.md)、[package README](../../README.md)。
+- [公開型](../../src/types.ts)、[宣言](../../src/effects/declarations.ts)、
+  [ScenePlan](../../src/core/scene-plan.ts)、[描画](../../src/canvas/effect-frame.ts)、
+  [計測](../../src/canvas/service.ts)、[外部consumer検証](../../tests/consumer-validation.mjs)。
+- [旧追加契約](../../legacy/jizura/docs/EXPRESSION_PACKS.md)は参考とし、新APIにAE宣言や旧global facadeを持ち込まない。
 
 ## 目的・成果物
 
@@ -52,11 +52,11 @@
 
 ## 段階08からの入口（2026-10-03）
 
-[08の結果](08-review-workbench.md)と[レビュー例の手順](../../remotion-jizura/examples/review/README.md)を読む。
+[08の結果](08-review-workbench.md)と[レビュー例の手順](../../examples/review/README.md)を読む。
 `examples/review/inputs.tsx` / `ReviewWorkbench.tsx`のtarget/reference 2Cutを利用する。
 全seed・center/decor paramsを固定したcombined→edited→combinedの保存JSON、
-frame6/24/52とreference84/112、9動画、環境/hash対応はignored `dist/remotion/stage08/`。
-再生成は`node remotion-jizura/tests/review-browser.mjs`。新APIによる局所修正・復元の比較入口とする。
+frame6/24/52とreference84/112、9動画、環境/hash対応はignored `artifacts/remotion/stage08/`。
+再生成は`node tests/review-browser.mjs`。新APIによる局所修正・復元の比較入口とする。
 
 08は例側だけの変更で公開APIを追加していない。`id`はReact key/開発ラベル、
 `candidate`/`input`は例のprops、JSONは公開プロジェクト形式ではない。
@@ -96,7 +96,7 @@ Player選択・Studio保存・JSON編集は自動同期されず、全入力の�
 
 ### 変更ファイル
 
-- 公開型/構成：`remotion-jizura/src/custom-types.ts`、`src/inspection.ts`、
+- 公開型/構成：`src/custom-types.ts`、`src/inspection.ts`、
   `src/types.ts`、`src/index.ts`。
 - 解決/実行：同packageの `src/effects/custom.ts`、`src/effects/declarations.ts`、
   `src/effects/motion.ts`、`src/core/scene-plan.ts`、`src/canvas/custom-layout.ts`、
@@ -118,26 +118,26 @@ Player選択・Studio保存・JSON編集は自動同期されず、全入力の�
 - `npm run typecheck:remotion`：成功。schemaのnumber/enum、空schema、group mismatchの型ケースを含む。
 - `npm run check:remotion`：最終51/51成功（既存42＋独自9）、型検査/build成功。
   customのNode計測はstubであり、font/画素の証拠は次の実browserと分離した。
-- 新command `node remotion-jizura/tests/custom-browser.mjs`：成功。
+- 新command `node tests/custom-browser.mjs`：成功。
   2実Playerで同一frame、逆seek、snapshot変更、12→32→12の局所振幅変更/復元、固定reference、
   別Scene同IDの異定義、同ID/同paramsの関数差し替え、StrictMode再mount/cache再生成を確認。
   Canvas alpha/transform復元、最終owned font face0。baseline/editedの各11 PNGは
   Player対Remotionで画素差0、保存JSONを再読込した復元frame24も差0。
   concurrency2で60frame/2.5秒MP4を生成・全frame decode。MP4はlossyでPNG一致と分離。
-- 新command `node remotion-jizura/tests/custom-consumer.mjs`：成功。
+- 新command `node tests/custom-consumer.mjs`：成功。
   既存consumer gateで実tarballをrepository外へinstall（workspace symlinkなし）、
   callerの3定義・公開型ケースをstrict TS検査し、baseline/editedの22実PNGを画素差0で確認。
   旧例11PNGも一致。packed importsは全てpackage内部/peerに限定し、deep importを拒否。
   最終ソースの再pack後に検証し、packed/emitted JS・d.ts計64ファイルのbyte一致と
   package内部/peerの148 importを確認した。installにはregistryまたはnpm cacheが必要。
-- `node remotion-jizura/tests/effect-browser.mjs`：旧7effectの参照283比較で画素差0、
+- `node tests/effect-browser.mjs`：旧7effectの参照283比較で画素差0、
   StrictMode/複数Scene/seek/cache再生成/cleanup成功。旧例61並列PNGも全frame一致。
   MP4の最大frame平均channel差1.42619213（lossy）、61frameの最も近い原画を確認。
   初回は上記index静的検査でexport部分が停止し、entry修正後に全体を再実行して成功。
-- `node remotion-jizura/tests/review-browser.mjs`：08の9案の実Player、保存/復元、
+- `node tests/review-browser.mjs`：08の9案の実Player、保存/復元、
   99 PNG一致、9本60frame動画decode、target/reference loopと局所編集回帰を確認。
 - `npm run check`：参照4target build・出力/契約/i18n・ja/en AE object-model mock成功。
-  `npm run spike:build && npm run spike:test`：保存spike build/Node VM/AE model mock成功。
+  `npm run spike:build && npm run spike:test`：保存spike legacy/jizura/build/Node VM/AE model mock成功。
   Adobe/CEP実機の証拠ではない。
 - 変更Markdown11ファイルのローカルリンク161件と未追跡を含む空白検査、
   `git diff --check`：成功。一時checkerは `/tmp/jizura-stage09-files.txt` の変更一覧から検査した。
@@ -147,7 +147,7 @@ Player選択・Studio保存・JSON編集は自動同期されず、全入力の�
 
 ### 実描画・目視の範囲
 
-ignored `dist/remotion/stage09/`へ、baseline/edited JSON、prepared/measured snapshot、
+ignored `artifacts/remotion/stage09/`へ、baseline/edited JSON、prepared/measured snapshot、
 Player/export22PNG、復元PNG、custom.mp4、環境/font/hash対応のcustom-result.json、
 custom-consumer-result.jsonを保存。生成物はcommit対象ではない。
 Node26.10.0、React19.3.0、Remotion4.0.532、HeadlessChrome154、640×360/24fps、

@@ -5,10 +5,10 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
+- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
 - [段階01](01-api-contract.md)・段階02の結果、[確定API](API.md)、パッケージREADME。
-- [planner.ts](../../engine/planner.ts)、[util.ts](../../engine/util.ts)、
-  [types.ts](../../engine/types.ts)、[effectの型](../../effects/types.ts)。
+- [planner.ts](../../legacy/jizura/engine/planner.ts)、[util.ts](../../legacy/jizura/engine/util.ts)、
+  [types.ts](../../legacy/jizura/engine/types.ts)、[effectの型](../../legacy/jizura/effects/types.ts)。
 
 ## 目的と成果物
 
@@ -64,33 +64,33 @@ API.mdの正確な3Cut例・code point範囲・escape・上限を契約テスト
 
 ### 実装と判断
 
-- [text.ts](../../remotion-jizura/src/core/text.ts)が公開 `parseLines` とCut本文検証を担当。
+- [text.ts](../../src/core/text.ts)が公開 `parseLines` とCut本文検証を担当。
   CR/LF・空白・escape・手動境界・code point強調範囲・source・入力上限を実装。
   構造化本文は再parseせず、範囲をコピー・sortし、重複を拒否、隣接を統合する。
-- [scripts.ts](../../remotion-jizura/src/core/scripts.ts)がutilの文字分類とplannerのscript fallback、
+- [scripts.ts](../../src/core/scripts.ts)がutilの文字分類とplannerのscript fallback、
   chunkText、必要なsplitLines分岐を移植。Intlを呼ばず、tokenごとの強調を分割/結合へ追従。
   長いLatin単語は保持しdash後だけ分割。自動chunk内には内部空白がなく、Latinの
   splitWords分岐はここでは不要。静止組版での改行処理は04で追加する。
-- [timing.ts](../../remotion-jizura/src/core/timing.ts)が順次/明示配置、先頭からの端数配分、
+- [timing.ts](../../src/core/timing.ts)が順次/明示配置、先頭からの端数配分、
   safe integer加算、混在・重複・範囲外・不足時間を検証。明示配置のsort後も宣言indexを保存。
   入退場は旧秒式を丸め、明示値を確保してD-1予算で自動値を比例縮小する。
-- [random.ts](../../remotion-jizura/src/core/random.ts)は旧numeric hash・UTF-16 FNV-1a・
+- [random.ts](../../src/core/random.ts)は旧numeric hash・UTF-16 FNV-1a・
   mulberry32の数値演算を保持。API version 1のCut/group/slot/params/item seed導出を実装。
   旧plannerの単一stream・history抽選との差はAPI.mdどおり。frame時刻で乱数を消費しない。
-- [declarations.ts](../../remotion-jizura/src/effects/declarations.ts)が7factoryの入力コピー・検証、
+- [declarations.ts](../../src/effects/declarations.ts)が7factoryの入力コピー・検証、
   候補順・等確率選択・seed導出・parameter補完を担当。centerのfont用chance/pickと
   decorの旧seed用intを消費し、完全bag生成後に明示paramsを上書き。0/false/seed0を保持。
   **宣言/parameter計画用catalogであり、実effectのruntime registryではない。**
   render/apply/drawコールバックは存在せず、7effectが移植済みという意味ではない。
-- [style.ts](../../remotion-jizura/src/core/style.ts)はFontSpec全置換、palette key別merge、
+- [style.ts](../../src/core/style.ts)はFontSpec全置換、palette key別merge、
   色正規化、Style入力検証を実装。centerのtrackはparams→Style→autoの順で解決し、
   `trackSource`と`explicitParams`をplanへ残す。Scene基底背景はScene.palette.bgを使う。
-- [scene-plan.ts](../../remotion-jizura/src/core/scene-plan.ts)の `prepareScene` はReact非依存。
+- [scene-plan.ts](../../src/core/scene-plan.ts)の `prepareScene` はReact非依存。
   `PreparedScene/PreparedCut`へ本文・時刻・font/Style・effect/seed/paramsを確定し、
   callerのデータを凍結せず、新しいplanを再帰的にfreezeする。Scene本文の入力合計も
   100000 code pointsまで（文字列は構文を含む入力、ParsedChunkは本文）として検証する。
   入力エラーはScene→children→宣言順Cut→時間集合、Cut内はAPIの指定順で報告する。
-- [collect-cuts.ts](../../remotion-jizura/src/react/collect-cuts.ts)が直下Cut・配列・Fragmentを
+- [collect-cuts.ts](../../src/react/collect-cuts.ts)が直下Cut・配列・Fragmentを
   深さ優先で収集。空の子を無視し、DOM/Sequence/portal/任意コンポーネントを拒否。
   任意コンポーネントを呼ばない。React 19の非列挙key getterを読まず、keyを計画から除外する。
   `JizuraScene`は `prepareSceneFromProps` 経由で接続済み。
@@ -133,7 +133,7 @@ awaitした後、時間順の `measureCut(cut, scene)` をawaitする。`ScenePl
 通常sandboxでの最初のbuildは `spawnSync tsc EPERM` で失敗したため、許可された
 sandbox外実行で同じnpmコマンドを検証した。buildスクリプト自体は変更していない。
 rootのビルド経路は変更していないため `npm run check` とspikeチェックは今回再実行していない。
-生成ESM/declarationは無視対象の `remotion-jizura/dist/` のみ。
+生成ESM/declarationは無視対象の `dist/` のみ。
 
 ### 制約と次の入口
 

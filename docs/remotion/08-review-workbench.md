@@ -5,14 +5,14 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[root README](../../README.md)、[作業一覧](README.md)、
+- [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ。
 - [07の結果](07-scene-validation.md)、[API](API.md)、[初期検証](VALIDATION.md)、
-  [package README](../../remotion-jizura/README.md)。font失敗を扱う場合は[04の追補](04-static-canvas.md)も読む。
-- [EffectSamples/登録例](../../remotion-jizura/examples/StudioRoot.tsx)、
-  [Player例](../../remotion-jizura/examples/player/main.tsx)、
-  [scene checks](../../remotion-jizura/tests/scene-browser.mjs)、
-  [Studio checks](../../remotion-jizura/tests/studio-validation.mjs)。
+  [package README](../../README.md)。font失敗を扱う場合は[04の追補](04-static-canvas.md)も読む。
+- [EffectSamples/登録例](../../examples/StudioRoot.tsx)、
+  [Player例](../../examples/player/main.tsx)、
+  [scene checks](../../tests/scene-browser.mjs)、
+  [Studio checks](../../tests/studio-validation.mjs)。
 
 ## 目的・成果物
 
@@ -56,7 +56,7 @@ examplesと小さな開発用出力を中心にし、公開API・effect数・導
 
 ### 決定と変更ファイル
 
-- `remotion-jizura/examples/review/inputs.tsx`：center/pop/wipe/drift/breathe/kasumi/checkerStrip
+- `examples/review/inputs.tsx`：center/pop/wipe/drift/breathe/kasumi/checkerStrip
   の単独7案、combined、editedの9案。歌詞「新しい*朝*が来た」、font/解像度/fps/
   Scene seed、2Cutの時間を固定。Cut seed1234/5678、全effect seed、全center/decor paramsを明示。
   layoutは必須なので「単独」はcenter＋対象1effect。無効なphaseの時間は既存契約に従い0。
@@ -95,14 +95,14 @@ fontは段階04と同じTTF（SHA256 `c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32
 | コマンド | 結果・証拠の範囲 |
 | --- | --- |
 | `npm run check:remotion` | strict TS/TSX、ESM/型build、42件Node契約成功。font契約はmock |
-| `node remotion-jizura/tests/review-browser.mjs` | 実Playerの9案×11代表frame、逆順seek52→6→24→112→24、combinedへの復元、StrictMode再mount成功。target57→58→59→0、reference117→118→119→60の実再生loopを確認 |
+| `node tests/review-browser.mjs` | 実Playerの9案×11代表frame、逆順seek52→6→24→112→24、combinedへの復元、StrictMode再mount成功。target57→58→59→0、reference117→118→119→60の実再生loopを確認 |
 | 同commandの実書き出し | 各案の保存JSONを再読込し同じinputPropsでselectComposition。frame0/6/12/24/43/52/59/60/84/112/119の99PNGが実Playerと全画素一致。edited target frame24はcombinedと異なり、固定reference4frameは全9案で同じ。復元JSONから再取得したframe24も画素差0 |
 | 同commandの動画 | 9本、各target frame0〜59、H.264 CRF1/yuv444p/concurrency2、640×360/24fps/60frame/2.5秒。ffprobe metadata・全frame decode成功。各動画の代表7frameとPNGの平均channel差は最大1.555197（圧縮/RGB-YUV差、PNG完全一致と区別）。全動画frameのPNG照合ではなく代表frame照合 |
-| `npm run studio:remotion -- --port=3109 --no-open --public-dir=../dist/remotion/stage04/assets` / `node remotion-jizura/tests/review-studio.mjs` | 実Studio保存backendでcombined→edited→combinedをsourceへ保存し、毎回full reload。各回frame24/84/6/112/24の計15PNGが対応exportと画素差0/待機handle0。保存前の初期candidate frame24も一致。root探索・computed props拒否を解消。sourceは復元済み |
-| `JIZURA_STUDIO_URL=http://localhost:3109 node remotion-jizura/tests/studio-validation.mjs` | 新しい登録入口で既存LyricsDemo13frameが段階07の比較hashと一致。Sequence境界/繰り返しseekの回帰 |
-| `npm exec --workspace remotion-jizura -- vite build --config examples/player/vite.config.mjs --outDir ../../../dist/remotion/stage08/player` | 最終Player例のproduction bundle成功。既存のuse-client/outDir/chunk-size warningのみ |
+| `npm run studio:remotion -- --port=3109 --no-open --public-dir=artifacts/remotion/stage04/assets` / `node tests/review-studio.mjs` | 実Studio保存backendでcombined→edited→combinedをsourceへ保存し、毎回full reload。各回frame24/84/6/112/24の計15PNGが対応exportと画素差0/待機handle0。保存前の初期candidate frame24も一致。root探索・computed props拒否を解消。sourceは復元済み |
+| `JIZURA_STUDIO_URL=http://localhost:3109 node tests/studio-validation.mjs` | 新しい登録入口で既存LyricsDemo13frameが段階07の比較hashと一致。Sequence境界/繰り返しseekの回帰 |
+| `npm exec -- vite build --config examples/player/vite.config.mjs --outDir ../../artifacts/remotion/stage08/player` | 最終Player例のproduction bundle成功。既存のuse-client/outDir/chunk-size warningのみ |
 | `npm run check` | 保存した旧sourceの型/i18n/engine/effect契約、4種build、syntax/output/catalog、日英AE mock成功。Adobe実機ではない |
-| `npm run spike:build` / `npm run spike:test` | 保存spike build/Node VM・AE object-model mock成功 |
+| `npm run spike:build` / `npm run spike:test` | 保存spike legacy/jizura/build/Node VM・AE object-model mock成功 |
 | `node --check`（追加mjs2本） / `python3 /tmp/jizura-stage08-doc-check.py` / `git diff --check` | 構文、変更Markdown7本のローカルリンク107件、追跡/未追跡18ファイルの空白を確認。欠落/空白エラー0 |
 
 最初のsandbox内buildは既知の `spawnSync tsc EPERM`。同じcheckを通常実行環境で
@@ -112,12 +112,12 @@ fontは段階04と同じTTF（SHA256 `c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32
 
 ### 出力・目視・レビューの手数
 
-新しい生成出力はignored `dist/remotion/stage08/`へ保存する。
+新しい生成出力はignored `artifacts/remotion/stage08/`へ保存する。
 `<name>.json`、`<name>-<frame>.png`、9本の `<name>.mp4`、`restored-24.png`、
 Player/StudioのPNG、`review-result.json` / `studio-review-result.json`。
 前者に全入力、入力file/hash、font/environment、frame/PNG hash、動画対応とloop履歴を記録。
-font/OFLは既存 `dist/remotion/stage04/assets/`、取得手順とChrome/ffmpeg前提は
-[例の手順](../../remotion-jizura/examples/review/README.md)に記録。baseline fixtureは追加/再生成しない。
+font/OFLは既存 `artifacts/remotion/stage04/assets/`、取得手順とChrome/ffmpeg前提は
+[例の手順](../../examples/review/README.md)に記録。baseline fixtureは追加/再生成しない。
 
 担当agentは9案のframe6/24/52のcontact sheet、9動画をdecodeした
 frame0/6/12/24/43/52/59のfilmstrip、combined/editedのPlayer画面とeditedのStudio画面を目視。

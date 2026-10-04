@@ -5,11 +5,11 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[root README](../../README.md)、[作業一覧](README.md)、
+- [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、08〜10の結果。
-- [API](API.md)、[package README](../../remotion-jizura/README.md)、09のmetadataと10の適用境界。
-- [旧登録順](../../effects/index.ts)、[カタログfixture](../../tests/baseline/v1/registry.json)、
-  [pack契約](../EXPRESSION_PACKS.md)、[旧部品説明](../legacy/README.md)、`effects/core/`・`effects/packs/`。
+- [API](API.md)、[package README](../../README.md)、09のmetadataと10の適用境界。
+- [旧登録順](../../legacy/jizura/effects/index.ts)、[カタログfixture](../../legacy/jizura/tests/baseline/v1/registry.json)、
+  [pack契約](../../legacy/jizura/docs/EXPRESSION_PACKS.md)、[旧部品説明](../../legacy/jizura/docs/legacy/README.md)、`legacy/jizura/effects/core/`・`legacy/jizura/effects/packs/`。
 
 ## 目的・成果物
 
@@ -69,7 +69,7 @@ AIが読めるmetadataと、人間が見られる08の比較例を対応させ�
   標準blur radiusのeditor default40と必須の有限入力/比較例4pxも区別した。
 - 検索はNFKC・case-insensitive substring、text token/各filterはAND、tag/use/conditionは完全一致、順序維持。
   自然言語ranking・factory lookup・可変global登録は設けない。
-  [一覧](../../remotion-jizura/examples/catalog/README.md)へ用途3例、実Player、比較例、代表動画を接続した。
+  [一覧](../../examples/catalog/README.md)へ用途3例、実Player、比較例、代表動画を接続した。
   09の3entryは同じ組み合わせ例、画像2entryの動画はcombined例であることを表示する。
   Viteの開発middlewareで既存ignored動画を供給し、静的bundleへ生成assetを混ぜない。
 - [分類sourceと選定資料](EFFECT-CANDIDATES.md)から通常860件を集計。
@@ -100,12 +100,12 @@ AIが読めるmetadataと、人間が見られる08の比較例を対応させ�
 | command | 結果・範囲 |
 | --- | --- |
 | `npm run typecheck:remotion` / `npm run check:remotion` | strict型/build、57/57 Node契約成功（新catalog4件）。旧font計測ケースはstub。group/schema型、不正宣言、catalog全8件のparameter範囲/default/鍵、検索、重複/欠落のnegative gateを確認 |
-| 新`node remotion-jizura/scripts/inventory-legacy.mjs` | 860件すべてfixture/order一致、重複・未分類・古い注釈IDを検出、通常と特殊2件の分離成功。計測呼出0。集計結果はdist |
-| 新`node remotion-jizura/tests/catalog-browser.mjs` | 実Chrome/Playerでmetadata12件、用途3検索、group/名前検索、12件の代表frame、再選択/復元、対応説明を確認。同じbrowserで元の08/09/10例を直接描いた12PNGとraw全画素一致。9動画URLのHTTP200/MIMEとファイルbyte一致 |
-| `node remotion-jizura/tests/consumer-validation.mjs` | 実tarballをrepo外へinstall（symlinkなし）、新catalog型/検索とdeep import拒否、旧例11実Remotion PNGが段階07 hashと一致。73packed files/160importsを確認。実consumerのmetadata8件を別Node確認でlocal catalogと全JSON一致 |
+| 新`node scripts/inventory-legacy.mjs` | 860件すべてfixture/order一致、重複・未分類・古い注釈IDを検出、通常と特殊2件の分離成功。計測呼出0。集計結果はdist |
+| 新`node tests/catalog-browser.mjs` | 実Chrome/Playerでmetadata12件、用途3検索、group/名前検索、12件の代表frame、再選択/復元、対応説明を確認。同じbrowserで元の08/09/10例を直接描いた12PNGとraw全画素一致。9動画URLのHTTP200/MIMEとファイルbyte一致 |
+| `node tests/consumer-validation.mjs` | 実tarballをrepo外へinstall（symlinkなし）、新catalog型/検索とdeep import拒否、旧例11実Remotion PNGが段階07 hashと一致。73packed files/160importsを確認。実consumerのmetadata8件を別Node確認でlocal catalogと全JSON一致 |
 | `npm run check` | 保持した旧sourceの型/i18n/engine/effect、4target build、出力/日英registry、AE object-model mock。Adobe/CEP実機の証拠ではない |
 | `npm run spike:build` / `npm run spike:test` | 保持spike build、Node VM/AE object-model mock。実機検証ではない |
-| `npm exec --workspace remotion-jizura -- vite build --config examples/player/vite.config.mjs --outDir ../../../dist/remotion/stage11/player` | 最終Player入口/catalog routeを含むproduction bundle成功。動画は同梱しない。既存use-client/chunk-size warningのみ |
+| `npm exec -- vite build --config examples/player/vite.config.mjs --outDir ../../artifacts/remotion/stage11/player` | 最終Player入口/catalog routeを含むproduction bundle成功。動画は同梱しない。既存use-client/chunk-size warningのみ |
 | `node --check`（追加/変更mjs6本） / `python3 /tmp/jizura-stage11-doc-check.py` / `git diff --check` | 変更30ファイル（未追跡を含む）の空白、Markdown11本のローカルリンク192件、mjs構文成功。欠落/空白エラー0 |
 
 sandbox内checkは既知のspawnSync tsc EPERMで停止し、許可された通常環境で同commandを再実行した。
@@ -125,7 +125,7 @@ Ubuntuの再起動で進行中browser/consumer/root/spikeのprocessを失った�
 Node26.10.0、React19.3.0、Remotion4.0.532、Chrome154/Linux、640×360/24fps、
 DPR2、swangle、Noto Sans JP700/normal。font SHA256は
 `c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`。
-生成JSON/24比較PNG・UI screenshots/ログはignored `dist/remotion/stage11/`。
+生成JSON/24比較PNG・UI screenshots/ログはignored `artifacts/remotion/stage11/`。
 動画は08〜10の既存生成物9本を再利用し、新movieやbaselineは作っていない。
 
 - 静かな保持：center/breathe/offsetLines/glyphWave。静止配置と小さい周期運動を候補として出す。
@@ -148,7 +148,7 @@ catalog sourceの視覚pathはrepo例の対応資料で、外部packageへasset�
 
 12は[11からの入口](12-port-validation.md#段階11からの入口2026-10-03)から共通harnessを作る。
 混在glyph/強調、item中心とtrack、step、null/current box、画像target/backendをcaseとして扱う。
-13は固定5件、14は[一覧の選択入口](../../remotion-jizura/examples/catalog/README.md)を使用する。
+13は固定5件、14は[一覧の選択入口](../../examples/catalog/README.md)を使用する。
 
 ## 段階09のmetadata引き継ぎ（2026-10-03）
 
@@ -160,7 +160,7 @@ checkerStripのvはv%3で行数、kasumiのnは2+(n%2)で帯数となる。r等�
 使わない旧共有paramsもあるため、全keyを実効的な調整値と説明しない。
 組み込み候補への自動参加や候補順の変更は09では行っていない。
 [API追補](API.md#段階09の拡張契約2026-10-03)と
-[独自定義](../../remotion-jizura/examples/custom/effects.tsx)を形式の入口にする。
+[独自定義](../../examples/custom/effects.tsx)を形式の入口にする。
 
 ## 段階10の画像effect引き継ぎ（2026-10-03）
 

@@ -5,9 +5,9 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
+- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
 - 段階01〜04の結果、[確定API](API.md)、パッケージREADME。
-- [renderer.ts](../../engine/renderer.ts)、[基本layoutのmainDraw](../../effects/core/layouts.ts)。
+- [renderer.ts](../../legacy/jizura/engine/renderer.ts)、[基本layoutのmainDraw](../../legacy/jizura/effects/core/layouts.ts)。
 - 採用Remotion版の `useCurrentFrame`、`useVideoConfig`、Sequence、描画待機の公式資料。
 
 ## 目的と成果物
@@ -47,14 +47,14 @@ Scene範囲外は背景もclearする。plan・item・bboxを前frameから変�
 
 ## 段階04からの実装入口（2026-10-03）
 
-[CanvasMeasurementService](../../remotion-jizura/src/canvas/service.ts)と `finalizeScene` が
+[CanvasMeasurementService](../../src/canvas/service.ts)と `finalizeScene` が
 font準備後に `ScenePlan<CutGeometry>` を確定する。geometryはitemとglyph配列、静止boxを持つ。
-[JizuraScene](../../remotion-jizura/src/react/JizuraScene.tsx)は資源の待機・破棄と描画前のhandle解放を接続済み。
-[drawStaticFrame](../../remotion-jizura/src/canvas/static-frame.ts)はScene範囲内で **先頭の計画Cutだけ** を描く。
+[JizuraScene](../../src/react/JizuraScene.tsx)は資源の待機・破棄と描画前のhandle解放を接続済み。
+[drawStaticFrame](../../src/canvas/static-frame.ts)はScene範囲内で **先頭の計画Cutだけ** を描く。
 05はこの暫定選択を整数active判定に置き換え、phase/量子化の評価とframe用描画entryを追加する。
 planを変更せず、Scene間でmetrics/Canvasを共有しない。centerの完全なgeometryは06で更新する。
 
-`npm run check:remotion` と `node remotion-jizura/tests/canvas-browser.mjs` が既存の検証入口。
+`npm run check:remotion` と `node tests/canvas-browser.mjs` が既存の検証入口。
 固定フォントの配置・取得方法と実CLI/Studio証拠は[04の結果](04-static-canvas.md)を参照。
 04のpixel差0は水平静止描画の証拠であり、Cut切り替え・Sequence・effectの証拠ではない。
 
@@ -90,9 +90,9 @@ planを変更せず、Scene間でmetrics/Canvasを共有しない。centerの完
 
 ### 変更ファイル
 
-- source新規：`remotion-jizura/src/core/frame.ts`、`src/canvas/frame.ts`。
+- source新規：`src/core/frame.ts`、`src/canvas/frame.ts`。
 - source更新：`src/react/JizuraScene.tsx`、`src/canvas/static-frame.ts`（共通drawItems抽出とscale対応）。
-- 例：`remotion-jizura/examples/index.tsx` にTimedCutsとoffset/motionFps props。
+- 例：`examples/index.tsx` にTimedCutsとoffset/motionFps props。
 - テスト：新規 `tests/frame.test.mjs`、`tests/frame-browser.mjs`、更新 `tests/browser-entry.jsx`。
 - 文書：本メモ、06の開始入口、作業一覧、PLAN、APIの実装状態、ルート/パッケージREADME。
   過去の04の先頭Cutのみ・静止subsetの証拠は保持した。
@@ -109,18 +109,18 @@ preview harnessとStudioはviewport1280×800、DPR2。PNGはdesign解像度を�
 | 実行 | 結果・証拠の範囲 |
 | --- | --- |
 | `npm run check:remotion` | strict型検査・ESM/型build・35件Node契約成功。新規5件で境界・phase・D1/D2・量子化・作業用データを検証。font Node部分はmock |
-| `node remotion-jizura/tests/frame-browser.mjs` | 実FontFace/CanvasとReact context harness。0→30→10→30、Scene外clear、同一Canvas保持、StrictMode、nested Sequence、複数Scene、再mount、計測cache/plan再生成、量子化姿勢の画素一致。3秒font準備中のseek後に最新frameを描画、最後のface/handle数0 |
+| `node tests/frame-browser.mjs` | 実FontFace/CanvasとReact context harness。0→30→10→30、Scene外clear、同一Canvas保持、StrictMode、nested Sequence、複数Scene、再mount、計測cache/plan再生成、量子化姿勢の画素一致。3秒font準備中のseek後に最新frameを描画、最後のface/handle数0 |
 | 同frame-browserの実Remotion still | frame0/9/10/11/14/15/29/30/47/48/119のPNG。4Cutは異なる画素、1frameだけ一瞬を表示、空白全域は基底背景、終了後は全域透明 |
 | 同frame-browserのSequence/量子化 | Sequence offset12/60、それぞれlocal0/10/15/30/47/48はoffset0と全pixel一致。motionFps12のframe9/10/11/30も切り替えを遅らせず一致 |
 | 同frame-browserの `renderFrames` | concurrency1でframe0..49の50PNGを取得。全frameが直接取得した該当Cut/空白/終了PNGと全pixel一致（差分0） |
 | 同frame-browserの `renderMedia` / ffprobe / ffmpeg | concurrency2、H.264 CRF1/yuv444p、640×360/24fps/50frame（約2.083秒）。全decode成功。全frameの最も近い4Cut/空白/黒終了anchorが期待通り、平均channel差は次候補の1/4未満。channel最大差11、frame平均差最大0.66978。非可逆圧縮とRGB/YUV変換を含むためPNGの完全一致と区別 |
-| `node remotion-jizura/tests/canvas-browser.mjs` | 04の4条件（標準・上書き・小サイズ・透明）の参照pixel差0を維持。準備失敗・caller face・cleanupも成功 |
-| `npm run studio:remotion -- --port=3105 --no-open --public-dir=../dist/remotion/stage04/assets` | 実Studio起動・bundle成功。確認後停止 |
-| `node dist/remotion/stage05/studio-check.mjs` | 無視対象の一時probe。実Studioで0→30→10→30→11→48、同frame画素一致、ready=true、640×360、handle0、Scene例のrender errorなし。frame48はSequence終了でCanvas unmount |
+| `node tests/canvas-browser.mjs` | 04の4条件（標準・上書き・小サイズ・透明）の参照pixel差0を維持。準備失敗・caller face・cleanupも成功 |
+| `npm run studio:remotion -- --port=3105 --no-open --public-dir=artifacts/remotion/stage04/assets` | 実Studio起動・bundle成功。確認後停止 |
+| `node artifacts/remotion/stage05/studio-check.mjs` | 無視対象の一時probe。実Studioで0→30→10→30→11→48、同frame画素一致、ready=true、640×360、handle0、Scene例のrender errorなし。frame48はSequence終了でCanvas unmount |
 | `python3 /tmp/jizura-stage05-check.py` / `git diff --check` | 変更Markdown7ファイル91ローカルリンク欠落0、公開source62importはpackage内とReact/Remotionだけ。追跡/未追跡15ファイルに空白エラーなし |
-| `node --check remotion-jizura/tests/frame-browser.mjs` / `node --check remotion-jizura/tests/frame.test.mjs` | 両方成功。JSX harnessはVite bundleで構文検証 |
+| `node --check tests/frame-browser.mjs` / `node --check tests/frame.test.mjs` | 両方成功。JSX harnessはVite bundleで構文検証 |
 
-画像とJSON：`dist/remotion/stage05/frame-*.png`、`offset-*-local-*.png`、`quantized-*.png`、
+画像とJSON：`artifacts/remotion/stage05/frame-*.png`、`offset-*-local-*.png`、`quantized-*.png`、
 `frames/`、`frame-result.json`、`timed-cuts.mp4`、`studio.png`、`studio-result.json`。
 frame10（一瞬）、frame30（夜の強調色）とStudio frame30を目視確認した。
 他のPNGは自動画素検証で、動画全体を目視再生したという証拠ではない。

@@ -1,7 +1,9 @@
 # remotion-jizura 初期開発の共通計画
 
-作成日：2026-10-02。作業ブランチ：`remotion`。
-実装先：`remotion-jizura/`。パッケージ名は同名を仮称とする。
+> Repository layout changed on 2026-10-04. See the [migration record](REPOSITORY-MIGRATION.md) for current paths, commands and validation; earlier results remain historical evidence.
+
+作成日：2026-10-02。当時の作業ブランチは `remotion`、実装先は子ワークスペースだった。
+2026-10-04の整理後は `main`、実装先はリポジトリルート。パッケージ名は `remotion-jizura`。
 
 ユーザーが採用した初期計画を、別スレッドで実施できる単位に分けた資料。
 作成時点ではパッケージは存在せず、各段階は未実施だった。
@@ -79,13 +81,13 @@ const MyComp = () => (
   実行・展開して内部のCutを収集する仕組みは設けない。
 - キャッシュを破棄・再生成しても描画結果が変わらないようにする。
 
-既存の `engine/index.ts` はフォント・音声・書き出しサービスも初期化する。
+既存の `legacy/jizura/engine/index.ts` はフォント・音声・書き出しサービスも初期化する。
 参照エンジン全体の持ち込みではなく、必要なアルゴリズムと依存を段階的に分離する。
 
-配置の作業案：
+現在のパッケージ配置：
 
 ```text
-remotion-jizura/
+./
   package.json
   src/
     index.ts
@@ -98,8 +100,9 @@ remotion-jizura/
   README.md
 ```
 
-段階02でnpm workspaceを第一候補として検討し、単一のルートロックファイルを使う。
-旧ビルドのTS設定にはTSXを混ぜず、パッケージ用設定を分ける。
+段階02ではnpm workspaceを採用した。2026-10-04にルートパッケージへ変更し、
+単一のルートロックファイルを維持した。旧ビルドのTS設定は `legacy/jizura/`、
+Remotion用TS/TSX設定はルートに分離する。
 React・Remotionはpeer dependencyとし、対応バージョンと開発依存を段階02で確認・記録する。
 実行コード・公開型はパッケージ外の参照ソースをimportしない。
 参照ソースを読む比較テストは公開内容から除外する。生成物は明示した無視対象に置く。
@@ -165,15 +168,15 @@ active判定後にCutローカル評価秒だけを量子化する。
 
 | グループ | 候補 | 移植元 | 主な確認点 |
 | --- | --- | --- | --- |
-| layout | center | [core/layouts.ts](../../effects/core/layouts.ts) | 計測、サイズ調整、配置 |
-| enter | pop、wipe | [core/animation.ts](../../effects/core/animation.ts) | 文字単位変形、clip |
-| exit | drift | [core/animation.ts](../../effects/core/animation.ts) | 退出の時間評価 |
-| hold | breathe | [core/animation.ts](../../effects/core/animation.ts) | サイズ・字間の時間変化 |
-| decor | checkerStrip | [packs/decor.ts](../../effects/packs/decor.ts) | 前面描画、共通ヘルパー |
-| decor | kasumi | [packs/decorB.ts](../../effects/packs/decorB.ts) | 背面描画、独立seed |
+| layout | center | [core/layouts.ts](../../legacy/jizura/effects/core/layouts.ts) | 計測、サイズ調整、配置 |
+| enter | pop、wipe | [core/animation.ts](../../legacy/jizura/effects/core/animation.ts) | 文字単位変形、clip |
+| exit | drift | [core/animation.ts](../../legacy/jizura/effects/core/animation.ts) | 退出の時間評価 |
+| hold | breathe | [core/animation.ts](../../legacy/jizura/effects/core/animation.ts) | サイズ・字間の時間変化 |
+| decor | checkerStrip | [packs/decor.ts](../../legacy/jizura/effects/packs/decor.ts) | 前面描画、共通ヘルパー |
+| decor | kasumi | [packs/decorB.ts](../../legacy/jizura/effects/packs/decorB.ts) | 背面描画、独立seed |
 
 無効化時の基礎動作（即時表示、静止、装飾なし）も用意する。
-decorのparameter生成は [engine/planner.ts](../../engine/planner.ts) の `decorParams` も調べる。
+decorのparameter生成は [legacy/jizura/engine/planner.ts](../../legacy/jizura/engine/planner.ts) の `decorParams` も調べる。
 移植対象のID・描画順・数式・seed使用を保持し、必要な差を記録する。
 依存調査で候補を変更する場合は、理由と代わりの比較対象を段階06に記録し、例と計画も更新する。
 
@@ -185,7 +188,7 @@ decorのparameter生成は [engine/planner.ts](../../engine/planner.ts) の `dec
 フォント・Chromium・サイズ・fps・時刻・parameter・量子化条件を比較記録に残す。
 プレビューだけで書き出しの再現性を証明したことにしない。
 
-旧参照ビルドの変更には [BUILD.md](../v1x/BUILD.md) のルートロックファイル・ツールチェーンを使い、
+旧参照ビルドの変更には [BUILD.md](../../legacy/jizura/docs/v1x/BUILD.md) のルートロックファイル・ツールチェーンを使い、
 `npm run check`、`npm run spike:build`、`npm run spike:test` を実行する。
 新パッケージの具体的なチェックコマンドは段階02で決め、後続メモに記録する。
 
@@ -217,7 +220,7 @@ decorのparameter生成は [engine/planner.ts](../../engine/planner.ts) の `dec
 
 - 2026-10-02（段階02）：npm workspaceと単一ルートlockfileを採用。パッケージ版は
   `0.1.0-alpha.0`、React/React DOM 19.3.0、Remotion関連4.0.532を固定した。
-  [パッケージREADME](../../remotion-jizura/README.md)にコマンド・実装範囲を記録。
+  [パッケージREADME](../../README.md)にコマンド・実装範囲を記録。
   空SceneのStudio/PNG/MP4を検証した。API契約の変更はなく、歌詞描画はまだ未実装。
 
 - 2026-10-02（段階03）：parser・整数配置・group/slot seed・宣言/parameter検証・

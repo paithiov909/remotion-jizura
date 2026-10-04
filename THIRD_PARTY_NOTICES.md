@@ -2,8 +2,8 @@
 
 ## mp4-muxer 5.2.2 (bundled)
 
-`vendor/mp4-muxer.min.js` is used by the retained browser export source to write MP4 files.
-It is copied or embedded into generated outputs under `dist/`.
+`legacy/jizura/vendor/mp4-muxer.min.js` is used by the retained browser export source to write MP4 files.
+It is copied or embedded into generated outputs under `legacy/jizura/dist/`.
 Source: https://github.com/Vanilagy/mp4-muxer — licensed under the MIT License:
 
 ```

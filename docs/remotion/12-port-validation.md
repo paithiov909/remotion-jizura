@@ -5,14 +5,14 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[root README](../../README.md)、[作業一覧](README.md)、
+- [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、08〜11の結果。
 - [API](API.md)、[初期検証](VALIDATION.md)、[06の比較adapter説明](06-effect-port.md)、
-  [package README](../../remotion-jizura/README.md)。
-- [effect cases](../../remotion-jizura/tests/effect-cases.js)、
-  [effect browser checks](../../remotion-jizura/tests/effect-browser.mjs)、
-  [scene browser checks](../../remotion-jizura/tests/scene-browser.mjs)、
-  [consumer checks](../../remotion-jizura/tests/consumer-validation.mjs)。
+  [package README](../../README.md)。
+- [effect cases](../../tests/effect-cases.js)、
+  [effect browser checks](../../tests/effect-browser.mjs)、
+  [scene browser checks](../../tests/scene-browser.mjs)、
+  [consumer checks](../../tests/consumer-validation.mjs)。
 
 ## 目的・成果物
 
@@ -65,7 +65,7 @@ hostの低concurrency指示の未コミット差分があり、そのまま保�
 - [PORTING.md](PORTING.md)に定義→型/parameter→catalog→case→比較→目視→引き継ぎの追加手順、
   command/asset前提/判定/失敗診断を記録。[PORT-REVIEW-TEMPLATE.md](PORT-REVIEW-TEMPLATE.md)に
   実装、技術検証、担当agent目視、ユーザー確認、回帰基準の採否を分けた記録形式を追加した。
-- `remotion-jizura/tests/port-cases.ts`：23個の理由付きscalar入力。7単独effect、組み合わせ、
+- `tests/port-cases.ts`：23個の理由付きscalar入力。7単独effect、組み合わせ、
   短/長/Latin/改行・強調/横長/縦長/透明/D1/seed0・uint32上端/params端点/量子化、
   09のcaller3定義と10のnative slice/標準blur/順序/独立画像を選択する。総当たりではない。
 - `tests/port-model.tsx` / `port-composition.tsx`：import済みfactoryへの接続とcase別のmetadata。
@@ -86,21 +86,21 @@ hostの低concurrency指示の未コミット差分があり、そのまま保�
 
 ### 実行command・結果
 
-すべてrepo rootから。新しいcommandは`node remotion-jizura/tests/port-validation.mjs`。
+すべてrepo rootから。新しいcommandは`node tests/port-validation.mjs`。
 詳細なoptionと前提は[共通手順](PORTING.md)。重いchecksは重ねず、Chromeは同時に1browserだけ所有した。
 
 | command | 実測結果・範囲 |
 | --- | --- |
 | `npm run check:remotion` | 最終strict TS/TSX、ESM/d.ts build、59/59 Node契約成功（既存57＋gate/case2）。fontのNode契約はmock/stubで、下記の実fontと区別 |
-| `node remotion-jizura/tests/port-validation.mjs --list` | 23caseの種類・選定理由を表示 |
-| `node remotion-jizura/tests/port-validation.mjs` | 全23case成功。代表162 PNG（153件raw完全一致、画像9件はraw最大1、全件alpha差0/premultiplied差0）、edited23PNG、旧source参考105frameすべて画素差0。全caseの逆seek/remount/cache/不変plan/edit復元、gap/clearと可視anchor、built-in/caller/native invalid paramsを確認 |
+| `node tests/port-validation.mjs --list` | 23caseの種類・選定理由を表示 |
+| `node tests/port-validation.mjs` | 全23case成功。代表162 PNG（153件raw完全一致、画像9件はraw最大1、全件alpha差0/premultiplied差0）、edited23PNG、旧source参考105frameすべて画素差0。全caseの逆seek/remount/cache/不変plan/edit復元、gap/clearと可視anchor、built-in/caller/native invalid paramsを確認 |
 | 同commandの並列/動画 | combined全33frameのconcurrency1/2を順次取得しraw差0。7本の640×360または360×640、24fps、32frame/約1.33秒H264 CRF1/yuv444pをconcurrency1で取得しffprobe/全decode成功。lossyであり全動画frameのPNG照合ではない |
-| `node remotion-jizura/tests/port-validation.mjs --case=center,pop,drift,combined,multiline-tall,custom,image-combined --compare-to=/home/paithiov909/Documents/JIZURA/dist/remotion/stage12/run-TIYWRS` | 同環境・同case入力/解決構成を照合し54PNGすべてraw差0。7動画を再取得し、filmstripを動画の正確な代表frame選択へ変更した範囲を確認。sampleFramesをJSONへ保存し空tileを避ける。並列33frameも再確認 |
-| `node remotion-jizura/tests/port-validation.mjs --case=center --stills-only --inject=parameter` | 期待したexit1、Invalid numeric parameter。診断run-9hxDJX |
+| `node tests/port-validation.mjs --case=center,pop,drift,combined,multiline-tall,custom,image-combined --compare-to=/home/paithiov909/Documents/JIZURA/artifacts/remotion/stage12/run-TIYWRS` | 同環境・同case入力/解決構成を照合し54PNGすべてraw差0。7動画を再取得し、filmstripを動画の正確な代表frame選択へ変更した範囲を確認。sampleFramesをJSONへ保存し空tileを避ける。並列33frameも再確認 |
+| `node tests/port-validation.mjs --case=center --stills-only --inject=parameter` | 期待したexit1、Invalid numeric parameter。診断run-9hxDJX |
 | 同commandの`--inject=empty` | 期待したexit1、Empty/blank anchor。診断run-a1ufx1 |
 | 同commandの`--inject=pixels` | 期待したexit1、意図した20×20赤い描画の400pixel差/最大233を検出。expected/actual PNGと指標を保存。診断run-d17pJe |
 | 同commandの`--inject=stale-props` | 期待したexit1、古いComposition propsを検出。旧propsの実PNG対edited previewの不一致を先に確認。診断run-885zFF |
-| `JIZURA_EFFECT_COMPARE_ONLY=1 node remotion-jizura/tests/effect-browser.mjs` | 既存adapterのfocused回帰、283旧参照frame画素差0、seed差/seed0、量子化、seek/cache/StrictMode/複数Scene/cleanup成功。旧PNG/MP4 export部分は省略 |
+| `JIZURA_EFFECT_COMPARE_ONLY=1 node tests/effect-browser.mjs` | 既存adapterのfocused回帰、283旧参照frame画素差0、seed差/seed0、量子化、seek/cache/StrictMode/複数Scene/cleanup成功。旧PNG/MP4 export部分は省略 |
 | `node --check`（port-validation.mjs / port-metrics.mjs / port.test.mjs） / `python3 /tmp/jizura-stage12-doc-check.py` / `git diff --check` | 構文成功、既存AGENTS差分を含む変更/未追跡16fileの空白、Markdown25本のlocal link411件を確認。欠落・空白エラー0。一時checkerはrepoへ追加しない |
 
 型チェック後の初回sandbox buildは既知のspawnSync tsc EPERM、browser serverはlisten EPERM。
@@ -132,8 +132,8 @@ Canvas PNG→screenshotの丸めは10の条件を使用し、初期swangle透明
 
 ### 生成証拠・目視と基準の扱い
 
-全case証拠はignored `dist/remotion/stage12/run-TIYWRS/`、最終7caseの回帰と正確なfilmstripは
-`dist/remotion/stage12/run-iSs5X2/`。result.json、case/input/edited-input/browser.json、
+全case証拠はignored `artifacts/remotion/stage12/run-TIYWRS/`、最終7caseの回帰と正確なfilmstripは
+`artifacts/remotion/stage12/run-iSs5X2/`。result.json、case/input/edited-input/browser.json、
 prepared/計測/当該framegeometry、preview/export/legacy/edited/stale negative PNG、comparison.png、
 MP4/filmstrip、source/環境/font hash、review.jsonを保持する。
 このrun-TIYWRSを同環境の**技術的な回帰比較用candidate**として選んだ理由は、
@@ -161,16 +161,16 @@ case固有期待式と旧adapterを追加する。共通harnessの診断値だ�
 
 公開定義/宣言・prepared/measured構成は[API追補](API.md#段階09の拡張契約2026-10-03)。
 `tests/custom.test.mjs` はschema/ID/不正出力と計測stubを区別し、
-`node remotion-jizura/tests/custom-browser.mjs` は2実Player・22実PNG、snapshot変更、
+`node tests/custom-browser.mjs` は2実Player・22実PNG、snapshot変更、
 局所変更/復元、同IDの関数差し替え、逆seek、再mount、font cleanupを確認する。
-`node remotion-jizura/tests/custom-consumer.mjs` は実tarballの外部型/22PNGと旧11PNG。
-生成例・環境/hashはignored `dist/remotion/stage09/`、定義は
-[examples/custom](../../remotion-jizura/examples/custom/README.md)。これらは09のfocused
+`node tests/custom-consumer.mjs` は実tarballの外部型/22PNGと旧11PNG。
+生成例・環境/hashはignored `artifacts/remotion/stage09/`、定義は
+[examples/custom](../../examples/custom/README.md)。これらは09のfocused
 harnessで、共通ケース形式や移植baselineではない。12で共通化する。
 
 ## 段階10の画像検証入口（2026-10-03）
 
-`node remotion-jizura/tests/image-effects-browser.mjs` はnative slice/標準blur、
+`node tests/image-effects-browser.mjs` はnative slice/標準blur、
 HtmlInCanvasのJIZURA接続、独立CanvasImage、alpha/順序/無効化/Cut境界/Sequence/
 逆seek/再mountを確認し、45PNG・5秒MP4・1080pを取得する。
 `image-effects-studio.mjs` は稼働Studioのnative保存backend→source→reload→別bundle PNG。
@@ -182,13 +182,13 @@ HtmlInCanvasのJIZURA接続、独立CanvasImage、alpha/順序/無効化/Cut境�
 一般GPU許容差へ広げず、条件/画素差/alpha/premultipliedを別々に残す。
 標準blurはsoftware WebGL2 swangle、sliceは2d、HtmlInCanvasはpixelDensity1/単一wrapper。
 1080p37msはslice+toDataURLの中央値で、純effect適用や実時間preview fpsの証拠ではない。
-出力はdist/remotion/stage10、前提と限界は[10の結果](10-remotion-effects.md)。
+出力はartifacts/remotion/stage10、前提と限界は[10の結果](10-remotion-effects.md)。
 
 ## 段階11からの入口（2026-10-03）
 
 [分類と固定5件](EFFECT-CANDIDATES.md)、[catalog API](API.md#段階11のcatalogsearch契約2026-10-03)、
-[検索・比較例](../../remotion-jizura/examples/catalog/README.md)を使う。
-`node remotion-jizura/scripts/inventory-legacy.mjs`で旧860件のorder/fixture照合と
+[検索・比較例](../../examples/catalog/README.md)を使う。
+`node scripts/inventory-legacy.mjs`で旧860件のorder/fixture照合と
 注釈・case分類を再生成する。reportはdist、sourceはscripts/legacy-catalog-rules.mjs。
 `tests/catalog-validation.mjs`がmetadata重複/欠落/default/範囲を検出する。
 catalogは型/schemaの説明であり、実行は元factoryの境界で行う。

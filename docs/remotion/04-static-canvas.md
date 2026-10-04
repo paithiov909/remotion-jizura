@@ -5,10 +5,10 @@
 
 ## 開始時に読むもの
 
-- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
+- [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
 - 段階01〜03の結果、[確定API](API.md)、パッケージREADME。
-- [text.ts](../../engine/text.ts)、[フォントサービス](../../ui/services/fonts.js)、
-  [styles.ts](../../engine/styles.ts)、[基本layout](../../effects/core/layouts.ts)。
+- [text.ts](../../legacy/jizura/engine/text.ts)、[フォントサービス](../../legacy/jizura/ui/services/fonts.js)、
+  [styles.ts](../../legacy/jizura/engine/styles.ts)、[基本layout](../../legacy/jizura/effects/core/layouts.ts)。
 - 段階02の採用バージョンに対応するRemotion公式のフォント・描画待機資料。
 
 ## 目的と成果物
@@ -49,14 +49,14 @@ CanvasにDPRを掛けない。Scene背景とCut palette.bgを区別し、計測�
 
 ## 段階03からの実装入口（2026-10-02）
 
-[scene-plan.ts](../../remotion-jizura/src/core/scene-plan.ts)の `prepareScene` が計測前の
+[scene-plan.ts](../../src/core/scene-plan.ts)の `prepareScene` が計測前の
 本文・配置・phase時間・seed・font/Style・effect ID/paramsを確定する。
 `finalizeScene(prepared, service)` は `MeasurementService<T>.prepareFonts` の成功後に
 `measureCut` を実行し、geometryをcopy/freezeした `ScenePlan<T>` を返す。
 04は実face準備とglyph/item/boxのgeometry型・計測・静止描画をこの境界へ実装する。
 Style trackの優先順位は `cut.trackSource` と `cut.layout.params.track` を参照できる。
 
-[JizuraScene.tsx](../../remotion-jizura/src/react/JizuraScene.tsx)は宣言収集を接続済みだが、
+[JizuraScene.tsx](../../src/react/JizuraScene.tsx)は宣言収集を接続済みだが、
 非空Sceneは `E_INPUT/path=canvas` の仮エラーを出す。この箇所を資源準備と静止描画へ置き換える。
 7factoryは宣言のみ実装済みで、描画effectの移植完了を意味しない。
 03の25件のNode契約と計測stubは実フォント/画像の証拠ではない。
@@ -101,7 +101,7 @@ Style trackの優先順位は `cut.trackSource` と `cut.layout.params.track` �
 
 Noto Sans JP可変TTFをGoogle Fontsの公式repoから取得し、700/normal（上書き比較は400/normal）で使った。
 取得時のfile commitは `295d98a7a0c17c68f1341eaeea354e7960ea70d3`。
-バイナリとOFLは無視対象 `dist/remotion/stage04/assets/` のみ。packageに同梱しない。
+バイナリとOFLは無視対象 `artifacts/remotion/stage04/assets/` のみ。packageに同梱しない。
 利用者が登録済みfaceを用意するかFontSpec.srcを指定する。
 [SIL Open Font License 1.1](https://github.com/google/fonts/blob/295d98a7a0c17c68f1341eaeea354e7960ea70d3/ofl/notosansjp/OFL.txt)。
 ライセンス通知は取得ファイルに保存し、フォントを再配布する場合はそれも保持する。
@@ -109,10 +109,10 @@ Noto Sans JP可変TTFをGoogle Fontsの公式repoから取得し、700/normal（
 repo rootでの再取得例（curlにはネットワーク接続が必要）：
 
 ```sh
-mkdir -p dist/remotion/stage04/assets
-curl -fL 'https://raw.githubusercontent.com/google/fonts/295d98a7a0c17c68f1341eaeea354e7960ea70d3/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf' -o dist/remotion/stage04/assets/NotoSansJP.ttf
-curl -fL 'https://raw.githubusercontent.com/google/fonts/295d98a7a0c17c68f1341eaeea354e7960ea70d3/ofl/notosansjp/OFL.txt' -o dist/remotion/stage04/assets/OFL.txt
-sha256sum dist/remotion/stage04/assets/NotoSansJP.ttf
+mkdir -p artifacts/remotion/stage04/assets
+curl -fL 'https://raw.githubusercontent.com/google/fonts/295d98a7a0c17c68f1341eaeea354e7960ea70d3/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf' -o artifacts/remotion/stage04/assets/NotoSansJP.ttf
+curl -fL 'https://raw.githubusercontent.com/google/fonts/295d98a7a0c17c68f1341eaeea354e7960ea70d3/ofl/notosansjp/OFL.txt' -o artifacts/remotion/stage04/assets/OFL.txt
+sha256sum artifacts/remotion/stage04/assets/NotoSansJP.ttf
 ```
 
 検証フォントSHA-256：`c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`。
@@ -138,19 +138,19 @@ Node26.10.0/npm11.19.1、React19.3.0/Remotion4.0.532、Chrome154.0.8037.97。
 | --- | --- |
 | `npm run check:remotion` | strict型検査・ESM/型build・Node契約30件すべて成功。font lifecycleのNode部分は明示mock |
 | `npm run typecheck:remotion` | 最終例のfontSrc props追加後も成功 |
-| `node remotion-jizura/tests/canvas-browser.mjs` | 実FontFace/Canvas。標準700・上書き400・320×180・透明の4条件で全pixel差0。glyph/box差最大1.14e-13 |
+| `node tests/canvas-browser.mjs` | 実FontFace/Canvas。標準700・上書き400・320×180・透明の4条件で全pixel差0。glyph/box差最大1.14e-13 |
 | 同browser harnessのScene確認 | StrictMode準備、640×360/320×180の同時Scene、remount画素一致、Scene範囲外clear、準備中unmountと3.2秒後の遅延load確認、previewのE_FONT。最後のface/handle数0 |
 | 同browser harnessのcaller登録face | src省略の登録済み可変100..900faceを700で計測・描画。src版と同画素、service破棄後もcaller faceを保持 |
 | 同browser harnessの資源失敗 | 404、不正バイナリ、100msに短縮したtimeoutでE_FONT、計測前に停止。font失敗後のface数0 |
-| `npm exec --workspace remotion-jizura -- remotion still examples/index.tsx StaticText ../dist/remotion/stage04/static-text.png --public-dir=../dist/remotion/stage04/assets --browser-executable=/usr/bin/google-chrome` | 実PNG成功、960×540。日本語・改行・字間・強調を目視確認 |
+| `npm exec -- remotion still examples/index.tsx StaticText artifacts/remotion/stage04/static-text.png --public-dir=artifacts/remotion/stage04/assets --browser-executable=/usr/bin/google-chrome` | 実PNG成功、960×540。日本語・改行・字間・強調を目視確認 |
 | 上記と同形式の `StaticOverride` → `static-override.png` | 実PNG成功、960×540。400weight/fg/track/強調上書きとScene背景維持を目視確認 |
 | 上記StaticTextに `--props='{"fontSrc":"/missing-font.ttf"}'`、出力 `failed.png` を指定 | 意図したexit1。フォント404でJizuraErrorを即時報告し、待機timeoutなし・PNG未生成 |
-| `npm run studio:remotion -- --port=3104 --no-open --public-dir=../dist/remotion/stage04/assets` | 実Studio起動・bundle成功。検証後停止 |
-| `node dist/remotion/stage04/studio-check.mjs` | 無視対象の一時probe。DPR2でもCanvas960×540/CSS100%、ready=true、handle0、画面エラーなし。Studio screenshot目視確認 |
+| `npm run studio:remotion -- --port=3104 --no-open --public-dir=artifacts/remotion/stage04/assets` | 実Studio起動・bundle成功。検証後停止 |
+| `node artifacts/remotion/stage04/studio-check.mjs` | 無視対象の一時probe。DPR2でもCanvas960×540/CSS100%、ready=true、handle0、画面エラーなし。Studio screenshot目視確認 |
 | `python3 /tmp/jizura-stage04-check.py` / `git diff --check` | Markdown7ファイル83ローカルリンクの欠落0、公開source55importはpackage内とReact/Remotionだけ、既存差分/新規ソースの空白エラー0 |
 | 固定commitのfont再取得と `cmp` | 上記URLから `/tmp/jizura-stage04-pinned-font.ttf` へ再取得し、比較フォントとbyte単位で一致 |
 
-画像・レポートは `dist/remotion/stage04/`：`browser-result.json`、4条件の `*-target.png` /
+画像・レポートは `artifacts/remotion/stage04/`：`browser-result.json`、4条件の `*-target.png` /
 `*-reference.png` / `*-boxes.png`、`static-text.png`、`static-override.png`、`studio.png`、
 `studio-result.json`。box overlayの標準画像を目視確認し、行とglyphの配置を確認した。
 他のpixel比較画像は自動全pixel比較で検査し、すべてを個別目視したという証拠ではない。
@@ -192,15 +192,15 @@ frame用変形をplanへ蓄積しない。center geometryの完成と静止box�
 実行チェック：
 
 - `npm run check:remotion`：strict型検査・package build・Node契約42件が成功。
-- `node remotion-jizura/tests/canvas-browser.mjs`：Chrome154/Noto Sans JPで欠落404・
+- `node tests/canvas-browser.mjs`：Chrome154/Noto Sans JPで欠落404・
   不正データ・timeout・React境界表示・cleanupを確認。正常4条件の参照画素差0。
-  証拠は無視対象 `dist/remotion/stage04/browser-result.json`。
+  証拠は無視対象 `artifacts/remotion/stage04/browser-result.json`。
 - `npm run studio:remotion -- --port=3118 --no-open` と
-  `node dist/remotion/font-error-check.mjs missing 3118`：実StudioのLyricsDemoで
+  `node artifacts/remotion/font-error-check.mjs missing 3118`：実StudioのLyricsDemoで
   欠落fontのURL・フォント情報・public-dir案内を確認。ready=false、face0、handle0。
-- `npm run studio:remotion -- --port=3119 --no-open --public-dir=../dist/remotion/stage04/assets` と
-  `node dist/remotion/font-error-check.mjs ready 3119`：ready=true、handle0で正常描画。
-  一時probe・JSON・画面証拠は無視対象 `dist/remotion/font-error-*`。
+- `npm run studio:remotion -- --port=3119 --no-open --public-dir=artifacts/remotion/stage04/assets` と
+  `node artifacts/remotion/font-error-check.mjs ready 3119`：ready=true、handle0で正常描画。
+  一時probe・JSON・画面証拠は無視対象 `artifacts/remotion/font-error-*`。
 - `git diff --check` とPythonによる変更Markdown3ファイルのローカルリンク検査：
   空白エラー0、36リンクすべて参照先あり。実Studioのエラー画面も目視確認した。
 

@@ -1,9 +1,9 @@
 name: Browser i18n contract
 on:
   pull_request:
-    branches: [codex/v1x-integration]
+    branches: [main]
   push:
-    branches: [codex/v1x-integration]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +17,6 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run check:i18n
-      - run: npm run test:i18n
+      - run: npm --prefix legacy/jizura run typecheck
+      - run: npm --prefix legacy/jizura run check:i18n
+      - run: npm --prefix legacy/jizura run test:i18n
