@@ -13,17 +13,26 @@ on 2026-10-04). Preserve their results and unresolved limits in
 [docs/remotion/EXTENSION-PLAN.md](docs/remotion/EXTENSION-PLAN.md): a minimal review
 loop, custom effects and inspection APIs, native Remotion effects experiments,
 a catalog, repeatable port validation, a small effect batch and review integration.
-The next effect batch and UX scope remain undecided. Start from task14 results;
-user design approval and the recorded 1080p pixel/performance limits remain open.
+The post-stage14 direction is recorded in
+[docs/remotion/MAINTENANCE-PLAN.md](docs/remotion/MAINTENANCE-PLAN.md).
+Tasks 15–27 are planned, not implemented. Retire the review-loop UI and human
+review-request workflow, separate individual effect validation from routine
+package regression, rewrite user documentation, classify the legacy effects in
+bounded slices, and build a static GitHub Pages catalog without usage tags.
+Port implementers finish technical validation and leave a catalog-intake handoff;
+human catalog viewing and any later correction requests are separate work, not
+an implementation completion gate. Preserve earlier user-review status as history
+and retain the recorded 1080p pixel/performance limits as technical issues.
 Read [README.md](README.md), [docs/remotion/README.md](docs/remotion/README.md),
-both plans and the assigned numbered task memo before changing code.
+the initial and extension plans, the maintenance plan and the assigned task
+memo before changing code.
 The initial API is recorded in [docs/remotion/API.md](docs/remotion/API.md).
 Extension API names and contracts are proposals until the assigned stage records
 and implements its decisions. Implement only the assigned stage.
 Work on the current branch unless the user requests another branch.
 
-Support AI-authored Remotion code and human design/motion review. Similar visual
-expression is the priority; full legacy planner, seed or project compatibility is
+Support AI-authored Remotion code and optional human browsing of the catalog.
+Similar visual expression is the priority; full legacy planner, seed or project compatibility is
 not required. Record intentional adaptations while retaining reference evidence.
 LRC/audio analysis/beat snapping belong to caller workflows. AE/CEP integration is
 outside this project's scope. The repository was reorganized on 2026-10-04; see
@@ -35,7 +44,9 @@ GitHub visibility is private; npm publishing is a separate decision.
 - Each stage has its own memo, acceptance criteria and result section under
   `docs/remotion/`. Implement only the assigned stage and necessary fixes within
   its scope. Read prerequisite results before starting dependent work.
-- Execute extension stages 08 through 14 in order; 01–07 are completed prerequisites.
+- Stages 01–14 are completed historical prerequisites. For tasks 15–27, follow
+  each memo's dependencies rather than assuming a linear numeric sequence. Repeated
+  tasks 21/26/27 require an assigned slice or batch ID.
   Separate chats are handoffs, not a
   request for simultaneous edits, new branches or automatic chat creation.
 - If a chat uses an isolated checkout, verify that prerequisite changes and
@@ -85,7 +96,12 @@ retained application. Existing `*:remotion` commands are compatibility aliases.
 On the current 16 GB host, keep Remotion render concurrency low and explicit;
 avoid overlapping heavy Chrome, rendering and build checks to prevent memory pressure.
 
-Run focused checks for changed files. For changes that touch build paths, run
+Run focused checks for changed files. Task16 will implement the separation of
+routine package contracts/availability checks from opt-in individual effect and
+legacy-comparison validation. Until it is implemented, use the existing commands;
+do not claim that the planned separation already exists. Future effect additions
+must not automatically add exhaustive per-effect rendering to the routine suite.
+For changes that touch build paths, run
 `npm run check`, `npm run check:legacy` and the preserved spike checks; distinguish syntax checks,
 contract tests, pixel/browser comparisons and mocks from actual Adobe runs.
 For documentation-only changes, check local links and `git diff --check`; do not
@@ -97,6 +113,10 @@ Report files changed, checks actually run, unresolved limits and the next useful
 step. Do not regenerate or overwrite baseline fixtures merely to make tests pass.
 
 Do not create an orphan `v1.x`, deploy Pages or publish an npm package or release
-as part of routine development. The new private repository uses `main`; the old
+as part of routine development. Task25 explicitly concerns publishing the static
+catalog to GitHub Pages, and task27 may use that established update route; this
+exception does not authorize making the package source repository public or
+publishing npm/release assets. Planning these tasks does not perform deployment.
+The new private repository uses `main`; the old
 GitHub JIZURA repository and its default branch remain unchanged. Preserve the previous migration evidence and Git
 history; no prior handoff proves compatibility of a future Remotion package.

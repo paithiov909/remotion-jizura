@@ -1,5 +1,10 @@
 # remotion-jizura 表現拡充・レビュー体験の開発計画
 
+> 2026-10-04の方針変更：本書は08〜14の計画・実績として保持する。現在の作業は
+> [MAINTENANCE-PLAN](MAINTENANCE-PLAN.md)と15〜27を優先する。レビューループ/人間への
+> レビュー依頼は廃止対象、用途タグは廃止予定。個別effect検証は移植時の任意実行へ分離し、
+> 人間の承認を移植完了条件にしない。以下の「次はユーザーレビュー」等は当時の提案である。
+
 > Repository layout changed on 2026-10-04. See the [migration record](REPOSITORY-MIGRATION.md) for current paths, commands and validation; earlier results remain historical evidence.
 
 作成日：2026-10-03。ブランチ：`remotion`。状態：08〜14は実装・技術検証完了（14完了2026-10-04）。1080p差・ユーザー承認は結果へ分けて記録。

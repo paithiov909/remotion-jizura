@@ -37,8 +37,9 @@ AE/CEP連携は対象外。2026-10-04にパッケージをルートへ移し、�
 ## 各スレッドの作業入口
 
 [初期計画](PLAN.md)と[API](API.md)は01〜07の仕様・実績を残す。
-今後は[拡張計画](EXTENSION-PLAN.md)と担当メモを読み、08→14の順に別スレッドへ引き継ぐ。
-前段階の結果が必要なため、同時実装・自動スレッド作成は想定しない。
+08〜14は完了した開発の履歴である。今後は[段階14後の整理・移植・カタログ計画](MAINTENANCE-PLAN.md)
+と15〜27の担当メモを読む。番号順の一括実行ではなく、各メモの前提で着手を決める。
+別スレッドは引継ぎ単位であり、同時編集・自動スレッド作成は想定しない。
 
 | 段階 | 作業メモ | 前提 | 状態 |
 | --- | --- | --- | --- |
@@ -65,14 +66,15 @@ AE/CEP連携は対象外。2026-10-04にパッケージをルートへ移し、�
 新しいスレッドには、段階番号と対応するメモを指定する。開始依頼の例：
 
 ```text
-remotionブランチの段階08を実施してください。
+mainでタスク15を実施してください。
 AGENTS.md、README.md、docs/remotion/README.md、docs/remotion/PLAN.md、
-docs/remotion/EXTENSION-PLAN.md、docs/remotion/08-review-workbench.mdを読み、
+docs/remotion/EXTENSION-PLAN.md、docs/remotion/MAINTENANCE-PLAN.md、
+docs/remotion/15-review-retirement.mdを読み、
 前提の実装と結果を確認したうえで、指定された範囲だけを進めてください。
 完了後は作業メモの結果欄とdocs/remotion/README.mdの状態を更新してください。
 ```
 
-09以降は番号・メモのパスを置き換え、担当メモに指定した前段階の結果も読む。
+他のタスクは番号・メモを置き換え、指定された前提結果も読む。21/26/27には担当slice/batchIDを添える。
 同じ作業ツリーで引き継ぐ場合は現在の差分を確認し、別の作業ツリーでは前提の変更が
 取り込まれていることを確認する。メモを読むだけで実装が存在すると判断しない。
 
@@ -95,21 +97,59 @@ docs/remotion/EXTENSION-PLAN.md、docs/remotion/08-review-workbench.mdを読み�
 - [旧移行計画](../../legacy/jizura/docs/v1x/README.md)の01–07の結果と、その後の未実施タスクを区別する。
   モックの成功は実機AEの互換性の証明ではない。
 - 旧製品の多言語READMEと変更履歴は `docs/legacy/` にまとめる。
-- `legacy/jizura/VERSION` とルートの `package.json` は旧アプリの参照ビルド用。
-  新パッケージ名は仮称 `remotion-jizura`、パッケージのバージョンは段階02で決める。
+- `legacy/jizura/VERSION` と `legacy/jizura/package.json` は旧アプリの参照ビルド用。
+  ルートの `package.json` は現在の `remotion-jizura`、版は `0.1.0-alpha.0`。npm公開は未決定。
 
-## 次の作業
+## 段階14後のタスク
 
-初期01〜07と拡張08〜14の実装・技術検証は完了。
-[14の結果](14-review-loop.md)と[統合レビュー例](../../examples/review-loop/README.md)を次の入口にする。
-17件catalogからの選定理由、4Cut/12秒のコード、局所3修正、同じJSONのPlayer/Studio/render往復、
-100代表PNGの一致、2動画、遅延font/性能実測を確認した。
-ユーザーdesign/motion承認、1080p swangleの文字端微差と画像有効時の性能は未解決/未確認。
+2026-10-04の課題メモから[新計画](MAINTENANCE-PLAN.md)を作成した。
+人間へのレビュー依頼/承認待ちを移植運用から外し、カタログの任意確認と後日の個別修正へ切り替える。
+14の例は廃止対象だが、公開APIのinspection/custom/native機能は必要な機能として保つ。
+旧source/fixtureと過去の証拠、1080p/swangleの描画/性能制約は保持する。
+以下は未実施。root README/APIの全面書き直し、コード/CI整理、移植、site公開はまだ行っていない。
 
-次はoriginal/revised動画のユーザーレビューと高解像度の切り分けを優先し、必要なUXと次の小移植群を選ぶ。
-decor/rings・dots、enter/slideRの方向統合は精査候補。vcolsは縦組metrics/約物/maskを先に調べる。
-候補の採用/実装、次の段階番号、導入/配布方式は今回決定していない。
-[PORTING](PORTING.md)、[候補資料](EFFECT-CANDIDATES.md)、[拡張計画](EXTENSION-PLAN.md)から別途scopeを決める。
-過去の検証記録と制約はその時点の実績として保持する。
+| タスク | メモ | 前提 | 状態 |
+| --- | --- | --- | --- |
+| 15 | [レビュー運用・UIの廃止](15-review-retirement.md) | 14の結果/新方針 | 未着手 |
+| 16 | [通常回帰と個別effect検証の分離](16-validation-separation.md) | 15 | 未着手 |
+| 17 | [カタログの用途タグ/公開契約の整理](17-catalog-contract.md) | 15/16 | 未着手 |
+| 18 | [ユーザー文書の全面整理](18-user-documentation.md) | 16/17 | 未着手 |
+| 19 | [分類の手順/担当一覧確定](19-effect-triage-workflow.md) | 11/13/新計画 | 未着手 |
+| 20 | [依存解析toolの小評価](20-dependency-tool-evaluation.md) | 19 | 任意・未着手 |
+| 21-単位ID | [既存effect分担調査](21-effect-audit.md) | 19 | 未着手（通常23単位＋特殊1単位の案） |
+| 22 | [分類結果集約と移植順決定](22-triage-synthesis.md) | 対象21が揃う | 未着手 |
+| 23 | [静的カタログ基盤](23-static-catalog.md) | 17 | 未着手 |
+| 24 | [カタログのデザイン/操作改善](24-catalog-ux.md) | 23 | 未着手 |
+| 25 | [GitHub Pages公開/更新経路](25-catalog-pages.md) | 23/24 | 未着手 |
+| 26-batchID | [小batch移植](26-effect-port-batch.md) | 16/17/22/必要core拡張 | 未着手・batchは22で確定 |
+| 27-batchID | [移植済みeffectのサイト掲載](27-catalog-intake.md) | 23/対応26、公開更新は25 | 未着手 |
 
-[整理記録](CLEANUP.md)・[ルートREADME](../../legacy/jizura/README.md)
+推奨の最初の作業は15→16→17→18。
+分類側は19→21の各単位→22、site側は17→23→24→25で進められる。
+[調査単位案](EFFECT-AUDIT-SLICES.md)はfixtureを最大50件ずつ分けた範囲で、精査結果ではない。
+19でsource位置/全ID/出力先を確定してから21へ渡す。20は必須にしない。
+26の完了は人間/公開siteの完成を待たず、27への掲載依頼を残す。
+
+### 今回の計画結果（2026-10-04）
+
+現在のmain/HEAD `2831f85`、開始時クリーン。公開exports、examples、package scripts、CI、
+既存handoff、通常860件fixtureと特殊layout2件を確認した。15〜27の13メモ、共通計画、
+調査単位案を作成し、AGENTS/作業入口/過去資料への方針追補を行った。
+コード、dependencies、lockfile、package版、baseline、root README/API本文は変更していない。
+分類精査、tool導入、check/テスト再編、render、site build/deployは未実施。
+`python3 /tmp/jizura-maintenance-doc-check.py`で変更/追加Markdown23本のlocal links289件
+（うちanchor5件）、13メモの結果欄、調査案23単位/860件の重複なし被覆・件数・先頭/末尾IDを確認した。
+欠落・不正・末尾空白0。`git diff --check`も成功。一時checkerはrepositoryへ追加しない。
+実装check、Node契約/個別描画検証、renderは実行していない。最初の実行入口は15。
+
+### 分類Cの補足（2026-10-05）
+
+ユーザー補足を受け、19の分類CをRemotionの拡張機構での再実装/標準利用と明確化した。
+`@remotion/effects`のcustom effects、`@remotion/transitions`のcustom presentations等を例示し、
+wrapper/Sequenceの使用だけではCにしない基準を記載した。共通計画、21/22/26の引継ぎも同期した。
+19を含む各実装タスクの状態は未着手のまま。今回も文書のみの変更で、分類や実装は行っていない。
+前回の一時checkerは残っていなかったため、今回の対象用checkerを`/tmp/`に作成した。
+`python3 /tmp/jizura-triage-clarification-doc-check.py`で対象Markdown6本のlocal links100件と
+末尾空白を確認し、エラー0。`git diff --check`も成功。実装/render検証は実施していない。
+
+[整理記録](CLEANUP.md)・[旧アプリのREADME](../../legacy/jizura/README.md)

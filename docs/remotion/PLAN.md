@@ -1,5 +1,8 @@
 # remotion-jizura 初期開発の共通計画
 
+> 2026-10-04：01〜07は完了した初期開発の記録。08〜14の結果はEXTENSION-PLAN、
+> 今後の整理/分類/移植/静的カタログは[MAINTENANCE-PLAN](MAINTENANCE-PLAN.md)を参照する。
+
 > Repository layout changed on 2026-10-04. See the [migration record](REPOSITORY-MIGRATION.md) for current paths, commands and validation; earlier results remain historical evidence.
 
 作成日：2026-10-02。当時の作業ブランチは `remotion`、実装先は子ワークスペースだった。

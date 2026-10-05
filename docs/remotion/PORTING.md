@@ -1,5 +1,10 @@
 # effect追加・検証・レビューの共通手順
 
+> 2026-10-04：以下は段階12/13で実装された現行harnessの手順である。
+> [16](16-validation-separation.md)で通常checkと個別effect検証を分離し、
+> 人間へのレビュー依頼・承認gateを外す。新commandは16完了まで存在しない。
+> 以後の移植は[26](26-effect-port-batch.md)、掲載引継ぎは27へ分ける。
+
 段階12で追加した開発用harness。公開APIや保存project形式ではない。
 [API](API.md)、[候補5件](13-first-effect-batch.md)、[結果](12-port-validation.md)と併用する。
 旧source・baselineを保持し、生成物はignored `artifacts/remotion/stage12/run-*/`へ毎回新規保存する。
