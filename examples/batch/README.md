@@ -19,14 +19,15 @@ Prepare the fixed font in `artifacts/remotion/stage04/assets`, then run from rep
 ```sh
 npm run check:remotion
 node tests/port-validation.mjs --case=mixed,slideLeft,shrink,jitter,brackets,batch --output=artifacts/remotion/stage13
-node tests/batch-consumer.mjs
-node tests/catalog-browser.mjs
+node tests/batch-consumer.mjs --all
+node tests/catalog-browser.mjs --all
 ```
 
 The consumer command packs/installs in `/tmp`, checks public types and deep-import
 rejection, compares six candidates × five PNG frames with local Remotion output,
 and creates `artifacts/remotion/stage13/{candidate}.mp4` plus filmstrips (60 frames,
-concurrency1). It also runs the prior 11-frame external-consumer regression.
+concurrency1). Use `--case=slideLeft` (or another listed candidate) to select one effect.
+Stage07 rendering is a separate opt-in; see [validation boundaries](../../docs/remotion/TESTING.md).
 It needs the root dependencies, local Chrome, ffmpeg/ffprobe and npm cache/registry
 access. No release is published. Catalog movie serving is development-only.
 

@@ -1,3 +1,5 @@
+import {explicitSuite} from './explicit-suite.mjs';
+explicitSuite('image-effects-studio.mjs');
 // Real Studio schema/save backend, source persistence, full reload and PNG export.
 // Test-only API requests are not part of the package runtime.
 import assert from 'node:assert/strict';

@@ -30,7 +30,7 @@
 - factory.metadataのcaller用`tags`は独自effect定義契約であり、catalog用途フィルターと区別する。
   それだけを理由に09の定義APIまで削除しない。追加変更が必要なら具体的な依存と理由を記録する。
 - 軽い利用可能性/metadata整合と最小検索の契約が通り、代表的な一覧/詳細が実表示できる。
-- `npm run check`、16の公開tarball確認、変更したcatalogのfocused browser確認、local links/diff。
+- `npm run check`、`npm run check:consumer`（描画0枚の公開tarball確認）、変更したcatalogのfocused browser確認、local links/diff。
   build経路変更ならlegacy/spike checks。旧全previewの画素比較は通常checkに戻さない。
 
 ## 範囲外
@@ -40,3 +40,12 @@
 ## 結果・引継ぎ
 
 未実施。fieldの廃止/保持/移動、公開契約、変更/確認結果、18/23/26へ渡すschemaを記入する。
+
+## タスク16からの確定入口（2026-10-05）
+
+[TESTING](TESTING.md)と[PORTING](PORTING.md)を使う。通常checkは明示11ファイル、
+全公開factoryの軽い宣言/params/catalog接続、共通契約だけ。個別Nodeは
+`npm run test:effect -- --effect=ID`、描画は`npm run validate:effect -- --case=ID`、
+公開境界は`npm run check:consumer`。全件は明示opt-in、旧式/全preview比較を通常へ戻さない。
+[技術・掲載引継ぎtemplate](PORT-REVIEW-TEMPLATE.md)で技術完了と27掲載を分ける。
+本タスクの実装状態は未着手のまま。

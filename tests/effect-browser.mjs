@@ -1,3 +1,5 @@
+import {explicitSuite} from './explicit-suite.mjs';
+explicitSuite('effect-browser.mjs');
 // Fixed-font, same-browser source comparisons plus actual Remotion exports.
 import assert from 'node:assert/strict';
 import {build} from 'vite';

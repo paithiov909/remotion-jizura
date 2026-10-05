@@ -1,0 +1,552 @@
+{
+  "environment": {
+    "node": "v26.10.0",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+    "remotion": "4.0.532",
+    "fontSHA256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+    "font": {
+      "family": "Noto Sans JP",
+      "weight": 700,
+      "style": "normal"
+    },
+    "gl": "swangle",
+    "previewDPR": 1,
+    "pixelDensity": 1,
+    "fps": 24,
+    "react": "19.3.0"
+  },
+  "sources": [
+    {
+      "file": "examples/review-loop/model.tsx",
+      "sha256": "684ef1cbaf22e6af714a89b577d0c857904ea9e6075288d07f5e993dc8139c5e"
+    },
+    {
+      "file": "examples/review-loop/ReviewLoop.tsx",
+      "sha256": "4713d96ee19a34cb3b02e042b14fd7158dfa5b44bc2b1e78fc9c3c61ebb7e8ec"
+    },
+    {
+      "file": "examples/review-loop/LoopPlayer.tsx",
+      "sha256": "63bb3e84f9da356750e07543cb990498242f86134cb2e24c9c8554c5bb020843"
+    },
+    {
+      "file": "examples/review-loop/preload.tsx",
+      "sha256": "de482ffa8a596498aa3618557a6c52df962b97478b283f1d4b3f820bac4f7627"
+    },
+    {
+      "file": "examples/custom/effects.tsx",
+      "sha256": "6028d01fda8e397b393244846db93b490da53d835c46276208d131a882b911e2"
+    },
+    {
+      "file": "tests/loop-entry.jsx",
+      "sha256": "b82707e3e64866f1ed1b4247d9daa74be12b841b8e8cdf21bc1b0c9f7a946bb8"
+    },
+    {
+      "file": "tests/loop-validation.mjs",
+      "sha256": "bd1a72b4be14b0e75ee3061dfdd88cc9ce3f9920bed512f9534f136f0ba0b2d1"
+    }
+  ],
+  "representatives": [
+    {
+      "id": "ReviewLoop1080",
+      "name": "original",
+      "width": 1920,
+      "height": 1080,
+      "timing": {
+        "mountReadyMs": 104.10000000149012,
+        "samples": [
+          {
+            "frame": 36,
+            "ms": 105.89999999850988
+          },
+          {
+            "frame": 84,
+            "ms": 83.19999999925494
+          },
+          {
+            "frame": 180,
+            "ms": 99.89999999850988
+          },
+          {
+            "frame": 224,
+            "ms": 966.6999999992549
+          },
+          {
+            "frame": 240,
+            "ms": 933.3000000007451
+          },
+          {
+            "frame": 270,
+            "ms": 66.60000000149012
+          }
+        ],
+        "scope": "Player mount/font+measurement, then seek+4 animation frames; not effect-only or real-time fps"
+      },
+      "stillExportMs": 21823.502334000004,
+      "pngs": [
+        {
+          "frame": 36,
+          "preview": "ReviewLoop1080-original-player-36.png",
+          "exported": "ReviewLoop1080-original-36.png",
+          "repeated": "ReviewLoop1080-original-repeat-36.png",
+          "previewExport": {
+            "differentPixels": 136,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "exportRepeat": {
+            "differentPixels": 100,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "unresolved difference"
+        },
+        {
+          "frame": 180,
+          "preview": "ReviewLoop1080-original-player-180.png",
+          "exported": "ReviewLoop1080-original-180.png",
+          "repeated": "ReviewLoop1080-original-repeat-180.png",
+          "previewExport": {
+            "differentPixels": 99,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "exportRepeat": {
+            "differentPixels": 83,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "unresolved difference"
+        },
+        {
+          "frame": 224,
+          "preview": "ReviewLoop1080-original-player-224.png",
+          "exported": "ReviewLoop1080-original-224.png",
+          "repeated": "ReviewLoop1080-original-repeat-224.png",
+          "previewExport": {
+            "differentPixels": 8,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "exportRepeat": {
+            "differentPixels": 26,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "unresolved difference"
+        },
+        {
+          "frame": 240,
+          "preview": "ReviewLoop1080-original-player-240.png",
+          "exported": "ReviewLoop1080-original-240.png",
+          "repeated": "ReviewLoop1080-original-repeat-240.png",
+          "previewExport": {
+            "differentPixels": 125,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "exportRepeat": {
+            "differentPixels": 201,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "unresolved difference"
+        }
+      ]
+    },
+    {
+      "id": "ReviewLoop1080",
+      "name": "revised",
+      "width": 1920,
+      "height": 1080,
+      "timing": {
+        "mountReadyMs": 115.10000000149012,
+        "samples": [
+          {
+            "frame": 36,
+            "ms": 89
+          },
+          {
+            "frame": 84,
+            "ms": 63.599999997764826
+          },
+          {
+            "frame": 180,
+            "ms": 83.40000000223517
+          },
+          {
+            "frame": 224,
+            "ms": 1116.5999999977648
+          },
+          {
+            "frame": 240,
+            "ms": 83.30000000074506
+          },
+          {
+            "frame": 270,
+            "ms": 66.69999999925494
+          }
+        ],
+        "scope": "Player mount/font+measurement, then seek+4 animation frames; not effect-only or real-time fps"
+      },
+      "stillExportMs": 14481.380214000004,
+      "pngs": [
+        {
+          "frame": 36,
+          "preview": "ReviewLoop1080-revised-player-36.png",
+          "exported": "ReviewLoop1080-revised-36.png",
+          "repeated": "ReviewLoop1080-revised-repeat-36.png",
+          "previewExport": {
+            "differentPixels": 109,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "exportRepeat": {
+            "differentPixels": 83,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "unresolved difference"
+        },
+        {
+          "frame": 180,
+          "preview": "ReviewLoop1080-revised-player-180.png",
+          "exported": "ReviewLoop1080-revised-180.png",
+          "repeated": "ReviewLoop1080-revised-repeat-180.png",
+          "previewExport": {
+            "differentPixels": 206,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "exportRepeat": {
+            "differentPixels": 189,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "unresolved difference"
+        },
+        {
+          "frame": 224,
+          "preview": "ReviewLoop1080-revised-player-224.png",
+          "exported": "ReviewLoop1080-revised-224.png",
+          "repeated": "ReviewLoop1080-revised-repeat-224.png",
+          "previewExport": {
+            "differentPixels": 27,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "exportRepeat": {
+            "differentPixels": 13,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "unresolved difference"
+        },
+        {
+          "frame": 240,
+          "preview": "ReviewLoop1080-revised-player-240.png",
+          "exported": "ReviewLoop1080-revised-240.png",
+          "repeated": "ReviewLoop1080-revised-repeat-240.png",
+          "previewExport": {
+            "differentPixels": 69,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "exportRepeat": {
+            "differentPixels": 97,
+            "maxRaw": 1,
+            "maxAlpha": 0,
+            "maxPremultiplied": 1
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "unresolved difference"
+        }
+      ]
+    },
+    {
+      "id": "ReviewLoopPortrait",
+      "name": "original",
+      "width": 360,
+      "height": 640,
+      "timing": {
+        "mountReadyMs": 91,
+        "samples": [
+          {
+            "frame": 36,
+            "ms": 62.80000000074506
+          },
+          {
+            "frame": 84,
+            "ms": 66.69999999925494
+          },
+          {
+            "frame": 180,
+            "ms": 66.60000000149012
+          },
+          {
+            "frame": 224,
+            "ms": 183.30000000074506
+          },
+          {
+            "frame": 240,
+            "ms": 150.09999999776483
+          },
+          {
+            "frame": 270,
+            "ms": 66.60000000149012
+          }
+        ],
+        "scope": "Player mount/font+measurement, then seek+4 animation frames; not effect-only or real-time fps"
+      },
+      "stillExportMs": 6239.543749000004,
+      "pngs": [
+        {
+          "frame": 36,
+          "preview": "ReviewLoopPortrait-original-player-36.png",
+          "exported": "ReviewLoopPortrait-original-36.png",
+          "repeated": "ReviewLoopPortrait-original-repeat-36.png",
+          "previewExport": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "exportRepeat": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "exact"
+        },
+        {
+          "frame": 180,
+          "preview": "ReviewLoopPortrait-original-player-180.png",
+          "exported": "ReviewLoopPortrait-original-180.png",
+          "repeated": "ReviewLoopPortrait-original-repeat-180.png",
+          "previewExport": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "exportRepeat": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "exact"
+        },
+        {
+          "frame": 224,
+          "preview": "ReviewLoopPortrait-original-player-224.png",
+          "exported": "ReviewLoopPortrait-original-224.png",
+          "repeated": "ReviewLoopPortrait-original-repeat-224.png",
+          "previewExport": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "exportRepeat": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "exact"
+        },
+        {
+          "frame": 240,
+          "preview": "ReviewLoopPortrait-original-player-240.png",
+          "exported": "ReviewLoopPortrait-original-240.png",
+          "repeated": "ReviewLoopPortrait-original-repeat-240.png",
+          "previewExport": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "exportRepeat": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "exact"
+        }
+      ]
+    },
+    {
+      "id": "ReviewLoopPortrait",
+      "name": "revised",
+      "width": 360,
+      "height": 640,
+      "timing": {
+        "mountReadyMs": 95.69999999925494,
+        "samples": [
+          {
+            "frame": 36,
+            "ms": 57.69999999925494
+          },
+          {
+            "frame": 84,
+            "ms": 66.80000000074506
+          },
+          {
+            "frame": 180,
+            "ms": 66.5
+          },
+          {
+            "frame": 224,
+            "ms": 183.5
+          },
+          {
+            "frame": 240,
+            "ms": 66.59999999776483
+          },
+          {
+            "frame": 270,
+            "ms": 66.70000000298023
+          }
+        ],
+        "scope": "Player mount/font+measurement, then seek+4 animation frames; not effect-only or real-time fps"
+      },
+      "stillExportMs": 5659.982689000026,
+      "pngs": [
+        {
+          "frame": 36,
+          "preview": "ReviewLoopPortrait-revised-player-36.png",
+          "exported": "ReviewLoopPortrait-revised-36.png",
+          "repeated": "ReviewLoopPortrait-revised-repeat-36.png",
+          "previewExport": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "exportRepeat": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "exact"
+        },
+        {
+          "frame": 180,
+          "preview": "ReviewLoopPortrait-revised-player-180.png",
+          "exported": "ReviewLoopPortrait-revised-180.png",
+          "repeated": "ReviewLoopPortrait-revised-repeat-180.png",
+          "previewExport": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "exportRepeat": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "exact"
+        },
+        {
+          "frame": 224,
+          "preview": "ReviewLoopPortrait-revised-player-224.png",
+          "exported": "ReviewLoopPortrait-revised-224.png",
+          "repeated": "ReviewLoopPortrait-revised-repeat-224.png",
+          "previewExport": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "exportRepeat": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "exact"
+        },
+        {
+          "frame": 240,
+          "preview": "ReviewLoopPortrait-revised-player-240.png",
+          "exported": "ReviewLoopPortrait-revised-240.png",
+          "repeated": "ReviewLoopPortrait-revised-repeat-240.png",
+          "previewExport": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "exportRepeat": {
+            "differentPixels": 0,
+            "maxRaw": 0,
+            "maxAlpha": 0,
+            "maxPremultiplied": 0
+          },
+          "previewExportGate": "informational representative; no tolerance added",
+          "repeatStatus": "exact"
+        }
+      ]
+    }
+  ],
+  "fontTrials": {
+    "delayMs": 600,
+    "records": [
+      {
+        "preloaded": false,
+        "preloadMs": 0,
+        "mountReadyMs": 753.3000000007451,
+        "totalMs": 753.6999999992549,
+        "frameAt100ms": 0,
+        "fontPreparedAt100ms": false
+      },
+      {
+        "preloaded": true,
+        "preloadMs": 731.2000000029802,
+        "mountReadyMs": 117.89999999850988,
+        "totalMs": 849.4000000022352,
+        "frameAt100ms": 0,
+        "fontPreparedAt100ms": true
+      }
+    ],
+    "failure": "Error: Noto Sans JP700 preload failed. Source: /missing.ttf (resolved: http://127.0.0.1:43621/missing.ttf). Check public-dir / CORS / valid font. NetworkError: A network error occurred.",
+    "facesAfterCleanup": 0
+  },
+  "historicalRun": "artifacts/remotion/stage14/run-JaUVoL/",
+  "sourceCommit": "1d8f836",
+  "scope": "Historical measurements only; unresolved pixel/performance issues. No user approval or adopted baseline."
+}

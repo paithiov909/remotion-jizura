@@ -21,7 +21,7 @@ Remotion依存を追加し、空SceneのStudio表示・PNG・MP4書き出しを�
 2026-10-03に次の方針を採用した。AIがRemotionコードを組み、人間がデザイン・モーションを
 見て直すフローに向け、表現の拡充・選択・局所調整・再現を優先する。
 [拡張計画](EXTENSION-PLAN.md)と08〜14のメモを作成した。2026-10-04に14も実施し、08〜14の実装・技術検証は完了。
-14の1080p画素差とユーザーレビュー未確認は別途引き継ぐ。
+14の1080p画素差は独立した技術課題として引き継ぎ、ユーザーレビュー未確認は履歴として保持する。
 旧版の完全互換は目標にせず、LRC/audio解析/拍スナップは利用側のツールで扱う。
 AE/CEP連携は対象外。2026-10-04にパッケージをルートへ移し、旧版を
 `legacy/jizura/` に保存した。[構造変更・private GitHub移行](REPOSITORY-MIGRATION.md)を参照。
@@ -104,14 +104,14 @@ docs/remotion/15-review-retirement.mdを読み、
 
 2026-10-04の課題メモから[新計画](MAINTENANCE-PLAN.md)を作成した。
 人間へのレビュー依頼/承認待ちを移植運用から外し、カタログの任意確認と後日の個別修正へ切り替える。
-14の例は廃止対象だが、公開APIのinspection/custom/native機能は必要な機能として保つ。
+15で14/08の操作UIと依頼運用を廃止した。公開APIのinspection/custom/native機能、固定catalog描画と技術課題の再現を保つ。
 旧source/fixtureと過去の証拠、1080p/swangleの描画/性能制約は保持する。
-以下は未実施。root README/APIの全面書き直し、コード/CI整理、移植、site公開はまだ行っていない。
+15/16は完了。通常/個別/公開consumerの検証を分離した。17〜27は未実施で、root README/APIの全面書き直し、移植、site公開はまだ行っていない。
 
 | タスク | メモ | 前提 | 状態 |
 | --- | --- | --- | --- |
-| 15 | [レビュー運用・UIの廃止](15-review-retirement.md) | 14の結果/新方針 | 未着手 |
-| 16 | [通常回帰と個別effect検証の分離](16-validation-separation.md) | 15 | 未着手 |
+| 15 | [レビュー運用・UIの廃止](15-review-retirement.md) | 14の結果/新方針 | 完了（2026-10-05、操作UI/route撤去、17描画先保全、1080p再現移動、実Chrome/64Node/legacy/spike） |
+| 16 | [通常回帰と個別effect検証の分離](16-validation-separation.md) | 15 | 完了（2026-10-05、通常51Node/公開tarball分離、対象指定3case22PNG、個別consumer/legacy/spike） |
 | 17 | [カタログの用途タグ/公開契約の整理](17-catalog-contract.md) | 15/16 | 未着手 |
 | 18 | [ユーザー文書の全面整理](18-user-documentation.md) | 16/17 | 未着手 |
 | 19 | [分類の手順/担当一覧確定](19-effect-triage-workflow.md) | 11/13/新計画 | 未着手 |
@@ -124,7 +124,7 @@ docs/remotion/15-review-retirement.mdを読み、
 | 26-batchID | [小batch移植](26-effect-port-batch.md) | 16/17/22/必要core拡張 | 未着手・batchは22で確定 |
 | 27-batchID | [移植済みeffectのサイト掲載](27-catalog-intake.md) | 23/対応26、公開更新は25 | 未着手 |
 
-推奨の最初の作業は15→16→17→18。
+次の入口は17→18。
 分類側は19→21の各単位→22、site側は17→23→24→25で進められる。
 [調査単位案](EFFECT-AUDIT-SLICES.md)はfixtureを最大50件ずつ分けた範囲で、精査結果ではない。
 19でsource位置/全ID/出力先を確定してから21へ渡す。20は必須にしない。
@@ -152,4 +152,27 @@ wrapper/Sequenceの使用だけではCにしない基準を記載した。共通
 `python3 /tmp/jizura-triage-clarification-doc-check.py`で対象Markdown6本のlocal links100件と
 末尾空白を確認し、エラー0。`git diff --check`も成功。実装/render検証は実施していない。
 
+### タスク15の結果（2026-10-05）
+
+mainで08/14の人間向け操作UI、review/loop route、14の通常Studio3登録と専用操作検証を撤去した。
+固定ReviewWorkbench/9入力、17catalog描画先、custom/image/batch例、公開API/font処理は保持した。
+旧7件のcatalogリンクは対象entryの直接選択へ変更し、1080p問題を固定scalar入力/独立開発entryへ移した。
+人間への依頼案内を外し、過去の08〜14技術結果と未確認statusは履歴として保存した。
+
+strict TS/ESM/型buildと64Node、実Vite7route/通常Studio11登録、catalog17preview raw差0と14動画URL、
+center1件のPNG/60frame動画decode、legacy/spike、production Player buildを確認した。
+移動した1080p frame180/224はmaxRaw1/maxAlpha0の未解決差を再採取、画像有効seek＋4RAFは約1.04秒。
+[15の詳細結果](15-review-retirement.md)に廃止/保全一覧、実commands、生成証拠、未実行範囲を記録した。
+[技術課題の再現](RENDERING-ISSUES.md)を保全し、通常/個別検証の分離は[16](16-validation-separation.md)へ残す。
+
 [整理記録](CLEANUP.md)・[旧アプリのREADME](../../legacy/jizura/README.md)
+
+### タスク16の結果（2026-10-05）
+
+mainで通常共通契約/利用可能性と対象指定の固有式/実描画/旧比較を分離した。
+通常11ファイル/51Node、旧source読込拒否、個別effect/case/固定batch、無指定usage/全件opt-inを確定。
+外部tarballの型/import境界は描画0枚でCIへ追加し、個別consumerは対象だけの描画を保持した。
+旧/new/nativeの3case22PNGはraw差0、外部選択PNG/動画とlegacy/spikeも成功。
+技術完了→27掲載のtemplateと新handoff.jsonを確定し、過去review/未確認statusを保持。
+[16の詳細](16-validation-separation.md)に変更対応表/実commands/秒数/証拠/未実行範囲、
+[TESTING](TESTING.md)に選択入口/依存を記録。次は17、26は17/22/割当batch等の前提が別途必要。

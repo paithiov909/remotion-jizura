@@ -15,10 +15,14 @@ loop, custom effects and inspection APIs, native Remotion effects experiments,
 a catalog, repeatable port validation, a small effect batch and review integration.
 The post-stage14 direction is recorded in
 [docs/remotion/MAINTENANCE-PLAN.md](docs/remotion/MAINTENANCE-PLAN.md).
-Tasks 15–27 are planned, not implemented. Retire the review-loop UI and human
-review-request workflow, separate individual effect validation from routine
-package regression, rewrite user documentation, classify the legacy effects in
-bounded slices, and build a static GitHub Pages catalog without usage tags.
+Task 15 is complete (2026-10-05): the review-loop UI and human review-request
+workflow are retired; fixed catalog drawings and technical issue reproductions
+are preserved. Task 16 is complete (2026-10-05): routine contracts/availability, public tarball
+boundaries and explicit-target individual validation are separated. Tasks 17–27
+remain planned, not implemented. Separate individual
+effect validation from routine package regression, rewrite user documentation,
+classify the legacy effects in bounded slices, and build a static GitHub Pages
+catalog without usage tags.
 Port implementers finish technical validation and leave a catalog-intake handoff;
 human catalog viewing and any later correction requests are separate work, not
 an implementation completion gate. Preserve earlier user-review status as history
@@ -96,10 +100,11 @@ retained application. Existing `*:remotion` commands are compatibility aliases.
 On the current 16 GB host, keep Remotion render concurrency low and explicit;
 avoid overlapping heavy Chrome, rendering and build checks to prevent memory pressure.
 
-Run focused checks for changed files. Task16 will implement the separation of
-routine package contracts/availability checks from opt-in individual effect and
-legacy-comparison validation. Until it is implemented, use the existing commands;
-do not claim that the planned separation already exists. Future effect additions
+Run focused checks for changed files. Task16 separates routine package
+contracts/availability from opt-in effect/source/drawing validation. Use
+[TESTING](docs/remotion/TESTING.md) and explicit effect/case/batch selectors.
+`npm run check:consumer` checks actual tarball imports/types without rendering;
+individual consumer drawing is opt-in. Future effect additions
 must not automatically add exhaustive per-effect rendering to the routine suite.
 For changes that touch build paths, run
 `npm run check`, `npm run check:legacy` and the preserved spike checks; distinguish syntax checks,

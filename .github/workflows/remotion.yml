@@ -17,7 +17,10 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      # Routine common contracts and lightweight availability only.
+      # Individual effect/source/pixel checks require explicit local selectors.
       - run: npm run check
+      - run: npm run check:consumer
       - run: npm run check:legacy
       - run: npm run spike:build
       - run: npm run spike:test

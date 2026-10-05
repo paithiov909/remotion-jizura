@@ -2,7 +2,7 @@
 
 > 2026-10-04の方針変更：本書は08〜14の計画・実績として保持する。現在の作業は
 > [MAINTENANCE-PLAN](MAINTENANCE-PLAN.md)と15〜27を優先する。レビューループ/人間への
-> レビュー依頼は廃止対象、用途タグは廃止予定。個別effect検証は移植時の任意実行へ分離し、
+> レビュー依頼は[15](15-review-retirement.md)で廃止済み、用途タグは廃止予定。個別effect検証は移植時の任意実行へ分離し、
 > 人間の承認を移植完了条件にしない。以下の「次はユーザーレビュー」等は当時の提案である。
 
 > Repository layout changed on 2026-10-04. See the [migration record](REPOSITORY-MIGRATION.md) for current paths, commands and validation; earlier results remain historical evidence.
@@ -215,7 +215,7 @@ item数変更のmotion seedへの影響を渡した。14の統合例/UXと次の
 Player/Studio/renderへ往復し、変更対象外のCut、復元、計測snapshotと画像の対応を確認。
 640×360の5案100PNGはraw差0、2本の12秒動画、実Studio6保存/18PNG/6fresh bundle、
 共通harness9case68PNG/旧参考53比較/並列1・2、root/spikeとproduction bundleも確認した。
-詳細なcommand・目視・制約は[14の結果](14-review-loop.md)、手順は[統合例](../../examples/review-loop/README.md)。
+詳細なcommand・目視・制約は[14の結果](14-review-loop.md)、手順は[後継の技術再現資料](RENDERING-ISSUES.md)。
 
 遅延fontのpreloadはScene準備前へ待機を移したが総時間削減ではない。1080p/縦長の代表16PNGと
 時間を採取し、縦長はpreview/export/再exportが一致、1080pは文字端maxRaw1の差を未解決として保存。

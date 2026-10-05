@@ -1,5 +1,10 @@
 # 段階14：AI生成コードからのレビュー体験
 
+> 2026-10-05：以下は08〜14当時の計画・実績・未確認statusの履歴。
+> [タスク15](15-review-retirement.md)で操作UIとレビュー依頼運用を廃止した。
+> 現在の描画例は[カタログ](../../examples/catalog/README.md)、技術課題の再現は
+> [RENDERING-ISSUES](RENDERING-ISSUES.md)を参照。廃止commandを現行手順として実行しない。
+
 > 2026-10-04の方針変更：本段階の実績は保持するが、レビューループは
 > [15](15-review-retirement.md)で廃止する。人間の動画レビューを次の必須作業としない。
 > 1080p/swangleの文字端差/性能は技術課題として再現資料を保全する。
@@ -99,8 +104,8 @@ AIにも人間にも分かる利用手順と、実際の操作・描画で確認
 すべてrepo rootから。Chrome/render/buildは重ねず、render concurrency1を明示した。
 新commandは`node tests/loop-validation.mjs`（任意`--ui-only`）と
 `JIZURA_STUDIO_URL=http://localhost:3114 node tests/loop-studio.mjs`。
-前提font/Chrome/ffmpeg、JSONによる往復、CLI render手順は
-[例README](../../examples/review-loop/README.md)へまとめた。
+当時の例READMEに前提font/Chrome/ffmpeg、JSON往復、CLI render手順をまとめた。
+例の廃止後の現行入口は[技術再現資料](RENDERING-ISSUES.md)。
 
 | command | 実測結果・証拠の範囲 |
 | --- | --- |

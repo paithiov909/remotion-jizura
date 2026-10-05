@@ -1,5 +1,13 @@
-// Actual external installation via the existing gate, then the new public
-// layout/motion/decor example with strict types and matching lossless PNGs.
+const targetIds = ['mixed', 'slideLeft', 'shrink', 'jitter', 'brackets', 'combined'];
+const args = process.argv.slice(2);
+const caseArg = args.find(a=>a.startsWith('--case='));
+for (const a of args) if (!['--list','--all'].includes(a) && !a.startsWith('--case=')) throw new Error(`Unknown option ${a}`);
+if (!args.length || args.includes('--list')) {console.log('Individual consumer rendering; requires fixed font and matching workspace report where used. --case=ID[,ID] or --all\n'+targetIds.join('\n')); process.exit(0);}
+if (!!caseArg === args.includes('--all')) throw new Error('Choose --case or --all');
+const selected = caseArg ? [...new Set(caseArg.slice(7).split(','))] : targetIds;
+if (selected.some(id=>!targetIds.includes(id))) throw new Error('Unknown consumer case');
+console.log('Selected consumer cases: '+selected.join(','));
+// Public boundary first, then selected batch effects with strict types and matching PNGs.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFile, writeFile, cp, mkdir} from 'node:fs/promises';
@@ -9,10 +17,12 @@ import {openBrowser, selectComposition, renderStill, renderMedia} from '@remotio
 import path from 'node:path';
 const repo = path.resolve(import.meta.dirname, '..'), out = path.join(repo, 'artifacts/remotion/stage13');
 await mkdir(out, {recursive: true});
-const log = execFileSync(process.execPath, [path.join(import.meta.dirname, 'consumer-validation.mjs')], {cwd: repo, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024});
+const log = execFileSync(process.execPath, [path.join(import.meta.dirname, 'consumer-validation.mjs'),'--prepare-render'], {cwd: repo, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024});
 await writeFile(path.join(out, 'legacy-consumer.log'), log);
-const legacy = JSON.parse(await readFile(path.join(repo, 'artifacts/remotion/stage07/consumer-result.json'), 'utf8'));
+const legacy = JSON.parse(await readFile(path.join(repo, 'artifacts/remotion/stage16/consumer/consumer-result.json'), 'utf8'));
 const {consumer} = legacy;
+await mkdir(path.join(consumer,'public'),{recursive:true});
+for (const file of ['NotoSansJP.ttf','OFL.txt']) await cp(path.join(repo,'artifacts/remotion/stage04/assets',file),path.join(consumer,'public',file));
 await cp(path.join(repo, 'examples/batch/FirstEffectBatch.tsx'), path.join(consumer, 'FirstEffectBatch.tsx'));
 await cp(path.join(repo, 'tests/batch-types.tsx'), path.join(consumer, 'batch-types.tsx'));
 await writeFile(path.join(consumer, 'batch-entry.tsx'), `import {Composition,registerRoot} from 'remotion';
@@ -28,7 +38,7 @@ import {writeFile} from 'node:fs/promises';
 const browserExecutable=process.env.JIZURA_BROWSER??'/usr/bin/google-chrome';
 const serveUrl=await bundle({entryPoint:new URL('./batch-entry.tsx',import.meta.url).pathname,outDir:new URL('./batch-bundle',import.meta.url).pathname,publicDir:new URL('./public',import.meta.url).pathname});
 const results=[], browser=await openBrowser('chrome',{browserExecutable,chromiumOptions:{gl:null}});
-try {for(const candidate of ['mixed','slideLeft','shrink','jitter','brackets','combined']) {
+try {for(const candidate of ${JSON.stringify(selected)}) {
  const inputProps={candidate};const composition=await selectComposition({serveUrl,id:'FirstEffectBatch',browserExecutable,inputProps,puppeteerInstance:browser});
  for(const frame of [1,6,24,54,59]) {
   const output=new URL('./batch-'+candidate+'-'+frame+'.png',import.meta.url).pathname;
@@ -47,7 +57,7 @@ const serveUrl = await bundle({entryPoint: path.join(repo, 'examples/index.tsx')
 const browser = await openBrowser('chrome', {browserExecutable, chromiumOptions: {gl: null}});
 const localFrames = [], videos = [];
 try {
-  for (const candidate of ['mixed','slideLeft','shrink','jitter','brackets','combined']) {
+  for (const candidate of selected) {
     const inputProps = {candidate}, common = {serveUrl, browserExecutable, puppeteerInstance: browser, chromiumOptions: {gl: null}, logLevel: 'error'};
     const composition = await selectComposition({...common, id: 'FirstEffectBatch', inputProps});
     for (const record of frames.filter(f => f.candidate === candidate)) {

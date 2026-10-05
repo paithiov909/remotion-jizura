@@ -68,33 +68,16 @@ independent decor seeds. The executable repository example is
 `examples/lyrics.tsx`, shared by Studio and Player. It also accepts `fontSrc`,
 `seed` (Scene seed, default 20260922) and `cutSeed` (PartA base seed, default 1234).
 
-## Minimal effect review
+## Fixed effect examples
 
-Stage08 adds `ReviewWorkbench` and a small Player selector for the seven current
-effects, combined/edited inputs, and target/reference Cut loops. See the
-[review example](examples/review/README.md) for the shortest comparison, local edit,
-saved JSON, PNG/video export and restore workflow. Run the existing Player command
-and open `http://localhost:3108/?review`; the original LyricsDemo remains at `/`.
-`node tests/review-browser.mjs` writes ignored
-`artifacts/remotion/stage08/` outputs. `review-studio.mjs` checks saving in running Studio.
-These are development inputs, not a public project format or new effect API.
+The [catalog](examples/catalog/README.md) provides 17 real drawing previews.
+Open `http://localhost:3108/?catalog` with the Player command, or select the
+fixed `ReviewWorkbench` drawing in Studio. Its [fixed inputs](examples/review/README.md)
+remain available to catalog previews and technical validation.
 
-## Brief-to-review loop (stage 14)
-
-[The twelve-second example](examples/review-loop/README.md) combines four explicit
-Cuts, existing/new/caller effects and standard/native image processing. Open
-`/?review-loop` with the Player command, or select `ReviewLoop`, `ReviewLoop1080`
-or `ReviewLoopPortrait` in Studio. Three fixed review instructions cover duration,
-layout replacement and image scope. Compare before/after at the same frame, loop a
-Cut, save/reload scalar settings and restore the original. One `{input: ...}` props
-envelope is shared by Player JSON, Studio defaultProps and rendering.
-
-The Player preloads the exact caller-owned font once across local edits. Input and
-measured inspection downloads record separate reproduction/diagnostic data; custom
-code is recreated by importing the same definitions. `loop-validation.mjs` and
-`loop-studio.mjs` generate ignored stage14 artifacts, including timing and delayed-font
-trials. Read the example for command prerequisites and the backend-save/UI distinction.
-User design acceptance remains unconfirmed. No public API or effect parameters change.
+The stage08/14 editing, saving, restore and review-loop UI has been retired.
+The stage14 high-resolution pixel/performance issues have a separate
+[development reproduction](docs/remotion/RENDERING-ISSUES.md).
 
 ## Custom effects and resolved configuration (stage 09)
 
@@ -121,12 +104,12 @@ and passing saved scalar options back to their factories.
 
 ```sh
 npm run check:remotion
-node tests/custom-browser.mjs
-node tests/custom-consumer.mjs
+node tests/custom-browser.mjs --all
+node tests/custom-consumer.mjs --all
 ```
 
 These commands require the fixed font, Chrome and ffmpeg/ffprobe; the consumer
-also requires npm registry/cache and stage07's scene result. They generate evidence
+also requires npm registry/cache and stage09's custom result; stage07 rendering is separate opt-in. They generate evidence
 under ignored `artifacts/remotion/stage09/`. See the [stage09 contract](docs/remotion/API.md#段階09の拡張契約2026-10-03)
 for group/ID conflicts, lifecycle, motion progress, seed/slot dependencies and
 logical bounds. Stage11 adds separate discovery data without changing factory metadata.
@@ -270,11 +253,12 @@ The integration harness compares all 120 frames from independent canvas drawing
 with two Remotion PNG runs (concurrency 1/2), repeated stills and Player seeks.
 It decodes a 640×360, 24fps, 120-frame (5 second) H.264 movie and identifies each
 frame against the PNGs. Compression differences are measured separately.
-The consumer harness packs locally into ignored `artifacts/remotion/stage07/pack/`,
-creates `/tmp/jizura-stage07-consumer-*`, installs the tarball and peers, checks
-public types/exports and compares 11 actual exported frames. It requires npm
-registry access or a populated cache (`JIZURA_NPM_CACHE` overrides the cache).
-It does not publish. Reports and images are in `artifacts/remotion/stage07/`.
+The consumer harness packs into ignored `artifacts/remotion/stage16/consumer/pack/`,
+installs an actual tarball and peers outside the repository, and checks public
+imports, types and package boundaries without fonts, a browser or old reports.
+It requires npm registry access or a populated cache (`JIZURA_NPM_CACHE` overrides
+it). Optional `--frames=3,80` or `--all` rendering separately requires the fixed
+font and stage07 scene report. It does not publish.
 `JIZURA_BROWSER` overrides the local Chrome path and `JIZURA_STUDIO_URL` the Studio
 URL. System ffmpeg/ffprobe are required for these optional validation harnesses.
 
@@ -433,7 +417,7 @@ After preparing the comparison font below:
 
 ```sh
 npm run build:remotion
-node tests/effect-browser.mjs
+node tests/effect-browser.mjs --all
 npm exec -- remotion still examples/index.tsx EffectSamples artifacts/remotion/stage06/example.png --frame=55 --public-dir=artifacts/remotion/stage04/assets --browser-executable=/usr/bin/google-chrome
 npm run studio:remotion -- --public-dir=artifacts/remotion/stage04/assets
 ```
@@ -450,14 +434,16 @@ consumer evidence; it does not expand the validated browser/font matrix.
 ## Development
 
 For repeatable effect ports, use the stage12 [porting workflow](docs/remotion/PORTING.md)
-and [review template](docs/remotion/PORT-REVIEW-TEMPLATE.md). After building and preparing
-the fixed comparison font, run `node tests/port-validation.mjs` from
+and [technical record template](docs/remotion/PORT-REVIEW-TEMPLATE.md). After building and preparing
+the fixed comparison font, run `npm run validate:effect -- --case=pop --stills-only` from
 the repository root. `--list`, `--case=combined,custom,image-combined`, `--stills-only`,
 `--compare-to=/absolute/completed/run` and deliberate `--inject` failures are documented
 there. It saves representative PNGs, selected short movies, inputs, measured geometry,
-environment and separate technical/visual/user review data in a new ignored run directory.
+environment and separate technical/visual data in a new ignored run directory.
 Text uses the default GL condition; native image cases use software WebGL2 swangle.
-Generated runs start as candidates, and user visual acceptance remains separate.
+New runs record technical results and catalog intake separately in `handoff.json`.
+See the [validation boundaries and selectors](docs/remotion/TESTING.md).
+Implementers finish technical validation; optional catalog feedback is separate work.
 
 Use Node **26.10.0**, npm **11.19.1** and the repository root lockfile.
 This package lives at the repository root. Use its single root lockfile;
@@ -486,9 +472,12 @@ npm pack --dry-run
 | Command | Result |
 | --- | --- |
 | `typecheck:remotion` | Strict TS/TSX checking of source, example and compile-only consumer |
-| `test:remotion` | Build, then 64 Node contracts; font resource tests use mocks |
+| `test:remotion` | Build, then 51 common contracts/availability checks; font tests use mocks |
 | `build:remotion` | ESM JavaScript and declarations in `dist/` |
-| `check:remotion` | Typecheck and Node contracts, including build |
+| `check:remotion` | Typecheck and common contracts/availability, including build |
+| `check:consumer` | External tarball public import/types; no rendering/font/old report |
+| `test:effect -- --effect=ID` | Opt-in effect equations/geometry/parameter endpoints |
+| `validate:effect -- --case=ID` | Opt-in selected case drawing/source comparisons |
 | `studio:remotion` | Local Remotion Studio for `examples/studio-entry.tsx` / `StudioRoot.tsx` |
 | `still:remotion` | Frame 0 PNG, `artifacts/remotion/still.png`, 640×360 |
 | `render:remotion` | H.264 MP4, `artifacts/remotion/empty.mp4`, 24 frames at 24 fps |

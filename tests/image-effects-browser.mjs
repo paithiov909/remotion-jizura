@@ -1,3 +1,5 @@
+import {explicitSuite} from './explicit-suite.mjs';
+explicitSuite('image-effects-browser.mjs');
 import assert from 'node:assert/strict';
 import {build} from 'vite';
 import {bundle} from '@remotion/bundler';

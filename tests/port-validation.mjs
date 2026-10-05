@@ -12,13 +12,43 @@ import {portCases, getPortCase, sceneDuration} from './port-cases.ts';
 import {requirePixels, requireResolvedProps} from './port-metrics.mjs';
 
 const flags = Object.fromEntries(process.argv.slice(2).map(arg => {
-  const match = /^--(case|compare-to|inject|list|stills-only|output)(?:=(.+))?$/.exec(arg);
+  const match = /^--(case|effect|batch|all|plan|compare-to|inject|list|stills-only|output)(?:=(.+))?$/.exec(arg);
   if (!match) throw new Error(`Unknown option ${arg}`);
-  if (['case', 'compare-to', 'inject', 'output'].includes(match[1]) && !match[2]) throw new Error(`Missing value ${arg}`);
+  if (['case', 'effect', 'batch', 'compare-to', 'inject', 'output'].includes(match[1]) && !match[2]) throw new Error(`Missing value ${arg}`);
+  if (['all','plan','list','stills-only'].includes(match[1]) && match[2]) throw new Error(`Unexpected value ${arg}`);
   return [match[1], match[2] ?? true];
 }));
-if (flags.list) {console.log(portCases.map(c => `${c.id}\t${c.kind}/${c.preset}\t${c.reason}`).join('\n')); process.exit(0);}
-const selected = flags.case ? [...new Set(flags.case.split(','))].map(getPortCase) : portCases;
+const effectPresets = {center: ['center'], pop: ['pop'], wipe: ['wipe'], drift: ['drift'], breathe: ['breathe'],
+  kasumi: ['kasumi'], checkerStrip: ['checker'], mixed: ['mixed'], slideLeft: ['slideLeft'], shrink: ['shrink'],
+  jitter: ['jitter'], brackets: ['brackets','brackets-pop'], offsetLines: ['custom'], glyphWave: ['custom'], boxRule: ['custom']};
+const effectsFor = spec => spec.kind === 'image'
+  ? [...(spec.image.mode !== 'standard' ? ['sliceGlitch'] : []), ...(spec.image.mode !== 'glitch' ? ['blur'] : [])]
+  : Object.entries(effectPresets).filter(([,presets]) => presets.includes(spec.preset)).map(([id]) => id);
+// Historical batches are bounded; a new case never silently expands them.
+const batchIds = {
+  initial: ['center','pop','wipe','drift','breathe','kasumi','checker','combined','long-wide','multiline-tall','latin','one-frame','bounds-low','bounds-high','quantized'],
+  caller: ['custom','custom-low','custom-high'],
+  native: ['image-glitch','image-standard','image-combined','image-reverse','image-independent'],
+  stage13: ['mixed','mixed-nine','mixed-ten','mixed-sixteen','mixed-portrait','mixed-low','mixed-high','slideLeft','slide-single','slide-multiline','batch-one-frame','shrink','jitter','jitter-high','jitter-zero','jitter-quantized','brackets','brackets-low','brackets-high','batch','mixed-breathe-shrink'],
+};
+if (flags.list || !Object.keys(flags).length) {
+  console.log('Individual drawing/source comparisons; build first. Select --case=ID[,ID], --effect=ID[,ID], --batch=initial|stage13|caller|native, or --all.\n'+
+    portCases.map(c => `${c.id}\t${c.kind}/${c.preset}\t${effectsFor(c).join(',') || 'case-only combination'}\t${c.reason}`).join('\n'));
+  process.exit(0);
+}
+if (['case','effect','batch','all'].filter(k=>flags[k]).length !== 1) throw new Error('Choose exactly one target selector; use --list');
+let selected;
+if (flags.case) selected = [...new Set(flags.case.split(','))].map(getPortCase);
+else if (flags.effect) {
+  const ids = flags.effect.split(',');
+  for (const id of ids) if (![...Object.keys(effectPresets),'sliceGlitch','blur'].includes(id)) throw new Error(`Unknown effect ${id}`);
+  selected = portCases.filter(c=>effectsFor(c).some(id=>ids.includes(id)));
+} else if (flags.batch) {const ids = batchIds[flags.batch]; if (!ids) throw new Error(`Unknown batch ${flags.batch}`); selected = ids.map(getPortCase);}
+else selected = portCases;
+if (!selected.length) throw new Error('No cases selected');
+const started = performance.now();
+console.log(`Selected drawing cases (${selected.length}): ${selected.map(c=>c.id).join(',')}`);
+if (flags.plan) process.exit(0);
 if (flags.inject && !['pixels', 'parameter', 'empty', 'stale-props'].includes(flags.inject)) throw new Error('Unknown injection');
 const repo = path.resolve(import.meta.dirname, '..'), parent = flags.output ? path.resolve(flags.output) : path.join(repo, 'artifacts/remotion/stage12');
 const publicDir = path.join(repo, 'artifacts/remotion/stage04/assets');
@@ -34,10 +64,10 @@ console.log(`Port evidence: ${out}`);
 const json = (file, data) => writeFile(file, JSON.stringify(data, null, 2) + '\n');
 const rgba = file => execFileSync('ffmpeg', ['-v', 'error', '-threads', '1', '-i', file, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], {maxBuffer: 8 * 1024 * 1024});
 const relative = file => path.relative(out, file);
-const report = {status: 'running', injection: flags.inject ?? null, startedAt: new Date().toISOString(), cases: [],
+const report = {status: 'running', selection: {flags, caseIds: selected.map(c=>c.id)}, injection: flags.inject ?? null, startedAt: new Date().toISOString(), cases: [],
   comparisonKinds: {legacy: 'informational, adapted retained source; equality is not required',
-    repeat: 'same new implementation, raw exact; candidate until explicitly reviewed', visual: 'different case conditions; no cross-condition pixel gate'},
-  review: {agent: 'pending', user: 'unconfirmed', regressionBaseline: 'candidate, not adopted'}};
+    repeat: 'same new implementation, raw exact; recorded comparison, no adoption gate', visual: 'different case conditions; no cross-condition pixel gate'},
+  implementation: {status: 'running'}, catalogIntake: {status: 'not-requested'}, agentVisual: {status: 'uninspected'}};
 const previous = flags['compare-to'] ? JSON.parse(await readFile(path.join(path.resolve(flags['compare-to']), 'result.json'), 'utf8')) : null;
 let browser, server, page, stage = 'build';
 try {
@@ -86,6 +116,7 @@ try {
   const serveUrl = await bundle({entryPoint: path.join(repo, 'tests/port-composition.tsx'), outDir: path.join(out, 'bundle'), publicDir});
   // Only one browser is active; text/default and image/swangle run sequentially.
   for (const spec of selected) {
+    const caseStarted = performance.now();
     await ensurePreview(spec.kind);
     const common = {serveUrl, browserExecutable, chromiumOptions: backends[spec.kind], puppeteerInstance: browser, logLevel: 'error'};
     const select = async inputProps => {
@@ -184,10 +215,10 @@ try {
         sampleFrames, filmstrip: relative(path.join(dir, 'filmstrip.png')),
         alpha: spec.background === null ? 'H264 composites transparent pixels; inspect PNG alpha separately' : 'opaque case'};
     }
-    report.cases.push({...record, exports, comparison: {file: relative(comparisonFile), panels: ['preview', ...(spec.legacy ? ['legacy'] : []), 'export', 'edited-export'], frame: record.anchor},
+    report.cases.push({...record, elapsedSeconds: (performance.now()-caseStarted)/1000, exports, comparison: {file: relative(comparisonFile), panels: ['preview', ...(spec.legacy ? ['legacy'] : []), 'export', 'edited-export'], frame: record.anchor},
       edited: {inputProps: editedInput, file: relative(editedFile), ...editedDiff},
       negativeGates: {staleResolvedProps: true, staleRenderedPNG: true}, parallel, video,
-      repeatComparison: previous ? {directory: path.resolve(flags['compare-to']), frames: exports.length, differentPixels: 0, status: 'candidate comparison; review controls adoption'} : null});
+      repeatComparison: previous ? {directory: path.resolve(flags['compare-to']), frames: exports.length, differentPixels: 0, status: 'technical comparison; baseline adoption is separate'} : null});
     await json(path.join(out, 'result.json'), report);
     console.log(`${spec.id}: ${exports.length} PNG, edit/restore/negative gates passed${parallel ? ', parallel 1/2 passed' : ''}${video ? ', video decoded' : ''}`);
   }
@@ -198,13 +229,17 @@ try {
     report.imageOrder = {cases: [ordered.id, reversed.id], frame: ordered.anchor, visiblyDifferentPixels: true};
   }
   report.status = 'passed'; report.completedAt = new Date().toISOString();
+  report.elapsedSeconds = (performance.now() - started) / 1000;
+  report.implementation.status = 'technical-passed';
   await json(path.join(out, 'result.json'), report);
-  await json(path.join(out, 'review.json'), {technicalReport: 'result.json', agent: {status: 'pending', artifacts: [], findings: []},
-    user: {status: 'unconfirmed', reviewer: null, feedback: []}, regression: {status: 'candidate', adoptedBy: null, conditions: report.environment, reason: null},
-    effects: report.cases.map(c => ({caseId: c.id, input: `${c.id}/case.json`, technical: 'passed', visual: 'pending', intentionalDifferences: [], limitations: []}))});
-  console.log(`Passed ${report.cases.length} cases; visual/user/baseline review remains separate: ${out}/review.json`);
+  await json(path.join(out, 'handoff.json'), {technicalReport: 'result.json',
+    implementation: {status: 'technical-passed', cases: selected.map(c=>c.id)},
+    agentVisual: {status: 'uninspected', artifacts: [], findings: []},
+    catalogIntake: {status: 'not-requested', batchId: null, entries: [], limitations: []},
+    laterFeedback: {status: 'none', issues: []}});
+  console.log(`Passed ${report.cases.length} selected cases in ${report.elapsedSeconds.toFixed(2)}s; catalog intake is separate: ${out}/handoff.json`);
 } catch (error) {
-  report.status = 'failed'; report.failure = {stage, message: String(error), stack: error.stack};
+  report.status = 'failed'; report.implementation.status = 'failed'; report.failure = {stage, message: String(error), stack: error.stack};
   if (page) {
     try {
       const diagnostic = await page.evaluate(() => window.portFailure);

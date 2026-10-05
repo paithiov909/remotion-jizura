@@ -1,7 +1,7 @@
 # 段階14後の整理・移植・カタログ計画
 
 作成日：2026-10-04。対象：`main`、リポジトリルート。
-この文書と15〜27は**計画・引継ぎ**であり、実装済みを意味しない。
+この文書と15〜27は**計画・引継ぎ**。2026-10-05に15/16は完了、17〜27は未実装。
 [初期計画](PLAN.md)、[08〜14の実績](EXTENSION-PLAN.md)、
 [作業一覧](README.md)の過去の結果を保持して、今後の方針を切り替える。
 
@@ -25,7 +25,7 @@
 ## 現在の実装から分かったこと
 
 調査時のHEAD：`2831f85`。開始時の作業ツリーはクリーン。
-以下は今回のsource確認であり、過去の描画検証を再実行した結果ではない。
+以下は2026-10-04の計画作成時のsource確認であり、15実施前の状態。過去の描画検証を再実行した結果ではない。
 
 | 項目 | 現状と計画への影響 |
 | --- | --- |
@@ -119,3 +119,28 @@ UI廃止、テスト再編、文書の全面書き直し、effect追加、サイ
 （anchor5件）、13メモと調査案23単位/860件の被覆を確認し、エラー0。
 `git diff --check`も成功。詳細は[作業一覧](README.md)の今回の計画結果へ記録した。
 実装テスト/描画は実行していない。
+
+## タスク15の実装結果（2026-10-05）
+
+[15の結果](15-review-retirement.md)：08/14の操作・保存往復・レビュー依頼を廃止し、
+Playerのreview/loop分岐と14の通常Studio3登録、専用操作検証を撤去した。
+公開exports/候補/font処理、固定ReviewWorkbench/9入力と17catalog描画先は保全した。
+既存metadataのreview描画種別はAPI変更せず保持し、実リンクをcatalogの対象entry選択へ変更した。
+
+1080p課題は[RENDERING-ISSUES](RENDERING-ISSUES.md)と固定入力/独立開発entryへ移し、
+frame180/224でmaxRaw1/maxAlpha0の差と画像有効seek約1.04秒（4RAF含む）を再採取した。
+差の解消や一般許容差の導入は行っていない。08〜14の技術結果/未確認statusは履歴として保持する。
+
+通常64Node、実Player/カタログ17描画と通常Studio登録、legacy/spike/production buildを確認。
+通常/個別/consumerの分離、用途契約/文書全面整理は未実装。次の入口は[16](16-validation-separation.md)。
+
+## タスク16の実装結果（2026-10-05）
+
+[16の結果](16-validation-separation.md)：通常checkを明示11ファイルの共通契約/利用可能性へ限定し、
+旧source読込をmodule hookで禁止。旧式/geometry/端点とharnessのassertionは対象指定の任意入口へ保全した。
+描画はeffect/case/固定batch指定、全件は明示opt-in。実tarballの型/import境界を描画から分離してCIへ追加した。
+新run/templateは技術完了・agent目視・27掲載・後日feedbackを分ける。旧review/baseline履歴は維持した。
+
+通常51Node、分離したNode assertion、旧/新/画像の指定3caseだけの実22PNG raw差0、
+外部consumerの選択描画、legacy/spikeを確認。詳しい秒数/commands/依存/制約は16と[TESTING](TESTING.md)。
+1080p/swangle問題、用途契約整理、全effect描画、site作成/公開は対象外。次は[17](17-catalog-contract.md)。

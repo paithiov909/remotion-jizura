@@ -1,3 +1,5 @@
+import {explicitSuite} from './explicit-suite.mjs';
+explicitSuite('catalog-browser.mjs');
 import assert from 'node:assert/strict';
 import {build} from 'vite';
 import {openBrowser} from '@remotion/renderer';
@@ -7,7 +9,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import {catalogMedia} from '../examples/catalog/media.mjs';
-const repo=path.resolve(import.meta.dirname,'..'),out=path.join(repo,'artifacts/remotion/stage13/catalog');
+const repo=path.resolve(import.meta.dirname,'..'),out=path.join(repo,'artifacts/remotion/stage15/catalog');
 await mkdir(out,{recursive:true});
 const font=await readFile(path.join(repo,'artifacts/remotion/stage04/assets/NotoSansJP.ttf'));
 await build({configFile:false,root:repo,publicDir:false,logLevel:'warn',define:{'process.env.NODE_ENV':'"development"'},
@@ -45,7 +47,7 @@ try {
   const pixels=rgba(file),actualReference=rgba(fresh);
   assert.ok(pixels.equals(actualReference),`Catalog differs from the original example in this browser: ${im.key}`);
   let historicalEvidence = null;
-  if (entry.visual.route !== 'batch') {
+  if (entry.visual.route !== 'batch' && await access(reference).then(() => true, error => {if (error.code === 'ENOENT') return false; throw error;})) {
     const prior=rgba(reference); assert.equal(prior.length,pixels.length);
     let differentPixels=0,maxChannelDifference=0;
     for(let i=0;i<pixels.length;i+=4){let changed=false;for(let c=0;c<4;c++){const d=Math.abs(pixels[i+c]-prior[i+c]);if(d)changed=true;maxChannelDifference=Math.max(maxChannelDifference,d);}if(changed)differentPixels++;}

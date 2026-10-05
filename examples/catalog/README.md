@@ -15,8 +15,8 @@ package catalog does not register them. Legacy candidates are kept in a separate
 Use the three usage buttons, a name/tag/condition substring, or a group. Click a
 candidate to inspect its description, conditions, limitations and parameters,
 then seek/play the embedded real Player. The initial frame is its representative
-frame. “比較例を開く” opens the existing review/custom/image example; review links
-preselect the single-effect stage08 candidate. Custom entries show the same three
+frame. “描画例を開く” opens a drawing preview. Original seven-effect links select
+the matching catalog entry via `?catalog&effect=group%2Fid`; no retired review route is used. Custom entries show the same three
 definitions together. Native-image links select glitch or standard mode, while
 their representative movie shows the combined stage10 example. It is not an
 isolated movie for either effect.
@@ -58,13 +58,13 @@ The local Vite server serves generated MP4s through `/catalog-media/stageNN/file
 Generate them with the existing commands when missing:
 
 ```sh
-node tests/review-browser.mjs
-node tests/custom-browser.mjs
-node tests/image-effects-browser.mjs
+node tests/catalog-samples.mjs
+node tests/custom-browser.mjs --all
+node tests/image-effects-browser.mjs --all
 ```
 
 These need the stage04 Noto Sans JP font, Chrome and ffmpeg; see the
-[review prerequisites](../review/README.md) and [native image prerequisites](../image-effects/README.md).
+[fixed drawing prerequisites](../review/README.md) and [native image prerequisites](../image-effects/README.md).
 The media route is local development middleware, not an asset-distribution system.
 Static production builds do not bundle these ignored movies.
 
@@ -73,27 +73,27 @@ Stage11 checks:
 ```sh
 npm run check:remotion
 node scripts/inventory-legacy.mjs
-node tests/catalog-browser.mjs
+node tests/catalog-browser.mjs --all
 node tests/consumer-validation.mjs
 ```
 
-`catalog-browser.mjs` reads prior stage08/09/10 Player PNGs and generated movies,
-so run those commands first on a clean checkout. It checks all twelve preview
+`catalog-browser.mjs` requires generated movies. Prior stage08/09/10 Player PNGs
+are optional historical evidence. Generate movies first on a clean checkout. It checks all17 preview
 links/frames and three query examples, comparing raw pixels with the original
 components in the same current browser. Older-run pixel differences are recorded
 separately: stage11 uses swangle for native images, while old text checks did not
 specify that backend. This does not establish a general pixel tolerance.
-It writes PNGs/UI screenshots and metadata to ignored `artifacts/remotion/stage11/`
-and does not adopt new baselines. The consumer checks the real tarball's new search API/types and the
-original eleven Remotion PNGs; the stage07 scene report must also exist.
+It writes PNGs/UI screenshots and metadata to ignored `artifacts/remotion/stage15/catalog/`
+and does not adopt new baselines. The consumer checks the real tarball's new search API/types without rendering or requiring the stage07 report.
+Optional consumer drawing uses explicit selectors; see [validation boundaries](../../docs/remotion/TESTING.md).
 
 ## Stage13 additions
 
 The current example catalog has17 entries: package13 (original7, native slice,
 explicit-only mixed/slideLeft/shrink/jitter/brackets), caller3 and standard blur1.
 New entries route to [FirstEffectBatch](../batch/README.md). Generate its five
-single-effect movies and combined movie with `node tests/batch-consumer.mjs`.
+single-effect movies and combined movie with `node tests/batch-consumer.mjs --all`.
 The shrink preview/movie also uses breathe. `catalog-browser.mjs` now verifies
 all17 real previews against fresh original examples and writes evidence to
-`artifacts/remotion/stage13/catalog/`; historical stage11 evidence is preserved.
+`artifacts/remotion/stage15/catalog/`; historical stage11/13 evidence is preserved.
 The media handler accepts only authored stage08/09/10/13 movie paths.

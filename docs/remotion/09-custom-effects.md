@@ -1,5 +1,10 @@
 # 段階09：独自effect・構成確認API
 
+> 2026-10-05：以下は08〜14当時の計画・実績・未確認statusの履歴。
+> [タスク15](15-review-retirement.md)で操作UIとレビュー依頼運用を廃止した。
+> 現在の描画例は[カタログ](../../examples/catalog/README.md)、技術課題の再現は
+> [RENDERING-ISSUES](RENDERING-ISSUES.md)を参照。廃止commandを現行手順として実行しない。
+
 状態：完了（2026-10-03、実装・技術検証。ユーザーのdesign/motion確認は未実施）。前提：[08の結果](08-review-workbench.md)。
 次段階：[10：標準effects接続](10-remotion-effects.md)。
 

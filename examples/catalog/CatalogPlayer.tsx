@@ -14,11 +14,11 @@ export const CatalogPreview = ({entry, fontSrc = '/NotoSansJP.ttf'}: {entry: Cat
   if (entry.visual.route === 'image-effects') return <ImageEffects fontSrc={fontSrc} mode={entry.visual.candidate as 'glitch' | 'standard'} />;
   return <ReviewWorkbench candidate={entry.visual.candidate} fontSrc={fontSrc} />;
 };
-export function CatalogPlayer({playerRef}: {playerRef?: Ref<PlayerRef>}) {
+export function CatalogPlayer({playerRef, initialEffect = 'layout/center'}: {playerRef?: Ref<PlayerRef>; initialEffect?: string}) {
   const [text, setText] = useState('');
   const [group, setGroup] = useState('');
   const [use, setUse] = useState('');
-  const [selected, select] = useState('layout/center');
+  const [selected, select] = useState(exampleCatalog.some(e => `${e.group}/${e.id}` === initialEffect) ? initialEffect : 'layout/center');
   const ref = useRef<PlayerRef>(null);
   const results = searchEffects({text, ...(group ? {group: group as CatalogEntry['group']} : {}), uses: use ? [use] : []}, exampleCatalog);
   const entry = exampleCatalog.find(e => `${e.group}/${e.id}` === selected)!;
@@ -50,7 +50,7 @@ export function CatalogPlayer({playerRef}: {playerRef?: Ref<PlayerRef>}) {
         <p>代表frame: {entry.visual.frame} / {entry.visual.composition}。
           {entry.origin === 'caller-example' && ' 独自3定義を組み合わせた例です。'}
           {entry.group === 'image' && ' 動画はsliceと標準blurの組み合わせ例です。'}</p>
-        <a href={`?${entry.visual.route === 'review' ? `review&candidate=${entry.visual.candidate}` : entry.visual.route === 'batch' ? `batch&candidate=${entry.visual.candidate}` : entry.visual.route === 'custom' ? 'custom' : `image-effects&mode=${entry.visual.candidate}`}`}>比較例を開く</a>{' · '}
+        <a href={`?${entry.visual.route === 'review' ? `catalog&effect=${encodeURIComponent(`${entry.group}/${entry.id}`)}` : entry.visual.route === 'batch' ? `batch&candidate=${entry.visual.candidate}` : entry.visual.route === 'custom' ? 'custom' : `image-effects&mode=${entry.visual.candidate}`}`}>描画例を開く</a>{' · '}
         <a href={`/catalog-media/${entry.visual.video.replace('artifacts/remotion/', '')}`}>代表動画（検証commandで生成）</a>
         <ul>{entry.constraints.map(c => <li key={c}>{c}</li>)}</ul>
         <details><summary>調整値・根拠</summary>

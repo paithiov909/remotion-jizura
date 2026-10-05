@@ -1,3 +1,5 @@
+import {explicitSuite} from './explicit-suite.mjs';
+explicitSuite('custom-browser.mjs');
 // Stage09: public custom effects through two real Players and real Remotion PNGs.
 import assert from 'node:assert/strict';
 import {build} from 'vite';

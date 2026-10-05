@@ -85,6 +85,8 @@ window.runCatalogChecks = async () => {
     flushSync(()=>referenceRoot.render(null));
     const article=host.querySelector('article'); check(article.textContent.includes(entry.description),'Metadata/preview mismatch');
     const anchors=[...article.querySelectorAll('a')].map(a=>a.getAttribute('href'));
+    check(anchors.every(href => !/^\?review(?:&|$)/.test(href)), 'Retired review route linked');
+    if (entry.visual.route === 'review') check(anchors[0] === `?catalog&effect=${encodeURIComponent(`${entry.group}/${entry.id}`)}`, 'Fixed drawing link mismatches entry');
     links.push({key:`${entry.group}/${entry.id}`,anchors});
   }
   const entry=exampleCatalog.find(e=>e.id==='breathe');

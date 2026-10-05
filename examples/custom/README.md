@@ -33,8 +33,8 @@ not a Scene prop. The Studio registration uses literal default props.
 
 ```sh
 npm run check:remotion
-node tests/custom-browser.mjs
-node tests/custom-consumer.mjs
+node tests/custom-browser.mjs --all
+node tests/custom-consumer.mjs --all
 ```
 
 The browser harness requires local Chrome (`JIZURA_BROWSER` overrides
@@ -45,12 +45,13 @@ a restored PNG and a 60-frame MP4 under ignored `artifacts/remotion/stage09/`.
 `custom-result.json` records configuration, environment/font hash and exact PNG
 hashes. MP4 is lossy; PNG equality does not imply lossless video.
 
-The consumer harness first runs the established tarball install/legacy gate,
+The consumer harness first runs the public tarball import/type boundary,
 then copies caller definitions and type cases to that independent installation.
 It compiles them with strict TypeScript and compares 22 rendered PNGs to the
 browser/export result. It requires npm registry access or the established cache,
-and the existing `artifacts/remotion/stage07/scene-result.json` (regenerate using
-`node tests/scene-browser.mjs` if missing).
+and the existing `artifacts/remotion/stage09/custom-result.json`.
+Use `--case=baseline` or `--case=edited` for one variant. Stage07 rendering is a separate opt-in;
+see [validation boundaries](../../docs/remotion/TESTING.md).
 
 See the [API contract](../../docs/remotion/API.md#段階09の拡張契約2026-10-03)
 for lifecycle, schema, seeds and bounds limitations. These are small new examples;

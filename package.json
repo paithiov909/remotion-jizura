@@ -42,7 +42,7 @@
   "scripts": {
     "typecheck": "tsc --project tsconfig.json",
     "build": "node scripts/build.mjs",
-    "test": "npm run build && node --test --test-isolation=none tests/*.test.mjs",
+    "test": "npm run build && node scripts/test-contracts.mjs",
     "check": "npm run typecheck && npm run test",
     "studio": "npm run build && remotion studio examples/studio-entry.tsx",
     "still": "npm run build && remotion still examples/index.tsx EmptyScene artifacts/remotion/still.png",
@@ -60,7 +60,10 @@
     "check:legacy": "npm --prefix legacy/jizura run check",
     "spike:build": "npm --prefix legacy/jizura run spike:build",
     "spike:test": "npm --prefix legacy/jizura run spike:test",
-    "spike:browser": "npm --prefix legacy/jizura run spike:browser"
+    "spike:browser": "npm --prefix legacy/jizura run spike:browser",
+    "test:effect": "node scripts/test-effect.mjs",
+    "validate:effect": "node tests/port-validation.mjs",
+    "check:consumer": "node tests/consumer-validation.mjs"
   },
   "repository": {
     "type": "git",

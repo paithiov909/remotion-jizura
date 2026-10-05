@@ -41,7 +41,7 @@
 ## 完了条件・確認
 
 - 対象の実装/型/入力検証/軽い利用可能性と個別検証が完了し、公開referenceが一致する。
-- `npm run check`、16の公開consumer確認、対象指定の個別検証、local links/diff。
+- `npm run check`、`npm run check:consumer`（描画0枚）、対象指定の個別検証、local links/diff。
   build/core経路変更ならlegacy/spikeと固定少数の共通renderer確認。全effect検証を一括で走らせない。
 - 実行commands、runtime/目視証拠、制約、27の掲載依頼があり、ユーザー未確認で待機していない。
 
@@ -49,3 +49,12 @@
 
 指定batchメモへ日付/実装一覧/契約/変更ファイル/実行結果/意図した差/制約/27依頼を記入する。
 この共通メモを各batchの結果で上書きしない。
+
+## タスク16からの確定入口（2026-10-05）
+
+[TESTING](TESTING.md)と[PORTING](PORTING.md)を使う。通常checkは明示11ファイル、
+全公開factoryの軽い宣言/params/catalog接続、共通契約だけ。個別Nodeは
+`npm run test:effect -- --effect=ID`、描画は`npm run validate:effect -- --case=ID`、
+公開境界は`npm run check:consumer`。全件は明示opt-in、旧式/全preview比較を通常へ戻さない。
+[技術・掲載引継ぎtemplate](PORT-REVIEW-TEMPLATE.md)で技術完了と27掲載を分ける。
+本タスクの実装状態は未着手のまま。

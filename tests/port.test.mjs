@@ -24,3 +24,16 @@ test('port cases keep distinct provenance, anchors and inspectable boundaries', 
   }
   assert.ok(portCases.some(c => c.parallel));
 });
+
+// Runner policy is development tooling, so it stays outside routine package CI.
+test('port selection requires an explicit bounded target before font/build/browser work', async () => {
+  const {spawnSync} = await import('node:child_process');
+  const run = args => spawnSync(process.execPath, ['tests/port-validation.mjs', ...args], {encoding: 'utf8'});
+  let result = run([]); assert.equal(result.status, 0); assert.match(result.stdout, /Select --case/); assert.doesNotMatch(result.stdout, /Port evidence:/);
+  result = run(['--effect=pop','--plan']); assert.equal(result.status,0); assert.match(result.stdout,/Selected drawing cases \(1\): pop/);
+  result = run(['--case=slideLeft,image-glitch','--plan']); assert.equal(result.status,0); assert.match(result.stdout,/Selected drawing cases \(2\): slideLeft,image-glitch/);
+  result = run(['--batch=stage13','--plan']); assert.equal(result.status,0); assert.match(result.stdout,/Selected drawing cases \(21\)/);
+  for (const args of [['--stills-only'],['--case=missing','--plan'],['--effect=missing','--plan'],['--batch=missing','--plan'],['--case=pop','--all'],['--all=false']]) {
+    result = run(args); assert.notEqual(result.status,0); assert.doesNotMatch(result.stdout,/Port evidence:/);
+  }
+});

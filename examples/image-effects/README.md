@@ -49,11 +49,11 @@ Studio source and saved JSON are not automatically synchronized.
 
 ```sh
 npm run check:remotion
-node tests/image-effects-browser.mjs
+node tests/image-effects-browser.mjs --all
 # While Studio is running:
-node tests/image-effects-studio.mjs
-# After browser validation; also needs stage07's scene result:
-node tests/image-effects-consumer.mjs
+node tests/image-effects-studio.mjs --all
+# After browser validation; needs stage10 image-effects-result.json. Select --case=image for one target:
+node tests/image-effects-consumer.mjs --all
 ```
 
 Requires the stage04 font, Chrome, ffmpeg/ffprobe, and npm cache/registry for the
