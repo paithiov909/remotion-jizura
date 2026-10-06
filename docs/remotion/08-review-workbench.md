@@ -12,7 +12,7 @@
 
 - [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ。
-- [07の結果](07-scene-validation.md)、[API](API.md)、[初期検証](VALIDATION.md)、
+- [07の結果](07-scene-validation.md)、[API](API-HISTORY.md)、[初期検証](VALIDATION.md)、
   [package README](../../README.md)。font失敗を扱う場合は[04の追補](04-static-canvas.md)も読む。
 - [EffectSamples/登録例](../../examples/StudioRoot.tsx)、
   [Player例](../../examples/player/main.tsx)、

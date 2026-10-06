@@ -2,13 +2,13 @@
 
 > 2026-10-04の方針変更：本書は08〜14の計画・実績として保持する。現在の作業は
 > [MAINTENANCE-PLAN](MAINTENANCE-PLAN.md)と15〜27を優先する。レビューループ/人間への
-> レビュー依頼は[15](15-review-retirement.md)で廃止済み、用途タグは廃止予定。個別effect検証は移植時の任意実行へ分離し、
+> レビュー依頼は[15](15-review-retirement.md)で廃止済み、用途タグは[17](17-catalog-contract.md)で廃止済み。個別effect検証は移植時の任意実行へ分離し、
 > 人間の承認を移植完了条件にしない。以下の「次はユーザーレビュー」等は当時の提案である。
 
 > Repository layout changed on 2026-10-04. See the [migration record](REPOSITORY-MIGRATION.md) for current paths, commands and validation; earlier results remain historical evidence.
 
 作成日：2026-10-03。ブランチ：`remotion`。状態：08〜14は実装・技術検証完了（14完了2026-10-04）。1080p差・ユーザー承認は結果へ分けて記録。
-初期01〜07の[計画](PLAN.md)・[API](API.md)・[検証記録](VALIDATION.md)を前提とする。
+初期01〜07の[計画](PLAN.md)・[API](API-HISTORY.md)・[検証記録](VALIDATION.md)を前提とする。
 [作業一覧](README.md)から各タスクへ進む。
 
 ## 目的と合意した方針
@@ -61,7 +61,7 @@ API名、接続方式、追加command名は担当タスクで選び、結果へ�
 Remotion向けの変更は理由・影響・比較条件を記録し、参照sourceや旧baselineを保持する。
 一方、現在のパッケージ内の整数frame、非連続seekでの再現性、font待機、cleanupなどは土台となる。
 新APIに必要な変更は許すが、意図しない退行を見落とさないよう既存の回帰チェックを使う。
-08は公開契約を変更せず、09以降の担当で[API.md](API.md)を更新する。
+08は公開契約を変更せず、09以降の担当で[API.md](API-HISTORY.md)を更新する。
 
 レビュー対象を固定するため、effect ID、明示seed、解決済みparameter、時間、font条件を残す。
 初期版の省略seedはCut宣言index、decorのslotは配列indexに依存する。
@@ -134,7 +134,7 @@ Studioの保存には採用版が探索できるentry/root名とリテラルdefa
 
 独自layout/motion/decorをcallerのTSからfactory宣言で局所適用できるAPIと、
 font前のresolveScene/計測後のScene.onInspectを追加した。scalar schema/metadataと
-explicit seedの条件を[API追補](API.md#段階09の拡張契約2026-10-03)へ確定。
+explicit seedの条件を[API追補](API-HISTORY.md#段階09の拡張契約2026-10-03)へ確定。
 可変global registry・JSONコード復元・新しい公開Cut ID・独自自動抽選は導入しない。
 組み込み7effectの候補/seedを維持し、現在frameのglyph変形/図形decorを画像fxから分離する。
 
@@ -150,7 +150,7 @@ explicit seedの条件を[API追補](API.md#段階09の拡張契約2026-10-03)�
 標準blur(WebGL2)と新しいsliceGlitch(2d)を配列順で組み合わせ、独立CanvasImageにも適用した。
 公開追加は画像factory/型だけで、Scene/Cut/09の文字用API・候補順・seedは維持。
 Cut宣言→resolveSceneの時間とseed→画像fx発火のsidecarを利用側例へ置いた。
-詳細・確定parameter・必要条件は[API追補](API.md#段階10の画像effects契約2026-10-03)と[10の結果](10-remotion-effects.md)。
+詳細・確定parameter・必要条件は[API追補](API-HISTORY.md#段階10の画像effects契約2026-10-03)と[10の結果](10-remotion-effects.md)。
 
 45実PNGはalpha/premultiplied RGB一致（raw26件完全一致、残りRGB最大差1の取得丸め）。
 5秒動画、逆seek/再mount/Sequence/透明、Studio native保存backend、1080p、外部tarballを確認。
@@ -197,7 +197,7 @@ swangle文字のkasumi逆seek差は未解決条件として保存し、一般許
 固定5件mixed/slideLeft/shrink/jitter/bracketsを公開factory/型/catalog/例へ接続した。
 明示指定専用、autoSelect=false、初期7候補/順序/省略seedを維持。
 mixedは単一fontの個別glyph item/強調写像、shrinkはitem中心/track再計測へ適応し、
-公開callerのlayout/motion型は拡張しなかった。paramsと範囲は[API追補](API.md#段階13の明示effect追加2026-10-03)。
+公開callerのlayout/motion型は拡張しなかった。paramsと範囲は[API追補](API-HISTORY.md#段階13の明示effect追加2026-10-03)。
 21新case149代表PNG、旧参考140一致とbracketsの拡張端点9sampleの意図した差、
 逆seek/StrictMode/再mount/cache/edit復元、2compositionの並列1/2、7短編動画を確認。
 外部tarballの公開型/新30PNG/旧11PNG、公開例6動画、17件catalog/14動画URL、

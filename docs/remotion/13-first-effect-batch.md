@@ -12,7 +12,7 @@
 
 - [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、09〜12の結果。
-- [API](API.md)、[package README](../../README.md)、12で作成した追加/検証手順。
+- [API](API-HISTORY.md)、[package README](../../README.md)、12で作成した追加/検証手順。
 - [旧layouts](../../legacy/jizura/effects/core/layouts.ts)、[旧animation](../../legacy/jizura/effects/core/animation.ts)、
   [旧decor](../../legacy/jizura/effects/core/decor.ts)、対象ごとの`legacy/jizura/effects/packs/`、
   [カタログfixture](../../legacy/jizura/tests/baseline/v1/registry.json)。
@@ -90,7 +90,7 @@ parameter名/型/範囲は13で実装・検証して確定する。vcolsは縦�
 | jitter | step/item seed/glyph/channel hash、size2.5%×hold量×amount、旧回転4度×hold量、0.2px閾値、0無効化 | 旧fx.motionをamountへ公開。24Hzの既存stepを利用、motionFpsの量子化と独立に時間を持たない。seed0を保持 |
 | brackets | front、現在boxの4隅、0.35秒展開/退出閉鎖、nullは旧中央fallback。pad/stroke/accent | pad18/stroke2.2を編集可能にし固定default。静止box/前frameを参照しない。大きいpad/strokeと縦長は端でclipされる。論理boxは回転/clipを含まない |
 
-公開factory/型/ID、paramsの意味・範囲・生成順は[API追補](API.md#段階13の明示effect追加2026-10-03)。
+公開factory/型/ID、paramsの意味・範囲・生成順は[API追補](API-HISTORY.md#段階13の明示effect追加2026-10-03)。
 新5件はautoSelect=false、既存CANDIDATES/順序/省略seed/生成parameterは維持した。
 受理IDを自動候補から分離し、新IDも独自定義によるshadowを拒否する。
 既定catalog13件、caller/標準例を含む一覧17件。`batch` routeの実Player/Studio Compositionと

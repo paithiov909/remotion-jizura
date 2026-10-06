@@ -1,0 +1,65 @@
+# catalogと検索
+
+[API入口](API.md)。公開値`getEffectCatalog/searchEffects`、公開型`CatalogEntry/CatalogParameter/CatalogQuery`。
+正確なshapeは[catalog-types.ts](../../src/catalog-types.ts)。
+
+```ts
+getEffectCatalog(): readonly CatalogEntry[];
+searchEffects(query?: CatalogQuery, entries?: readonly CatalogEntry[]): readonly CatalogEntry[];
+// CatalogQuery: text?, id?, name?, group?, origin?
+```
+
+package catalogはbuiltin文字/decor12件＋native sliceGlitch1件の13件。
+同じ深いfreeze済みJSON一覧を返す。記録は実行宣言でもfactory lookupでもない。
+実際のfactoryをimportして利用する。自動選択7件/候補順/seedへ影響しない。
+caller3定義と標準blurはローカル例が第二引数へ供給するもので、packageへ登録しない。
+
+## レコード
+
+| field | 契約 |
+| --- | --- |
+| group/id/name/description | 実行group、識別子、名前、自由な動作説明。groupは文字5groupまたはimage |
+| kind | layout/motion/decor/image |
+| origin | builtin/caller-example/native-image/standard-image |
+| status/autoSelect | implemented / 自動候補へ参加する事実。trueは初期7件のみ |
+| backend/layer | backendは全件必須の2d/webgl2。decorのlayerはback/front |
+| conditions/constraints | font-ready Canvas、caller import、画像component、Chrome/flag/WebGL2等の実行要件と制約。寸法/言語/例のseedを必須としない |
+| parameters | key別CatalogParameter。下記の型/既定/用途/範囲を説明する |
+| provenance | description=source、sources/evidenceは実装元・技術記録。workspace資料をtarballへ同梱する契約ではない |
+
+parameterはnumber/boolean/enumのscalar情報。必須description/usage/default、任意unit/required。
+numberはmin/max/bounds必須、integer/exclusiveMax任意。enumはvaluesを持つ。
+usage=effectiveは描画に有効、ignoredは共有bagで受理するだけ。
+seeded defaultはseedから補完するため、実値をresolveSceneで取得する。
+fixed defaultはscalar値で、独自/native schemaの既定値を表す。
+numberのbounds=inputは受理範囲、editorはUI範囲。exclusiveMaxはr<1等を表す。
+標準blurのradiusは有限number必須、editor範囲0..100/default40と例の明示4pxは別。
+catalogをparameter検証器として使ったりfixed値を全factoryの省略入力へ流用しない。
+
+## 検索規則
+
+全指定fieldはAND。idはNFKC/case-insensitive完全一致、nameはID/nameの同方式substring。
+textはID/name/description/group/origin/backend/conditions/constraintsへのsubstringで、
+空白区切りtokenもAND。group/originはenum完全一致。
+空queryは全件、該当なしは空配列、入力順を維持する。ranking/自然言語推論は行わない。
+結果配列はfreezeするが、第二引数のcaller entryを変異・freezeしない。
+未知queryキー、型違い、不正enumはTypeError。
+
+```ts
+import {getEffectCatalog, searchEffects} from 'remotion-jizura';
+const holds = searchEffects({group: 'hold', origin: 'builtin'});
+const slice = searchEffects({id: 'io.jizura.sliceGlitch'}, getEffectCatalog());
+```
+
+用途field `tags/moods/movements/uses/suitability`、query `tags/uses/conditions`は廃止済み。
+conditionsはレコード説明として残るが専用filterではない。
+独自factory.metadata.tagsは独自定義契約に残り、catalogへ転写しない。
+旧契約/変更理由は[17の結果](17-catalog-contract.md)と[履歴](API-HISTORY.md#段階11のcatalogsearch契約2026-10-03)。
+
+## ローカル例と公開サイトの境界
+
+packageにvisual/route/movie/preview URLはない。ローカル17描画は例側
+[presentation.ts](../../examples/catalog/presentation.ts)がgroup/idをkeyに保持する。
+[例の操作・生成手順](../../examples/catalog/README.md)は開発用で、公開asset配布の仕様ではない。
+静的site/manifest/buildはタスク23、公開URLはタスク25で用意する。現時点で公開catalog URLは未提供。
+将来のsiteではrevision/固定入力/seed/font/寸法/fps/frame、単独か組み合わせか、媒体/code/noticeを別管理する。

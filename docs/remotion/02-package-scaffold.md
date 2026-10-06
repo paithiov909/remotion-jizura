@@ -6,7 +6,7 @@
 ## 開始時に読むもの
 
 - [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
-- [段階01](01-api-contract.md)の結果と[確定API](API.md)。
+- [段階01](01-api-contract.md)の結果と[確定API](API-HISTORY.md)。
 - [ルートpackage.json](../../legacy/jizura/package.json)、[tsconfig.json](../../legacy/jizura/tsconfig.json)、
   [.gitignore](../../.gitignore)、[既存BUILD.md](../../legacy/jizura/docs/v1x/BUILD.md)。
 

@@ -41,7 +41,7 @@ movies, old sources or baseline fixtures.
 ## Runtime prerequisites
 
 Browser/render checks need local Chrome, ffmpeg/ffprobe and the pinned comparison
-font documented in the root README. CEP spike browser checks additionally need
+font documented in the [development guide](DEVELOPMENT.md#比較フォントとpreview). CEP spike browser checks additionally need
 Python Playwright. In this run it was installed in a temporary venv, without
 changing system Python or downloading another browser. JavaScript dependencies
 remain supplied by the single root npm install.

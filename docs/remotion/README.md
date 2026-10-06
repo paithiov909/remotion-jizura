@@ -9,7 +9,7 @@ Remotion内のcanvasへJIZURAのリリックモーションを直接描画する
 移植元の整理は完了した。当時の子ワークスペースに独立パッケージの叩き台を作り、
 7effectでRemotionのプレビュー・書き出し・外部利用を検証した。
 同日に初期開発の共通計画と7段階の引き継ぎメモを作成した。
-同日の段階01で[API契約](API.md)を確定した。段階02で[パッケージ雛形](../../README.md)と
+同日の段階01で[API契約](API-HISTORY.md)を確定した。段階02で[パッケージ雛形](../../README.md)と
 Remotion依存を追加し、空SceneのStudio表示・PNG・MP4書き出しを確認した。
 段階03でparser・時間配分・seed・宣言/parameter検証・計測前計画と計測サービス境界を実装した。
 段階04で実フォント・文字計測と静止Canvas描画を接続し、Studio・PNG・参照pixel比較を確認した。
@@ -36,7 +36,9 @@ AE/CEP連携は対象外。2026-10-04にパッケージをルートへ移し、�
 
 ## 各スレッドの作業入口
 
-[初期計画](PLAN.md)と[API](API.md)は01〜07の仕様・実績を残す。
+[初期計画](PLAN.md)と[旧API全文](API-HISTORY.md)は01〜07以降の仕様・実績を残す。
+現行利用契約は[API入口](API.md)と[全export対応](EXPORTS.md)、setup/commandsは[開発ガイド](DEVELOPMENT.md)、
+通常と対象指定の検証は[TESTING](TESTING.md)へ集める。
 08〜14は完了した開発の履歴である。今後は[段階14後の整理・移植・カタログ計画](MAINTENANCE-PLAN.md)
 と15〜27の担当メモを読む。番号順の一括実行ではなく、各メモの前提で着手を決める。
 別スレッドは引継ぎ単位であり、同時編集・自動スレッド作成は想定しない。
@@ -106,14 +108,15 @@ docs/remotion/15-review-retirement.mdを読み、
 人間へのレビュー依頼/承認待ちを移植運用から外し、カタログの任意確認と後日の個別修正へ切り替える。
 15で14/08の操作UIと依頼運用を廃止した。公開APIのinspection/custom/native機能、固定catalog描画と技術課題の再現を保つ。
 旧source/fixtureと過去の証拠、1080p/swangleの描画/性能制約は保持する。
-15/16は完了。通常/個別/公開consumerの検証を分離した。17〜27は未実施で、root README/APIの全面書き直し、移植、site公開はまだ行っていない。
+15〜18は完了。通常/個別/公開consumerの検証、用途タグとcatalog描画path、ユーザー文書を整理した。
+19〜27は未実施。分類調査、追加移植、静的site作成/公開はまだ行っていない。
 
 | タスク | メモ | 前提 | 状態 |
 | --- | --- | --- | --- |
 | 15 | [レビュー運用・UIの廃止](15-review-retirement.md) | 14の結果/新方針 | 完了（2026-10-05、操作UI/route撤去、17描画先保全、1080p再現移動、実Chrome/64Node/legacy/spike） |
 | 16 | [通常回帰と個別effect検証の分離](16-validation-separation.md) | 15 | 完了（2026-10-05、通常51Node/公開tarball分離、対象指定3case22PNG、個別consumer/legacy/spike） |
-| 17 | [カタログの用途タグ/公開契約の整理](17-catalog-contract.md) | 15/16 | 未着手 |
-| 18 | [ユーザー文書の全面整理](18-user-documentation.md) | 16/17 | 未着手 |
+| 17 | [カタログの用途タグ/公開契約の整理](17-catalog-contract.md) | 15/16 | 完了（2026-10-05、最小検索/型・描画情報分離、51Node/描画0枚tarball、17metadata/代表5Player PNG差0） |
+| 18 | [ユーザー文書の全面整理](18-user-documentation.md) | 16/17 | 完了（2026-10-06、README/API再編、旧全文保全、84export対応、型/リンク確認・描画未実施） |
 | 19 | [分類の手順/担当一覧確定](19-effect-triage-workflow.md) | 11/13/新計画 | 未着手 |
 | 20 | [依存解析toolの小評価](20-dependency-tool-evaluation.md) | 19 | 任意・未着手 |
 | 21-単位ID | [既存effect分担調査](21-effect-audit.md) | 19 | 未着手（通常23単位＋特殊1単位の案） |
@@ -124,7 +127,8 @@ docs/remotion/15-review-retirement.mdを読み、
 | 26-batchID | [小batch移植](26-effect-port-batch.md) | 16/17/22/必要core拡張 | 未着手・batchは22で確定 |
 | 27-batchID | [移植済みeffectのサイト掲載](27-catalog-intake.md) | 23/対応26、公開更新は25 | 未着手 |
 
-次の入口は17→18。
+次の入口は[19](19-effect-triage-workflow.md)の分類手順、または[23](23-static-catalog.md)の静的catalog基盤。
+18のreference/mapから現行の利用契約を参照できる。
 分類側は19→21の各単位→22、site側は17→23→24→25で進められる。
 [調査単位案](EFFECT-AUDIT-SLICES.md)はfixtureを最大50件ずつ分けた範囲で、精査結果ではない。
 19でsource位置/全ID/出力先を確定してから21へ渡す。20は必須にしない。
@@ -176,3 +180,12 @@ mainで通常共通契約/利用可能性と対象指定の固有式/実描画/�
 技術完了→27掲載のtemplateと新handoff.jsonを確定し、過去review/未確認statusを保持。
 [16の詳細](16-validation-separation.md)に変更対応表/実commands/秒数/証拠/未実行範囲、
 [TESTING](TESTING.md)に選択入口/依存を記録。次は17、26は17/22/割当batch等の前提が別途必要。
+
+### タスク18の結果（2026-10-06）
+
+root READMEを利用者向け152行、APIを180行の入口へ整理した。
+[7詳細referenceと全export対応](EXPORTS.md)、[開発ガイド](DEVELOPMENT.md)を追加し、
+[旧API全文](API-HISTORY.md)を911行/byte一致で保持。過去の仕様anchorは履歴へ移した。
+[18の詳細結果](18-user-documentation.md)に文書map/84export/変更前後/commands/未実行範囲を記録。
+一時TSX5本の公開型、文書links/anchors、履歴一致、diff空白は成功。実装/描画検証は実行していない。
+19の分類手順または23の静的catalogから次の担当作業を開始できる。npm/Pages公開は未実施。

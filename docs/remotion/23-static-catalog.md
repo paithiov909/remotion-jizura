@@ -50,3 +50,17 @@ Pagesへの実deploy、source repository公開、デザインの最終承認、�
 ## 結果・引継ぎ
 
 未実施。site/media source、manifest、確定commands、17件の掲載/実表示、asset権利と再生成条件、24/25/27の入口を記入する。
+
+## タスク17からの確定入口（2026-10-05）
+
+[17の結果](17-catalog-contract.md#結果引継ぎ)と
+[現行catalog reference](REFERENCE-CATALOG.md)を使う。
+package `CatalogEntry`は実装情報のみ、検索queryはtext/id/name/group/origin。
+用途field/queryとpackage visualは廃止し、conditionsは実行要件の説明へ限定した。
+caller factory.metadata.tagsは定義APIに残るがcatalogへ転写しない。
+ローカル17件の描画先は[例側presentation](../../examples/catalog/presentation.ts)のgroup/id keyにある。
+
+26はpackage利用情報・公開reference・技術結果を更新して、固定demo/code/入力と組み合わせを27へ渡す。
+23/27がsource revision、入力/seed/font/サイズ/fps/frame、movie/poster/URL、code/noticeを
+site側で管理する。17はsite manifest/build/media生成/公開を実装していない。
+本タスクの状態は未着手のまま。17の代表5件確認を全17描画/公開siteの検証とは扱わない。

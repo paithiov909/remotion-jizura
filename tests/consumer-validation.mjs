@@ -92,8 +92,10 @@ assert.deepEqual(Object.keys(api).sort(), ['JizuraScene','JizuraCut','JizuraErro
 await assert.rejects(import('remotion-jizura/dist/core/scene-plan.js'), e=>e.code==='ERR_PACKAGE_PATH_NOT_EXPORTED');
 const catalog=api.getEffectCatalog();
 assert.equal(catalog.length,13); assert.equal(catalog.filter(e=>e.autoSelect).length,7);
-assert.ok(api.searchEffects({group:'hold',uses:['静かな保持']}).some(e=>e.id==='breathe'));
+assert.ok(api.searchEffects({group:'hold',id:'breathe',origin:'builtin'}).some(e=>e.id==='breathe'));
 assert.equal(catalog.find(e=>e.group==='image').id,'io.jizura.sliceGlitch');
+for(const entry of catalog) for(const field of ['tags','moods','movements','uses','suitability','visual']) assert.equal(field in entry,false);
+assert.throws(()=>api.searchEffects({uses:['old']}),/Unknown catalog query field/);
 await writeFile(new URL('./catalog-result.json',import.meta.url),JSON.stringify(catalog,null,2));
 `);
 execFileSync(process.execPath, ['public-import.mjs'], {cwd: consumer, stdio: 'pipe'});

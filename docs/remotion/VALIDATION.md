@@ -2,7 +2,7 @@
 
 検証日：2026-10-03。ブランチ：`remotion`。package：`remotion-jizura@0.1.0-alpha.0`。
 段階01〜06の証拠を保存したうえで、段階07の統合例・Player・外部利用を確認する。
-公開契約は[API.md](API.md)、再実行と利用例は[package README](../../README.md)。
+公開契約は[API.md](API-HISTORY.md)、再実行は[開発ガイド](DEVELOPMENT.md)、利用例は[package README](../../README.md)。
 
 状態：完了。初期到達点のPartA/PartB、再現性、実書き出し、Player、外部tarball利用を確認した。
 
@@ -16,7 +16,7 @@
   CanvasおよびPNGは640×360、24fps、motionFps=null、Scene style.fontSize64。
 - Noto Sans JP700/normal、段階04と同じ可変TTF、SHA-256
   `c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`。
-  [公式font/OFL取得手順](../../README.md#development)を使用。
+  [公式font/OFL取得手順](DEVELOPMENT.md#比較フォントとpreview)を使用。
   fontとOFLは無視対象 `artifacts/remotion/stage04/assets/`、packageには同梱しない。
 
 ## 利用例と描画契約
@@ -117,7 +117,7 @@ TypeScript7.0.2には旧createSourceFile/ScriptTarget APIがなく、この検�
 - `player.png`、`player-page.png`、`player-page-result.json`、`studio.png`、`studio-result.json`。
 - `pack/`、`consumer-result.json`、consumerのinstall/render log。
 
-再取得fontと全コマンドは[package README](../../README.md#player-and-integration-validation)を参照。
+再取得fontと全コマンドは[開発ガイド](DEVELOPMENT.md#選択した書き出しと検証)と[TESTING](TESTING.md)を参照。
 `scene-browser.mjs` → `studio-validation.mjs` / `consumer-validation.mjs` の順。
 Studio validatorのみ稼働中のStudioが必要。font・Chrome・ffmpeg/ffprobe・npm cache/registryが前提。
 今回起動したStudio/Playerサーバーは確認後に停止した。

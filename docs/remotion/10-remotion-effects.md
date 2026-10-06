@@ -12,7 +12,7 @@
 
 - [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、08/09の結果。
-- [API](API.md)、[package README](../../README.md)、
+- [API](API-HISTORY.md)、[package README](../../README.md)、
   [Scene canvas](../../src/react/JizuraScene.tsx)、
   [旧画面効果](../../legacy/jizura/effects/packs/fxB.ts)、[旧renderer](../../legacy/jizura/engine/renderer.ts)。
 - 採用Remotion版の公開型・公式[Effects](https://www.remotion.dev/docs/effects)、
@@ -81,7 +81,7 @@ angle/実GPU/別browserの性能や画素一致は今回保証しない。
 
 ### 独自画像effectと確定契約
 
-[API追補](API.md#段階10の画像effects契約2026-10-03)を確定。
+[API追補](API-HISTORY.md#段階10の画像effects契約2026-10-03)を確定。
 `sliceGlitch` はnative createEffectのfactory、09の文字用宣言とは別のEffectDescriptor。
 schemaはRemotion InteractivitySchema、typeはio.jizura.sliceGlitch。
 amount/displacement/bands/seed/frame/fps/rate、標準disabledを検証する。
@@ -169,7 +169,7 @@ Player/Studio/JSON同期は自動化していない。
 ## 段階09からの入口（2026-10-03）
 
 09の公開値はdefineLayoutEffect/defineMotionEffect/defineDecorEffect/resolveScene、
-Scene.onInspect。詳細は[APIの追補](API.md#段階09の拡張契約2026-10-03)。
+Scene.onInspect。詳細は[APIの追補](API-HISTORY.md#段階09の拡張契約2026-10-03)。
 decorはlibraryがsave/restoreするCanvas2Dの図形描画で、画像effectではない。
 Sceneは引き続き通常DOM canvas。内部ref・全画素加工・標準effects propsは公開していない。
 10ではこの境界を前提に採用版の公開APIで接続を試す。独自文字motionのschemaへ

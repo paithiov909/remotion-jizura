@@ -20,7 +20,7 @@ layout, and the first draw. It includes resolved times, seeds, params, font/styl
 and static placements/bounds; it does not contain executable code or a Canvas.
 Snapshots have readonly types; mutating their data cannot change the Scene plan.
 
-Prepare Noto Sans JP and OFL as described in the [package README](../../README.md#development).
+Prepare Noto Sans JP and OFL as described in the [package README](../../docs/remotion/DEVELOPMENT.md#比較フォントとpreview).
 From the repository root:
 
 ```sh
@@ -53,7 +53,7 @@ and the existing `artifacts/remotion/stage09/custom-result.json`.
 Use `--case=baseline` or `--case=edited` for one variant. Stage07 rendering is a separate opt-in;
 see [validation boundaries](../../docs/remotion/TESTING.md).
 
-See the [API contract](../../docs/remotion/API.md#段階09の拡張契約2026-10-03)
+See the [API contract](../../docs/remotion/REFERENCE-CUSTOM.md)
 for lifecycle, schema, seeds and bounds limitations. These are small new examples;
 no additional legacy catalog ports or native image effects are introduced here.
 Human design/motion acceptance remains separate from technical verification.

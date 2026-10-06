@@ -13,17 +13,13 @@ export type CatalogEntry = Readonly<{
   kind: 'layout' | 'motion' | 'decor' | 'image';
   origin: 'builtin' | 'caller-example' | 'native-image' | 'standard-image';
   status: 'implemented'; autoSelect: boolean;
-  tags: readonly string[]; moods: readonly string[]; movements: readonly string[];
-  uses: readonly string[]; conditions: readonly string[]; constraints: readonly string[];
-  /** Suitability is an editorial hypothesis, separate from observed mechanics. */
-  suitability: Readonly<{status: 'hypothesis'; reason: string}>;
+  /** Factual execution requirements; not suitability or preview dimensions. */
+  conditions: readonly string[]; constraints: readonly string[];
   provenance: Readonly<{description: 'source'; sources: readonly string[]; evidence: readonly string[]}>;
   parameters: Readonly<Record<string, CatalogParameter>>;
-  visual: Readonly<{route: 'review' | 'custom' | 'image-effects' | 'batch'; candidate: string; frame: number;
-    composition: string; video: string}>;
-  layer?: 'back' | 'front'; backend?: '2d' | 'webgl2';
+  layer?: 'back' | 'front'; backend: '2d' | 'webgl2';
 }>;
 export type CatalogQuery = Readonly<{
-  text?: string; name?: string; group?: CatalogEntry['group'];
-  tags?: readonly string[]; uses?: readonly string[]; conditions?: readonly string[];
+  text?: string; id?: string; name?: string; group?: CatalogEntry['group'];
+  origin?: CatalogEntry['origin'];
 }>;

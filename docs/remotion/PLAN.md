@@ -10,7 +10,7 @@
 
 ユーザーが採用した初期計画を、別スレッドで実施できる単位に分けた資料。
 作成時点ではパッケージは存在せず、各段階は未実施だった。
-同日の[段階01](01-api-contract.md)で[API契約](API.md)を確定した。
+同日の[段階01](01-api-contract.md)で[API契約](API-HISTORY.md)を確定した。
 現在は01〜07完了。初期到達点の実測は[VALIDATION.md](VALIDATION.md)、APIの詳細はAPI.mdを優先する。
 2026-10-03に次の開発方針を採用し、[拡張計画](EXTENSION-PLAN.md)へ08〜14を分けた。
 本書の範囲・互換性条件は初期01〜07の記録として保持する。今後の担当範囲は拡張計画と各メモを読む。
@@ -112,7 +112,7 @@ React・Remotionはpeer dependencyとし、対応バージョンと開発依存�
 
 ## 確定した公開API
 
-[API.md](API.md)が公開型・既定値・入力検証・エラー・受け入れケースを定める。
+[API.md](API-HISTORY.md)が公開型・既定値・入力検証・エラー・受け入れケースを定める。
 Scene、Cut、parseLinesと7factoryを公開し、ScenePlan・registry・PRNGは非公開。
 対応ID集合は段階06で全7候補を移植済み。
 段階02は空Sceneのみ実装する。
@@ -216,7 +216,7 @@ decorのparameter生成は [legacy/jizura/engine/planner.ts](../../legacy/jizura
 
 - 2026-10-02：初期開発の7段階と `remotion-jizura/` を作業先として採用。
   API詳細は段階01で確定する。今回作成したのは計画と引き継ぎ資料のみ。
-- 2026-10-02（段階01）：[API.md](API.md)を確定。Intl辞書差を避けるautoのfallback固定、
+- 2026-10-02（段階01）：[API.md](API-HISTORY.md)を確定。Intl辞書差を避けるautoのfallback固定、
   数値numCutsの初期非対応、整数境界・静止1frame確保、group別seed、FontSpec/Style、
   透明基底背景、前frame bbox cache除去を採用した。旧版との差をAPI.mdと後続メモへ記録。
   ソース・依存・baselineは未変更。

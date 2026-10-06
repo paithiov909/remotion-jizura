@@ -1,5 +1,3 @@
-import {explicitSuite} from './explicit-suite.mjs';
-explicitSuite('catalog-browser.mjs');
 import assert from 'node:assert/strict';
 import {build} from 'vite';
 import {openBrowser} from '@remotion/renderer';
@@ -9,7 +7,15 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import {catalogMedia} from '../examples/catalog/media.mjs';
-const repo=path.resolve(import.meta.dirname,'..'),out=path.join(repo,'artifacts/remotion/stage15/catalog');
+const repo=path.resolve(import.meta.dirname,'..'),out=path.join(repo,'artifacts/remotion/stage17/catalog');
+const args = process.argv.slice(2);
+if (!args.length || args.includes('--list')) {
+ console.log('Catalog UI: use --case=group/id,... for focused previews or --all for the preserved full suite.');
+ process.exit(0);
+}
+if (args.length !== 1 || (args[0] !== '--all' && !args[0].startsWith('--case='))) throw new Error('Expected --case=group/id,... or --all');
+const keys = args[0] === '--all' ? null : [...new Set(args[0].slice(7).split(','))];
+if (keys?.some(k=>!k)) throw new Error('Empty catalog case');
 await mkdir(out,{recursive:true});
 const font=await readFile(path.join(repo,'artifacts/remotion/stage04/assets/NotoSansJP.ttf'));
 await build({configFile:false,root:repo,publicDir:false,logLevel:'warn',define:{'process.env.NODE_ENV':'"development"'},
@@ -32,7 +38,8 @@ try {
  await page.setViewport({width:1280,height:1000,deviceScaleFactor:2});
  const base=`http://127.0.0.1:${server.address().port}`;
  await page.goto({url:base,timeout:30000});
- const report=await page.evaluate(()=>window.runCatalogChecks()); assert.deepEqual(errors,[]);
+ assert.deepEqual(errors, [], 'Catalog bundle failed before initializing its checks');
+ const report=await page.evaluate(k=>window.runCatalogChecks(k), keys); assert.deepEqual(errors,[]);
  report.environment={node:process.version,browser:await page.evaluate(()=>navigator.userAgent),fontSHA256:hash(font),width:640,height:360,fps:24,DPR:2,gl:'swangle'};
  report.previews=[];
  for(const im of report.images) {
@@ -56,7 +63,7 @@ try {
   report.previews.push({key:im.key,frame:im.frame,file:path.basename(file),reference:path.basename(fresh),rgbaSHA256:hash(pixels),differentPixels:0,historicalEvidence});
  }
  delete report.images;
- const videos=[...new Set(report.metadata.map(e=>e.visual.video))];
+ const videos=[...new Set(report.metadata.filter(e=>!keys || keys.includes(`${e.group}/${e.id}`)).map(e=>e.visual.video))];
  report.videos=[];
  for(const video of videos) {
   await access(path.join(repo,video));
@@ -65,11 +72,11 @@ try {
   assert.equal(hash(Buffer.from(await response.arrayBuffer())),hash(await readFile(path.join(repo,video))));
   report.videos.push({video,servedByteMatch:true});
  }
- for(const key of ['hold/breathe','enter/pop','decor/kasumi','image/io.jizura.sliceGlitch','layout/mixed','enter/slideLeft','exit/shrink','hold/jitter','decor/brackets']) {
+ for(const key of keys ?? ['hold/breathe','enter/pop','decor/kasumi','image/io.jizura.sliceGlitch','layout/mixed','enter/slideLeft','exit/shrink','hold/jitter','decor/brackets']) {
   await page.evaluate(k=>window.catalogShow(k),key);
   const shot=await page._client().send('Page.captureScreenshot',{format:'png'});
   await writeFile(path.join(out,`catalog-${key.replaceAll('/','-')}.png`),Buffer.from(shot.value.data,'base64'));
  }
  await writeFile(path.join(out,'catalog-result.json'),JSON.stringify(report,null,2)+'\n');
- console.log(`Catalog: ${report.metadata.length} metadata entries, 3 queries, group/text filters, ${report.previews.length} preview PNGs match original examples in this browser; ${videos.length} video links serve matching bytes.`);
+ console.log(`Catalog: ${report.metadata.length} metadata entries, ${report.queries.length} origin queries, group/text filters, ${report.previews.length} preview PNGs match original examples in this browser; ${videos.length} video links serve matching bytes.`);
 } finally {if(browser)await browser.close({silent:true}); await new Promise(r=>server.close(r));}

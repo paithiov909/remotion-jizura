@@ -11,7 +11,7 @@
 ## 実行と前提
 
 repo root、Node26.10.0、root lockfileの依存、local Chrome、ffmpeg/ffprobeが必要。
-package READMEの[固定font取得](../../README.md#development)で
+package READMEの[固定font取得](DEVELOPMENT.md#比較フォントとpreview)で
 `artifacts/remotion/stage04/assets/NotoSansJP.ttf`とOFLを用意する。
 font SHA256は`c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`。
 異なるfontを同じ回帰条件へ黙って代入しない。`JIZURA_BROWSER`でChromeの絶対pathを指定できる。

@@ -2,9 +2,9 @@ import React, {StrictMode, createRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {CatalogPlayer} from '../examples/catalog/CatalogPlayer.tsx';
-import {exampleCatalog, searchExamples} from '../examples/catalog/entries.tsx';
+import {exampleCatalog} from '../examples/catalog/entries.tsx';
 import {offsetLines, glyphWave, boxRule} from '../examples/custom/effects.tsx';
-import {validateCatalog} from './catalog-validation.mjs';
+import {validateCatalogPresentation} from './catalog-validation.mjs';
 import {searchEffects} from 'remotion-jizura';
 import {Player} from '@remotion/player';
 import {FirstEffectBatch} from '../examples/batch/FirstEffectBatch.tsx';
@@ -43,8 +43,10 @@ async function choose(entry) {
   check(colors.size>10,`Empty/flat preview ${entry.id}`);
   return host.querySelector('canvas').toDataURL();
 }
-window.runCatalogChecks = async () => {
-  check(validateCatalog(exampleCatalog)===17,'Catalog missing entries');
+window.runCatalogChecks = async (keys) => {
+  const selected = keys ? keys.map(key=>exampleCatalog.find(e=>`${e.group}/${e.id}`===key)) : exampleCatalog;
+  check(selected.every(Boolean), 'Unknown focused catalog entry');
+  check(validateCatalogPresentation(exampleCatalog)===17,'Catalog missing entries');
   for(const factory of [offsetLines,glyphWave,boxRule]) {
     const entry=exampleCatalog.find(e=>e.id===factory.metadata.id);
     check(JSON.stringify(Object.keys(entry.parameters))===JSON.stringify(Object.keys(factory.metadata.schema)), 'Custom schema keys diverged');
@@ -54,12 +56,14 @@ window.runCatalogChecks = async () => {
     }
   }
   flushSync(()=>root.render(<StrictMode><CatalogPlayer playerRef={ref}/></StrictMode>)); await settle();
+  check(!host.textContent.includes('用途候補'), 'Retired usage UI remains');
   const queries=[];
-  for(const example of searchExamples) {
-    flushSync(()=>button(example.label).click());
-    const expected=searchEffects(example.query,exampleCatalog).map(e=>`${e.group}/${e.id}`);
-    check(JSON.stringify(ids())===JSON.stringify(expected),`UI search differs ${example.label}`);
-    check(expected.length>0,'Empty example query'); queries.push({label:example.label,ids:expected});
+  const origin=host.querySelector('[aria-label="カタログ実装元"]');
+  for (const value of ['builtin','caller-example','native-image','standard-image']) {
+    flushSync(()=>{origin.value=value; origin.dispatchEvent(new Event('change',{bubbles:true}));});
+    const expected=searchEffects({origin:value},exampleCatalog).map(e=>`${e.group}/${e.id}`);
+    check(JSON.stringify(ids())===JSON.stringify(expected),`UI origin search differs ${value}`);
+    check(expected.length>0,'Empty origin query'); queries.push({origin:value,ids:expected});
   }
   flushSync(()=>button('全件').click());
   const select=host.querySelector('[aria-label="カタログ種類"]');
@@ -68,9 +72,9 @@ window.runCatalogChecks = async () => {
   flushSync(()=>button('全件').click());
   const input=host.querySelector('[aria-label="カタログ検索"]');
   flushSync(()=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'checker'); input.dispatchEvent(new Event('input',{bubbles:true}));});
-  check(JSON.stringify(ids())===JSON.stringify(['decor/checkerStrip']),'Name/tag text filter differs');
+  check(JSON.stringify(ids())===JSON.stringify(['decor/checkerStrip']),'Name/ID text filter differs');
   const images=[], links=[];
-  for(const entry of exampleCatalog) {
+  for(const entry of selected) {
     const png=await choose(entry);
     const component=entry.visual.route==='batch' ? FirstEffectBatch : entry.visual.route==='review' ? ReviewWorkbench : entry.visual.route==='custom' ? CustomEffects : ImageEffects;
     const inputProps=entry.visual.route==='batch' ? {candidate:entry.visual.candidate,fontSrc:'/NotoSansJP.ttf'} : entry.visual.route==='review' ? {candidate:entry.visual.candidate,fontSrc:'/NotoSansJP.ttf'} :
@@ -84,14 +88,20 @@ window.runCatalogChecks = async () => {
     images.push({key:`${entry.group}/${entry.id}`,frame:entry.visual.frame,png,referencePNG});
     flushSync(()=>referenceRoot.render(null));
     const article=host.querySelector('article'); check(article.textContent.includes(entry.description),'Metadata/preview mismatch');
+    check(article.textContent.includes(`ID: ${entry.id}`), 'Detail ID missing');
+    check(article.textContent.includes(`backend: ${entry.backend}`), 'Detail backend missing');
+    const details=article.querySelector('details'); details.open=true;
+    check(JSON.stringify(JSON.parse(details.querySelector('pre').textContent).parameters) === JSON.stringify(entry.parameters), 'Parameter details missing');
+    check(details.textContent.includes(entry.provenance.sources[0]), 'Source details missing');
+    details.open=false;
     const anchors=[...article.querySelectorAll('a')].map(a=>a.getAttribute('href'));
     check(anchors.every(href => !/^\?review(?:&|$)/.test(href)), 'Retired review route linked');
     if (entry.visual.route === 'review') check(anchors[0] === `?catalog&effect=${encodeURIComponent(`${entry.group}/${entry.id}`)}`, 'Fixed drawing link mismatches entry');
     links.push({key:`${entry.group}/${entry.id}`,anchors});
   }
-  const entry=exampleCatalog.find(e=>e.id==='breathe');
+  const entry=selected[0];
   const restored=await choose(entry);
-  check(restored===images.find(i=>i.key==='hold/breathe').png,'Catalog revisit changed pixels');
+  check(restored===images.find(i=>i.key===`${entry.group}/${entry.id}`).png,'Catalog revisit changed pixels');
   return {metadata:exampleCatalog,queries,links,images,restored:true};
 };
 window.catalogShow = async key => {await choose(exampleCatalog.find(e=>`${e.group}/${e.id}`===key));};

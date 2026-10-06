@@ -12,7 +12,7 @@
 
 - [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、08の結果。
-- [API](API.md)、[初期検証](VALIDATION.md)、[package README](../../README.md)。
+- [API](API-HISTORY.md)、[初期検証](VALIDATION.md)、[package README](../../README.md)。
 - [公開型](../../src/types.ts)、[宣言](../../src/effects/declarations.ts)、
   [ScenePlan](../../src/core/scene-plan.ts)、[描画](../../src/canvas/effect-frame.ts)、
   [計測](../../src/canvas/service.ts)、[外部consumer検証](../../tests/consumer-validation.mjs)。
@@ -82,7 +82,7 @@ Player選択・Studio保存・JSON編集は自動同期されず、全入力の�
 
 - 公開値：defineLayoutEffect、defineMotionEffect、defineDecorEffect、resolveScene。
   Scene.onInspectとCustomEffect/Schema/Context/Inspection系型を追加した。
-  [API追補](API.md#段階09の拡張契約2026-10-03)に入力・実行・seed・cleanup契約を記録。
+  [API追補](API-HISTORY.md#段階09の拡張契約2026-10-03)に入力・実行・seed・cleanup契約を記録。
 - 定義は利用側TSへ置きfactoryの宣言を直接渡す。可変global registryを設けず、
   コードをWeakMapで宣言/解決effectに関連付け、plan/inspectionのserializable dataから分離。
   同group/IDの異定義はScene内でE_EFFECT、別Sceneでは分離。既存IDは予約、独自自動抽選なし。

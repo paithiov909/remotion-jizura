@@ -6,7 +6,7 @@
 ## 開始時に読むもの
 
 - [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
-- 段階01〜04の結果、[確定API](API.md)、パッケージREADME。
+- 段階01〜04の結果、[確定API](API-HISTORY.md)、パッケージREADME。
 - [renderer.ts](../../legacy/jizura/engine/renderer.ts)、[基本layoutのmainDraw](../../legacy/jizura/effects/core/layouts.ts)。
 - 採用Remotion版の `useCurrentFrame`、`useVideoConfig`、Sequence、描画待機の公式資料。
 

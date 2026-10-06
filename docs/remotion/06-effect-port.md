@@ -6,7 +6,7 @@
 ## 開始時に読むもの
 
 - [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
-- 段階01〜05の結果、[確定API](API.md)、パッケージREADME。
+- 段階01〜05の結果、[確定API](API-HISTORY.md)、パッケージREADME。
 - [基本layout](../../legacy/jizura/effects/core/layouts.ts)、[基本animation](../../legacy/jizura/effects/core/animation.ts)、
   [decor](../../legacy/jizura/effects/packs/decor.ts)、[decorB](../../legacy/jizura/effects/packs/decorB.ts)、
   [planner](../../legacy/jizura/engine/planner.ts)、[effectの型](../../legacy/jizura/effects/types.ts)。

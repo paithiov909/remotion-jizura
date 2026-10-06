@@ -57,7 +57,7 @@ review専用caller font preloadとUIを廃止した。歴史のcold753ms/preload
 
 ## 任意実行の入口
 
-root lockfileで依存を用意し、[固定font取得](../../README.md#development)、local Chrome、ffmpegを準備する。
+root lockfileで依存を用意し、[固定font取得](DEVELOPMENT.md#比較フォントとpreview)、local Chrome、ffmpegを準備する。
 `JIZURA_BROWSER`でChromeの絶対pathを指定できる。画像fx用のflagは採用RemotionがChrome起動時に設定する。
 各commandはbrowser1個、renderは逐次で実行し、他のChrome/build/renderを重ねない。
 

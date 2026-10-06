@@ -34,3 +34,17 @@
 
 batch別の掲載記録へ追加key、asset/input/source revision、command/確認、公開URLまたは公開待ち、
 発見した個別課題を記入する。人間の感想待ちを完了条件にしない。
+
+## タスク17からの確定入口（2026-10-05）
+
+[17の結果](17-catalog-contract.md#結果引継ぎ)と
+[現行catalog reference](REFERENCE-CATALOG.md)を使う。
+package `CatalogEntry`は実装情報のみ、検索queryはtext/id/name/group/origin。
+用途field/queryとpackage visualは廃止し、conditionsは実行要件の説明へ限定した。
+caller factory.metadata.tagsは定義APIに残るがcatalogへ転写しない。
+ローカル17件の描画先は[例側presentation](../../examples/catalog/presentation.ts)のgroup/id keyにある。
+
+26はpackage利用情報・公開reference・技術結果を更新して、固定demo/code/入力と組み合わせを27へ渡す。
+23/27がsource revision、入力/seed/font/サイズ/fps/frame、movie/poster/URL、code/noticeを
+site側で管理する。17はsite manifest/build/media生成/公開を実装していない。
+本タスクの状態は未着手のまま。17の代表5件確認を全17描画/公開siteの検証とは扱わない。

@@ -6,7 +6,7 @@
 ## 開始時に読むもの
 
 - [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
-- 段階01〜06の結果、[確定API](API.md)、パッケージREADMEとexamples。
+- 段階01〜06の結果、[確定API](API-HISTORY.md)、パッケージREADMEとexamples。
 - 採用Remotion版の静止画・動画書き出し、並列実行、公開依存に関する公式資料。
 
 ## 目的と成果物

@@ -1,4 +1,4 @@
-# Effect discovery (stage 11)
+# Effect discovery (current alpha contract)
 
 From the repository root, run the existing Player server:
 
@@ -6,13 +6,13 @@ From the repository root, run the existing Player server:
 npm run player:remotion -- --host 127.0.0.1 --port 3108
 ```
 
-Open `http://localhost:3108/?catalog`. The list contains seven built-in text/decor
+Open `http://localhost:3108/?catalog`. The list contains twelve built-in text/decor
 effects, the package's native sliceGlitch, three caller-owned stage09 definitions,
 and standard Remotion blur. The latter four require their explicit imports; the
 package catalog does not register them. Legacy candidates are kept in a separate
 [inventory](../../docs/remotion/EFFECT-CANDIDATES.md), outside executable search.
 
-Use the three usage buttons, a name/tag/condition substring, or a group. Click a
+Search by name/ID/description text, group or implementation origin. Click a
 candidate to inspect its description, conditions, limitations and parameters,
 then seek/play the embedded real Player. The initial frame is its representative
 frame. “描画例を開く” opens a drawing preview. Original seven-effect links select
@@ -21,28 +21,31 @@ definitions together. Native-image links select glitch or standard mode, while
 their representative movie shows the combined stage10 example. It is not an
 isolated movie for either effect.
 
-Suitability is an editorial hypothesis, not a design approval or a promise for
-every font, text length or aspect. The fixed 640×360 Japanese example gives a
-starting point. Kasumi is dark with the fixed palette; a “quiet” motion can become
-distracting with larger custom amplitude or longer text. Strong blur hides detail.
-
-`getEffectCatalog()` returns eight deeply frozen, serializable package entries.
+`getEffectCatalog()` returns thirteen deeply frozen, serializable package entries.
 `searchEffects(query?, entries?)` filters those by default; pass `exampleCatalog`
-from `entries.tsx` to include the caller examples. All filters must match. Text
-uses NFKC/case-insensitive substrings, whitespace-separated tokens use AND, and
-tags/uses/conditions use exact case-insensitive values. Source order is retained.
-There is no natural-language ranking, embedding service, executable factory lookup,
-or automatic registration. For AI-authored code, inspect group/kind/origin first,
-then import the appropriate factory and use its actual types.
+from `entries.tsx` to include caller examples and standard blur. All filters must match.
+`id` is an exact NFKC/case-insensitive match, `name` a substring of ID/name,
+`text` whitespace-separated AND substrings of ID/name/description/group/origin/backend/
+execution requirements/constraints. `group` and `origin` use exact enum values.
+Source order is retained. There is no ranking or automatic registration.
+Import the appropriate factory and use its actual types to execute an effect.
 
 ```tsx
 import {getEffectCatalog, searchEffects} from 'remotion-jizura';
 import {exampleCatalog} from './entries.tsx';
-const quiet = searchEffects({uses: ['静かな保持']}, exampleCatalog);
-const accents = searchEffects({group: 'decor', uses: ['控えめな装飾']}, exampleCatalog);
-const punch = searchEffects({uses: ['短いキメ']}, exampleCatalog);
-const image = searchEffects({group: 'image', conditions: ['2d']}, getEffectCatalog());
+const holds = searchEffects({group: 'hold', origin: 'builtin'}, exampleCatalog);
+const caller = searchEffects({origin: 'caller-example'}, exampleCatalog);
+const image = searchEffects({id: 'io.jizura.sliceGlitch'}, getEffectCatalog());
 ```
+
+Task17 changes the alpha contract: catalog `tags/moods/movements/uses/suitability`
+and query `tags/uses/conditions` are removed. Unknown query keys throw `TypeError`;
+old filters must be replaced. Custom `factory.metadata.tags` remains unchanged and is
+not copied into catalog search. `conditions` now describes factual execution requirements,
+not preview size/text/seed or suitability categories. Every entry has a backend.
+Package metadata contains no `visual` field or site asset/route. Local drawings use
+[`presentation.ts`](presentation.ts), keyed by `group/id`, and the local-only `CatalogExample` type.
+Task23 will create the static-site manifest, including demo inputs, media and rights.
 
 `CatalogEntry.parameters` distinguishes seeded omitted built-in values from fixed
 schema defaults. For built-ins, use `resolveScene` to obtain actual values, or set
@@ -68,22 +71,24 @@ These need the stage04 Noto Sans JP font, Chrome and ffmpeg; see the
 The media route is local development middleware, not an asset-distribution system.
 Static production builds do not bundle these ignored movies.
 
-Stage11 checks:
+Focused catalog checks:
 
 ```sh
 npm run check:remotion
-node scripts/inventory-legacy.mjs
+node tests/catalog-browser.mjs --case=layout/center,hold/example.glyphWave,image/io.jizura.sliceGlitch,image/dev.remotion.effects.blur,layout/mixed
+# Preserved full preview suite, opt-in only:
 node tests/catalog-browser.mjs --all
 node tests/consumer-validation.mjs
 ```
 
 `catalog-browser.mjs` requires generated movies. Prior stage08/09/10 Player PNGs
-are optional historical evidence. Generate movies first on a clean checkout. It checks all17 preview
-links/frames and three query examples, comparing raw pixels with the original
-components in the same current browser. Older-run pixel differences are recorded
+are optional historical evidence. Generate movies first on a clean checkout. Both modes check all17 metadata/presentation records and origin/group/text filters.
+Only the selected previews/links/frames and their movies run in focused mode;
+`--all` checks all17. Selected raw pixels are compared with the original components
+in the same current browser. Older-run pixel differences are recorded
 separately: stage11 uses swangle for native images, while old text checks did not
 specify that backend. This does not establish a general pixel tolerance.
-It writes PNGs/UI screenshots and metadata to ignored `artifacts/remotion/stage15/catalog/`
+It writes PNGs/UI screenshots and metadata to ignored `artifacts/remotion/stage17/catalog/`
 and does not adopt new baselines. The consumer checks the real tarball's new search API/types without rendering or requiring the stage07 report.
 Optional consumer drawing uses explicit selectors; see [validation boundaries](../../docs/remotion/TESTING.md).
 
@@ -93,7 +98,7 @@ The current example catalog has17 entries: package13 (original7, native slice,
 explicit-only mixed/slideLeft/shrink/jitter/brackets), caller3 and standard blur1.
 New entries route to [FirstEffectBatch](../batch/README.md). Generate its five
 single-effect movies and combined movie with `node tests/batch-consumer.mjs --all`.
-The shrink preview/movie also uses breathe. `catalog-browser.mjs` now verifies
+The shrink preview/movie also uses breathe. `catalog-browser.mjs --all` verifies
 all17 real previews against fresh original examples and writes evidence to
-`artifacts/remotion/stage15/catalog/`; historical stage11/13 evidence is preserved.
+`artifacts/remotion/stage17/catalog/`; historical stage11/13/15 evidence is preserved.
 The media handler accepts only authored stage08/09/10/13 movie paths.

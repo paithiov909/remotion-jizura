@@ -1,7 +1,7 @@
 # 段階14後の整理・移植・カタログ計画
 
 作成日：2026-10-04。対象：`main`、リポジトリルート。
-この文書と15〜27は**計画・引継ぎ**。2026-10-05に15/16は完了、17〜27は未実装。
+この文書と15〜27は**計画・引継ぎ**。2026-10-05に15〜17、2026-10-06に18が完了。19〜27は未実装。
 [初期計画](PLAN.md)、[08〜14の実績](EXTENSION-PLAN.md)、
 [作業一覧](README.md)の過去の結果を保持して、今後の方針を切り替える。
 
@@ -144,3 +144,26 @@ frame180/224でmaxRaw1/maxAlpha0の差と画像有効seek約1.04秒（4RAF含む
 通常51Node、分離したNode assertion、旧/新/画像の指定3caseだけの実22PNG raw差0、
 外部consumerの選択描画、legacy/spikeを確認。詳しい秒数/commands/依存/制約は16と[TESTING](TESTING.md)。
 1080p/swangle問題、用途契約整理、全effect描画、site作成/公開は対象外。次は[17](17-catalog-contract.md)。
+
+## タスク17の実装結果（2026-10-05）
+
+[17の結果](17-catalog-contract.md)：catalog用途/雰囲気/動きタグと適性仮説、
+用途button/必須検査を撤去した。検索はtext/id/name/group/originだけとし、未知queryキーを拒否。
+conditionsは実行要件、backendは全件必須。独自factory.metadata.tagsは09の契約として維持する。
+package13件の利用情報からvisualを除き、例側のgroup/id別presentationで17描画先を保持する。
+
+通常51Node、実tarball77file/170importの公開型・境界（描画0枚）、実Chromeの17metadata/
+実装元4queryとgroup/text検索、代表5Player PNGの同browser元例とのraw差0、4動画byte一致を確認した。
+site manifest/media/buildは実装していない。18は現行API追補を文書整理へ、23はpackage利用情報と
+local presentationを独立siteへ、26/27は技術完了とsite掲載の別schemaへ引き継ぐ。
+
+## タスク18の文書整理結果（2026-10-06）
+
+[18の結果](18-user-documentation.md)：root READMEを525→152行、API入口を911→180行へ再編した。
+Scene/Text/Effects/Custom/Image/Catalog/Errorsの7reference、開発ガイド、84export対応表を分離。
+旧API全文はbyte一致で保全し、過去の段階anchorを履歴、現行catalog/例をreferenceへ付け替えた。
+観測可能な時間/seed/null/0/font/Style/error/制約を維持し、内部PRNG/geometry/acceptanceは履歴へ残す。
+
+README/API/native画像の一時TSX5本は現在の公開型で成功。変更Markdownのlinks/anchors、
+全export対応、旧全文一致、diff空白を確認した。新しい恒久テストやcommand/APIは追加していない。
+実装/描画/consumer検証、site作成/公開、分類は未実施。次は19または23、26は22等の前提が別途必要。

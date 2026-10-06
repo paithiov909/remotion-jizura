@@ -11,14 +11,12 @@ export function validateCatalog(entries) {
     if (e.kind !== kind || !['builtin','caller-example','native-image','standard-image'].includes(e.origin)) fail(`kind/origin ${key}`);
     if (typeof e.autoSelect !== 'boolean' || (e.origin !== 'builtin' && e.autoSelect)) fail(`autoSelect ${key}`);
     for (const f of ['name','description']) if (typeof e[f] !== 'string' || !e[f].trim()) fail(`${f} ${key}`);
-    for (const f of ['tags','moods','movements','uses','conditions','constraints']) words(e[f], `${f} ${key}`);
-    if (e.suitability?.status !== 'hypothesis' || !e.suitability.reason) fail(`suitability ${key}`);
+    for (const f of ['conditions','constraints']) words(e[f], `${f} ${key}`);
+    for (const field of ['tags','moods','movements','uses','suitability']) if (field in e) fail(`retired field ${field} ${key}`);
     if (e.provenance?.description !== 'source') fail(`provenance ${key}`);
     words(e.provenance.sources, `sources ${key}`); words(e.provenance.evidence, `evidence ${key}`);
-    if (!['review','custom','image-effects','batch'].includes(e.visual?.route) || !e.visual.candidate || !e.visual.composition ||
-      !Number.isSafeInteger(e.visual.frame) || e.visual.frame < 0 || !/^artifacts\/remotion\/stage(?:08|09|10|13)\/[\w-]+\.mp4$/.test(e.visual.video)) fail(`visual ${key}`);
     if (e.group === 'decor' && !['back','front'].includes(e.layer)) fail(`layer ${key}`);
-    if (e.group === 'image' && !['2d','webgl2'].includes(e.backend)) fail(`backend ${key}`);
+    if (!['2d','webgl2'].includes(e.backend)) fail(`backend ${key}`);
     if (!e.parameters || typeof e.parameters !== 'object') fail(`parameters ${key}`);
     for (const [name, p] of Object.entries(e.parameters)) {
       const at = `${key}.${name}`;
@@ -39,4 +37,16 @@ export function validateCatalog(entries) {
     }
   }
   return ids.size;
+}
+
+// Local presentation gate, deliberately separate from package metadata.
+export function validateCatalogPresentation(entries) {
+  validateCatalog(entries);
+  for (const e of entries) {
+    if (!['review','custom','image-effects','batch'].includes(e.visual?.route) || !e.visual.candidate || !e.visual.composition ||
+      !Number.isSafeInteger(e.visual.frame) || e.visual.frame < 0 || !/^artifacts\/remotion\/stage(?:08|09|10|13)\/[\w-]+\.mp4$/.test(e.visual.video)) {
+      throw new Error(`Catalog presentation: ${e.group}/${e.id}`);
+    }
+  }
+  return entries.length;
 }

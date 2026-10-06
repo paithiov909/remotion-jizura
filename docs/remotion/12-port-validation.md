@@ -12,7 +12,7 @@
 
 - [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、08〜11の結果。
-- [API](API.md)、[初期検証](VALIDATION.md)、[06の比較adapter説明](06-effect-port.md)、
+- [API](API-HISTORY.md)、[初期検証](VALIDATION.md)、[06の比較adapter説明](06-effect-port.md)、
   [package README](../../README.md)。
 - [effect cases](../../tests/effect-cases.js)、
   [effect browser checks](../../tests/effect-browser.mjs)、
@@ -164,7 +164,7 @@ case固有期待式と旧adapterを追加する。共通harnessの診断値だ�
 
 ## 段階09の検証入口（2026-10-03）
 
-公開定義/宣言・prepared/measured構成は[API追補](API.md#段階09の拡張契約2026-10-03)。
+公開定義/宣言・prepared/measured構成は[API追補](API-HISTORY.md#段階09の拡張契約2026-10-03)。
 `tests/custom.test.mjs` はschema/ID/不正出力と計測stubを区別し、
 `node tests/custom-browser.mjs` は2実Player・22実PNG、snapshot変更、
 局所変更/復元、同IDの関数差し替え、逆seek、再mount、font cleanupを確認する。
@@ -191,7 +191,7 @@ HtmlInCanvasのJIZURA接続、独立CanvasImage、alpha/順序/無効化/Cut境�
 
 ## 段階11からの入口（2026-10-03）
 
-[分類と固定5件](EFFECT-CANDIDATES.md)、[catalog API](API.md#段階11のcatalogsearch契約2026-10-03)、
+[分類と固定5件](EFFECT-CANDIDATES.md)、[catalog API](API-HISTORY.md#段階11のcatalogsearch契約2026-10-03)、
 [検索・比較例](../../examples/catalog/README.md)を使う。
 `node scripts/inventory-legacy.mjs`で旧860件のorder/fixture照合と
 注釈・case分類を再生成する。reportはdist、sourceはscripts/legacy-catalog-rules.mjs。

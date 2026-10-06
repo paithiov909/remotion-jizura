@@ -17,7 +17,7 @@
 
 - [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、08〜13の結果。
-- [API](API.md)、[package README](../../README.md)、
+- [API](API-HISTORY.md)、[package README](../../README.md)、
   08の比較例、09の構成確認、10の実動接続、11のcatalog、12の検証手順、13の新effect例。
 
 ## 目的・成果物
@@ -213,7 +213,7 @@ getEffectCatalog/searchEffectsのmetadataと用途3例から候補の理由・pa
 
 ## 段階13からの入口（2026-10-03）
 
-新5factory/型とparameterの確定契約は[API追補](API.md#段階13の明示effect追加2026-10-03)。
+新5factory/型とparameterの確定契約は[API追補](API-HISTORY.md#段階13の明示effect追加2026-10-03)。
 [FirstEffectBatch](../../examples/batch/README.md)を`/?batch`/Studioで表示でき、
 `/?catalog`は新5件を含む17件、package catalogは13件。新5件は明示指定専用、
 既存自動候補/seedは変えない。組み込みの意味情報はfactory.metadataではなくcatalogから得る。

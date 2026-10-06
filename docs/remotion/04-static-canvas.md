@@ -6,7 +6,7 @@
 ## 開始時に読むもの
 
 - [AGENTS.md](../../AGENTS.md)、[ルートREADME](../../legacy/jizura/README.md)、[作業一覧](README.md)、[共通計画](PLAN.md)。
-- 段階01〜03の結果、[確定API](API.md)、パッケージREADME。
+- 段階01〜03の結果、[確定API](API-HISTORY.md)、パッケージREADME。
 - [text.ts](../../legacy/jizura/engine/text.ts)、[フォントサービス](../../legacy/jizura/ui/services/fonts.js)、
   [styles.ts](../../legacy/jizura/engine/styles.ts)、[基本layout](../../legacy/jizura/effects/core/layouts.ts)。
 - 段階02の採用バージョンに対応するRemotion公式のフォント・描画待機資料。

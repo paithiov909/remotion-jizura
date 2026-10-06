@@ -14,19 +14,28 @@ test('package catalog covers every automatic candidate and separates native imag
   assert.ok(Object.isFrozen(catalog)); assert.ok(Object.isFrozen(catalog[0].parameters.sx));
   assert.doesNotThrow(() => JSON.stringify(catalog));
 });
-test('search combines name, tokens, tags, group and usage conditions without changing order', () => {
-  assert.ok(api.searchEffects({uses:['静かな保持']}).length);
-  assert.ok(api.searchEffects({uses:['短いキメ']}).length);
-  assert.ok(api.searchEffects({uses:['控えめな装飾']}).length);
-  assert.ok(api.searchEffects({name:'BREATHE',group:'hold',tags:['calm'],uses:['静かな保持'],conditions:['明示seed']}).some(e=>e.id==='breathe'));
+test('minimal search combines id, name, tokens, group and origin without changing order', () => {
+  assert.deepEqual(api.searchEffects({id:'ＢＲＥＡＴＨＥ',name:'BREATHE',group:'hold',origin:'builtin'}).map(e=>e.id), ['breathe']);
+  assert.deepEqual(api.searchEffects({id:'brea'}), []);
   assert.deepEqual(api.searchEffects({text:'not-an-effect'}), []);
-  assert.deepEqual(api.searchEffects({group:'decor',conditions:['WebGL2']}), []);
-  assert.deepEqual(api.searchEffects({text:'CALM 静か'}), catalog.filter(e=>e.tags.includes('calm') && e.tags.includes('静か')));
+  assert.deepEqual(api.searchEffects({group:'decor',origin:'native-image'}), []);
+  assert.deepEqual(api.searchEffects({text:'画像 wrap'}).map(e=>e.id), ['io.jizura.sliceGlitch']);
+  assert.deepEqual(api.searchEffects({group:'hold'}), catalog.filter(e=>e.group==='hold'));
+  assert.deepEqual(api.searchEffects({origin:'caller-example'}), []);
+  const supplied = [...catalog].reverse();
+  const found = api.searchEffects({group:'decor'}, supplied);
+  assert.deepEqual(found, supplied.filter(e=>e.group==='decor')); assert.ok(Object.isFrozen(found));
+  assert.deepEqual(api.searchEffects({}, []), []);
+  for (const field of ['tags','uses','conditions']) assert.throws(()=>api.searchEffects({[field]:['old']}), /Unknown catalog query field/);
+  for (const e of catalog) {
+    for (const field of ['tags','moods','movements','uses','suitability','visual']) assert.equal(field in e, false, `${e.id}.${field}`);
+  }
 });
 test('metadata gate detects duplicates, missing descriptions and invalid parameter data', () => {
   const copy = () => structuredClone(catalog);
   assert.throws(()=>validateCatalog([...catalog,catalog[0]]), /duplicate/);
-  let a=copy(); a[0].uses=[]; assert.throws(()=>validateCatalog(a), /uses/);
+  let a=copy(); a[0].conditions=[]; assert.throws(()=>validateCatalog(a), /conditions/);
+  a=copy(); a[0].uses=['old']; assert.throws(()=>validateCatalog(a), /retired field/);
   a=copy(); a[0].parameters.sx.description=''; assert.throws(()=>validateCatalog(a), /description/);
   a=copy(); a[0].parameters.sx.min=5; assert.throws(()=>validateCatalog(a), /bounds/);
   a=copy(); a[7].parameters.amount.default.value=2; assert.throws(()=>validateCatalog(a), /default/);

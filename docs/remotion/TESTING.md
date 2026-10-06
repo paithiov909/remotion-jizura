@@ -92,7 +92,7 @@ batchは各5PNGを同環境のfresh local exportと照合し、各60frame動画�
 | `effect-browser.mjs` | `--all`、旧7件の固定283比較＋実export。`JIZURA_EFFECT_COMPARE_ONLY=1`も`--all`が必要 |
 | `custom-browser.mjs` | `--all`、caller3定義/22PNG、固定fontとChrome |
 | `image-effects-browser.mjs` | `--all`、native/標準blur/45PNG・動画・1080p、software WebGL2 |
-| `catalog-browser.mjs` | `--all`、全17preview/検索/動画提供byte、既存生成媒体 |
+| `catalog-browser.mjs` | `--case=group/id,...`でfocused、`--all`で全17preview。全metadata/最小検索、選択previewと動画提供byte、既存生成媒体。[17の契約](17-catalog-contract.md) |
 | `image-effects-studio.mjs` | `--all`、稼働Studio/save backend/別bundle PNG |
 | `canvas-browser.mjs` / `frame-browser.mjs` / `scene-browser.mjs` | 共通rendererの固定suite。通常CI外、実font/Chrome/ffmpeg、sceneは120frame全比較。無指定の既存入口を維持 |
 | `studio-validation.mjs` / `retirement-browser.mjs` | 共通例/route/登録のfocused確認。通常CI外。Studio入口は稼働Studioが必要 |

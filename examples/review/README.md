@@ -15,7 +15,7 @@ Cut seeds1234/5678, explicit effect seeds and fixed center/decor params.
 previews use the seven single-effect inputs; the ordinary Studio composition
 `ReviewWorkbench` renders `combined`. `onInspect` still forwards measured Scene data.
 
-Prepare the [fixed font and OFL](../../README.md#development), install the root
+Prepare the [fixed font and OFL](../../docs/remotion/DEVELOPMENT.md#比較フォントとpreview), install the root
 lockfile dependencies and build the package. Local Chrome and ffmpeg/ffprobe
 are required; `JIZURA_BROWSER` overrides `/usr/bin/google-chrome`.
 

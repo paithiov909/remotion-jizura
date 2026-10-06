@@ -18,8 +18,12 @@ The post-stage14 direction is recorded in
 Task 15 is complete (2026-10-05): the review-loop UI and human review-request
 workflow are retired; fixed catalog drawings and technical issue reproductions
 are preserved. Task 16 is complete (2026-10-05): routine contracts/availability, public tarball
-boundaries and explicit-target individual validation are separated. Tasks 17–27
-remain planned, not implemented. Separate individual
+boundaries and explicit-target individual validation are separated.
+Task 17 is complete (2026-10-05): catalog usage tags and filters are removed;
+package implementation metadata is separated from local presentation data. Task 18 is
+complete (2026-10-06): user README, short API entry, detailed references and
+development guide are separated; the previous API text is preserved as history.
+Tasks 19–27 remain planned, not implemented. Separate individual
 effect validation from routine package regression, rewrite user documentation,
 classify the legacy effects in bounded slices, and build a static GitHub Pages
 catalog without usage tags.
@@ -30,7 +34,9 @@ and retain the recorded 1080p pixel/performance limits as technical issues.
 Read [README.md](README.md), [docs/remotion/README.md](docs/remotion/README.md),
 the initial and extension plans, the maintenance plan and the assigned task
 memo before changing code.
-The initial API is recorded in [docs/remotion/API.md](docs/remotion/API.md).
+The current API entry is [docs/remotion/API.md](docs/remotion/API.md); detailed
+references and all public exports are mapped in [EXPORTS](docs/remotion/EXPORTS.md).
+The previous API text is preserved in [API-HISTORY](docs/remotion/API-HISTORY.md).
 Extension API names and contracts are proposals until the assigned stage records
 and implements its decisions. Implement only the assigned stage.
 Work on the current branch unless the user requests another branch.

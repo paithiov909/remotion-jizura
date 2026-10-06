@@ -1,5 +1,6 @@
 # 段階11：選択カタログ・移植候補の整理
 
+> 用途タグ・検索・visualを含む以下の段階11契約は履歴。現行は[タスク17](17-catalog-contract.md)と[現行catalog reference](REFERENCE-CATALOG.md)を参照。
 > 2026-10-05：以下は08〜14当時の計画・実績・未確認statusの履歴。
 > [タスク15](15-review-retirement.md)で操作UIとレビュー依頼運用を廃止した。
 > 現在の描画例は[カタログ](../../examples/catalog/README.md)、技術課題の再現は
@@ -12,7 +13,7 @@
 
 - [AGENTS.md](../../AGENTS.md)、[root README](../../legacy/jizura/README.md)、[作業一覧](README.md)、
   [初期計画](PLAN.md)、[拡張計画](EXTENSION-PLAN.md)、本メモ、08〜10の結果。
-- [API](API.md)、[package README](../../README.md)、09のmetadataと10の適用境界。
+- [API](API-HISTORY.md)、[package README](../../README.md)、09のmetadataと10の適用境界。
 - [旧登録順](../../legacy/jizura/effects/index.ts)、[カタログfixture](../../legacy/jizura/tests/baseline/v1/registry.json)、
   [pack契約](../../legacy/jizura/docs/EXPRESSION_PACKS.md)、[旧部品説明](../../legacy/jizura/docs/legacy/README.md)、`legacy/jizura/effects/core/`・`legacy/jizura/effects/packs/`。
 
@@ -63,7 +64,7 @@ AIが読めるmetadataと、人間が見られる08の比較例を対応させ�
 ### 確定契約と成果物
 
 - 公開追加はgetEffectCatalog/searchEffectsとCatalogEntry/CatalogParameter/CatalogQuery。
-  [API追補](API.md#段階11のcatalogsearch契約2026-10-03)へ契約を記録した。
+  [API追補](API-HISTORY.md#段階11のcatalogsearch契約2026-10-03)へ契約を記録した。
   packageの8件（旧7件＋native slice）、caller側例の12件（独自3件＋標準blur）を分ける。
   status=implementedとorigin/kind/groupで実行境界を示し、catalog自体はコードを持たない。
   未移植候補のreportを公開取得・検索に混入させない。旧7件の自動候補/順序/seedは維持した。
@@ -164,7 +165,7 @@ decorはlayerを持つ。schemaはnumber（有限min/max、任意integer）、bo
 checkerStripのvはv%3で行数、kasumiのnは2+(n%2)で帯数となる。r等、各effectが
 使わない旧共有paramsもあるため、全keyを実効的な調整値と説明しない。
 組み込み候補への自動参加や候補順の変更は09では行っていない。
-[API追補](API.md#段階09の拡張契約2026-10-03)と
+[API追補](API-HISTORY.md#段階09の拡張契約2026-10-03)と
 [独自定義](../../examples/custom/effects.tsx)を形式の入口にする。
 
 ## 段階10の画像effect引き継ぎ（2026-10-03）
@@ -176,4 +177,4 @@ amount/displacement/bands/seed/frame/fps/rate/標準disabled。
 画像加工の適用先（歌詞/decorだけ、Scene背景込み、独立画像）、HTML-in-Canvas flagと
 2d/WebGL2 backend条件を分類条件へ含める。全旧fxがこの方式で移植済みとは扱わない。
 標準blur/chromaticAberration等を新しい文字effectとして重複登録しない。
-[10の結果](10-remotion-effects.md)・[API](API.md#段階10の画像effects契約2026-10-03)が根拠。
+[10の結果](10-remotion-effects.md)・[API](API-HISTORY.md#段階10の画像effects契約2026-10-03)が根拠。
