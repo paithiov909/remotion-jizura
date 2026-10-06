@@ -1,7 +1,7 @@
 # 段階14後の整理・移植・カタログ計画
 
 作成日：2026-10-04。対象：`main`、リポジトリルート。
-この文書と15〜27は**計画・引継ぎ**。2026-10-05に15〜17、2026-10-06に18が完了。19〜27は未実装。
+この文書と15〜27は**計画・引継ぎ**。2026-10-05に15〜17、2026-10-06に18/19が完了。20〜27は未実施。
 [初期計画](PLAN.md)、[08〜14の実績](EXTENSION-PLAN.md)、
 [作業一覧](README.md)の過去の結果を保持して、今後の方針を切り替える。
 
@@ -59,7 +59,7 @@
 | 26-batchID | [選定済みeffectの小batch移植](26-effect-port-batch.md) | 16、17、22、必要なcore拡張 | 実装、個別検証、利用可能性の更新、27への引継ぎ |
 | 27-batchID | [移植済みeffectのサイト掲載](27-catalog-intake.md) | 23、対応26。公開更新は25 | デモ・説明・掲載差分。必要なら通常のPages更新 |
 
-最初は15→16→17→18を進める。分類側は19→21の各単位→22、サイト側は17→23→24→25。
+最初は15→16→17→18を進める。分類側は完了済み19の固定manifest→21の各単位→22、サイト側は17→23→24→25。
 20は有用性がある場合のみ行い、調査全体の必須前提にしない。
 26はサイト完成や人間の感想を待たずに完了でき、27は後でまとめて着手できる。
 
@@ -167,3 +167,17 @@ Scene/Text/Effects/Custom/Image/Catalog/Errorsの7reference、開発ガイド、
 README/API/native画像の一時TSX5本は現在の公開型で成功。変更Markdownのlinks/anchors、
 全export対応、旧全文一致、diff空白を確認した。新しい恒久テストやcommand/APIは追加していない。
 実装/描画/consumer検証、site作成/公開、分類は未実施。次は19または23、26は22等の前提が別途必要。
+
+## タスク19の対象固定・手順結果（2026-10-06）
+
+[19の結果](19-effect-triage-workflow.md)：`legacy-effects-v1`へ通常860＋特殊2件と24担当単位を固定。
+registry/fixture・定義位置を照合し、旧注釈の履歴と移植済み12件を別fieldへ保全した。
+全担当ID、JSON/要約path、source revision/hash、構造schemaと意味/出典validator、24開始依頼を確定。
+新たなA〜Dは付けず、結果ゼロでも全被覆を検査し、全24単位/862件を未調査として報告する。
+
+Cの方式・選定理由と接続条件を必須化し、wrapper/SequenceだけではCにしない基準を保持。
+source変更は拒否、文書だけのcommitは許す。共通manifest/schema/sourceは各21担当が変更せず、
+statusは結果から導出し、必要な再固定は共通担当が別versionを設計する。
+正例29/不正例34、同revisionのmanifest再生成byte一致、通常/special雛形を確認。
+AST/Node stub/source/schema検査のみで、分類精査・計測・描画・Graphify・site公開は未実施。
+次は[単位別依頼文](effect-audits/REQUESTS.md)の21を1つ指定できる。20は任意のまま。

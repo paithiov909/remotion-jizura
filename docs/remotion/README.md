@@ -109,7 +109,8 @@ docs/remotion/15-review-retirement.mdを読み、
 15で14/08の操作UIと依頼運用を廃止した。公開APIのinspection/custom/native機能、固定catalog描画と技術課題の再現を保つ。
 旧source/fixtureと過去の証拠、1080p/swangleの描画/性能制約は保持する。
 15〜18は完了。通常/個別/公開consumerの検証、用途タグとcatalog描画path、ユーザー文書を整理した。
-19〜27は未実施。分類調査、追加移植、静的site作成/公開はまだ行っていない。
+2026-10-06に19の対象固定・分類手順・validatorも完了。20〜27は未実施。
+個別の分類調査、追加移植、静的site作成/公開はまだ行っていない。
 
 | タスク | メモ | 前提 | 状態 |
 | --- | --- | --- | --- |
@@ -117,9 +118,9 @@ docs/remotion/15-review-retirement.mdを読み、
 | 16 | [通常回帰と個別effect検証の分離](16-validation-separation.md) | 15 | 完了（2026-10-05、通常51Node/公開tarball分離、対象指定3case22PNG、個別consumer/legacy/spike） |
 | 17 | [カタログの用途タグ/公開契約の整理](17-catalog-contract.md) | 15/16 | 完了（2026-10-05、最小検索/型・描画情報分離、51Node/描画0枚tarball、17metadata/代表5Player PNG差0） |
 | 18 | [ユーザー文書の全面整理](18-user-documentation.md) | 16/17 | 完了（2026-10-06、README/API再編、旧全文保全、84export対応、型/リンク確認・描画未実施） |
-| 19 | [分類の手順/担当一覧確定](19-effect-triage-workflow.md) | 11/13/新計画 | 未着手 |
+| 19 | [分類の手順/担当一覧確定](19-effect-triage-workflow.md) | 11/13/新計画 | 完了（2026-10-06、862件/24単位の固定manifest・schema/validator、正29/負34例、描画未実施） |
 | 20 | [依存解析toolの小評価](20-dependency-tool-evaluation.md) | 19 | 任意・未着手 |
-| 21-単位ID | [既存effect分担調査](21-effect-audit.md) | 19 | 未着手（通常23単位＋特殊1単位の案） |
+| 21-単位ID | [既存effect分担調査](21-effect-audit.md) | 19 | 未着手（確定manifestの通常23単位＋特殊1単位） |
 | 22 | [分類結果集約と移植順決定](22-triage-synthesis.md) | 対象21が揃う | 未着手 |
 | 23 | [静的カタログ基盤](23-static-catalog.md) | 17 | 未着手 |
 | 24 | [カタログのデザイン/操作改善](24-catalog-ux.md) | 23 | 未着手 |
@@ -127,11 +128,12 @@ docs/remotion/15-review-retirement.mdを読み、
 | 26-batchID | [小batch移植](26-effect-port-batch.md) | 16/17/22/必要core拡張 | 未着手・batchは22で確定 |
 | 27-batchID | [移植済みeffectのサイト掲載](27-catalog-intake.md) | 23/対応26、公開更新は25 | 未着手 |
 
-次の入口は[19](19-effect-triage-workflow.md)の分類手順、または[23](23-static-catalog.md)の静的catalog基盤。
+次の入口は[21](21-effect-audit.md)の指定1単位（[依頼文](effect-audits/REQUESTS.md)）、
+または[23](23-static-catalog.md)の静的catalog基盤。
 18のreference/mapから現行の利用契約を参照できる。
 分類側は19→21の各単位→22、site側は17→23→24→25で進められる。
-[調査単位案](EFFECT-AUDIT-SLICES.md)はfixtureを最大50件ずつ分けた範囲で、精査結果ではない。
-19でsource位置/全ID/出力先を確定してから21へ渡す。20は必須にしない。
+[確定担当一覧](EFFECT-AUDIT-SLICES.md)はfixtureを最大50件ずつ分けた範囲で、精査結果ではない。
+19でsource位置/全ID/出力先を確定済み。[固定手順](effect-audits/README.md)に従って21へ渡す。20は必須にしない。
 26の完了は人間/公開siteの完成を待たず、27への掲載依頼を残す。
 
 ### 今回の計画結果（2026-10-04）
@@ -189,3 +191,12 @@ root READMEを利用者向け152行、APIを180行の入口へ整理した。
 [18の詳細結果](18-user-documentation.md)に文書map/84export/変更前後/commands/未実行範囲を記録。
 一時TSX5本の公開型、文書links/anchors、履歴一致、diff空白は成功。実装/描画検証は実行していない。
 19の分類手順または23の静的catalogから次の担当作業を開始できる。npm/Pages公開は未実施。
+
+### タスク19の結果（2026-10-06）
+
+[19の結果](19-effect-triage-workflow.md)：`legacy-effects-v1`へ通常860件＋特殊2件を固定し、
+registry/fixtureとASTで登録順/pack/全定義位置を照合。通常23＋特殊1単位の対象全IDと出力pathを確定した。
+旧15件精査/845件粗分類、12件移植済みは今回のA〜Dと別に保持。全24単位/862件は未調査。
+構造schemaと出典/分類条件/source revision検査、担当JSON/要約template、24開始依頼を用意した。
+再生成byte一致、正例29/不正例34、通常/special雛形と対象指定検査を確認。リンク/diff結果は19に記録する。
+計測・描画・全effect精査・Graphify評価・site作成/公開は未実施。次は21の単位を指定できる。

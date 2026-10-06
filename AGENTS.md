@@ -23,7 +23,10 @@ Task 17 is complete (2026-10-05): catalog usage tags and filters are removed;
 package implementation metadata is separated from local presentation data. Task 18 is
 complete (2026-10-06): user README, short API entry, detailed references and
 development guide are separated; the previous API text is preserved as history.
-Tasks 19–27 remain planned, not implemented. Separate individual
+Task 19 is complete (2026-10-06): the immutable legacy-effect manifest, 24 audit
+slices, classification schema, source/evidence validator and task21 entry points
+are fixed; all 862 entries remain uninvestigated under the new classification.
+Tasks 20–27 remain planned, not implemented. Separate individual
 effect validation from routine package regression, rewrite user documentation,
 classify the legacy effects in bounded slices, and build a static GitHub Pages
 catalog without usage tags.

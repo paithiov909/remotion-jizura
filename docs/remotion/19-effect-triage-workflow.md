@@ -1,13 +1,13 @@
 # タスク19：候補分類の手順・担当一覧の確定
 
-状態：未着手。前提：段階11/13と[共通計画](MAINTENANCE-PLAN.md)。15〜18の完了待ちは不要。
+状態：完了（2026-10-06、固定manifest/schema/validatorと24単位の開始手順）。前提：段階11/13と[共通計画](MAINTENANCE-PLAN.md)。15〜18の完了待ちは不要。
 次：20（任意）、21の各調査単位。
 
 ## 開始時に読むもの
 
 [AGENTS](../../AGENTS.md)、[README](../../README.md)、[作業一覧](README.md)、
 [初期計画](PLAN.md)、[拡張実績](EXTENSION-PLAN.md)、[候補資料](EFFECT-CANDIDATES.md)、
-[11](11-effect-catalog.md)、[13](13-first-effect-batch.md)、[調査単位案](EFFECT-AUDIT-SLICES.md)、
+[11](11-effect-catalog.md)、[13](13-first-effect-batch.md)、[確定調査単位](EFFECT-AUDIT-SLICES.md)、
 `scripts/inventory-legacy.mjs`、`scripts/legacy-catalog-rules.mjs`、旧registry/fixture、現在のcore/canvas/custom型。
 
 ## 分類schema
@@ -65,7 +65,91 @@ Graphifyの採否は20で扱い、採用しなくても21を開始できるよ�
 
 ## 結果・引継ぎ
 
-未実施。manifest version/hash、単位表、schema/validator、実行結果、21の開始依頼を記入する。
+2026-10-06：main、開始HEAD `6ba3ace2a97069ac226c6108b59a0b4eb5161113`、開始時クリーン。
+11/13のsource/結果、現在のtypes/core/canvas/custom/native境界と旧registry/fixtureを確認した。
+以下は対象固定と検査ツールの実装結果であり、個別分類・移植・描画の結果ではない。
+
+### 固定対象と決定
+
+[manifest](effect-audits/manifest.json)は`legacy-effects-v1`。
+source revisionは開始HEAD、SHA256は
+`beae55d5d2465fbf09744e296fee1838126f124487cc05407b545550bce9a396`。
+全860通常件＋layout/title・interludeの2件へgroup/ID/index/name/pack/定義位置を付与し、
+登録順とfixtureを照合した。旧案の通常23単位＋特殊1単位を範囲変更なしで確定。
+全ID・JSON/要約の出力pathはmanifest、件数/範囲/初期statusは[担当表](EFFECT-AUDIT-SLICES.md)。
+個別の複雑さは未調査なので恣意的な再分割はせず、必要な追調査は21から共通担当へ提案する。
+
+[固定手順](effect-audits/README.md)へ判定基準、読む順、結果field、statusと証拠の限界を記録した。
+A〜Dは今回付けていない。旧15件精査/845件粗分類と旧disposition/適応注釈を履歴fieldに保持し、
+12件の移植済み状態を別fieldにした。native sliceGlitchで旧fx/sliceを実装済みにしない。
+CにはRemotion方式・候補・内部Canvas案より適切な理由とtarget/alpha/backend/timing/inputsを必須化。
+未調査と判断不足は分類null。判断不足をDへ移さない。
+
+結果なしでも固定対象と129追跡sourceのhashを検査できる構成。
+HEADは固定revisionの祖先関係で確認し、文書commitは許すがsourceの変更を拒否する。
+固定manifestに可変statusを置かず、JSON未作成/未調査draft/判断不足/分類済みを結果から導出する。
+全24単位/862件は未調査。移植済み12件も今回の調査担当に含む。
+
+### 変更ファイル
+
+- 新規：`scripts/effect-audit-model.mjs`（registry＋AST定義位置＋snapshot/担当/雛形）、
+  `create-effect-audit-manifest.mjs`（ignored候補生成）、`validate-effect-audits.mjs`（構造・対象・出典・分類条件）、
+  `test-effect-audits.mjs`（任意の正/負例検査）。新dependencyやpackage commandは追加しない。
+- 新規：`docs/remotion/effect-audits/manifest.json`・`manifest.sha256`・`result.schema.json`・
+  `README.md`・`REQUESTS.md`（24単位の依頼文）・`SUMMARY-TEMPLATE.md`・`results/README.md`。
+- 更新：本メモ、`EFFECT-AUDIT-SLICES.md`、20/21/22の入口、共通README/MAINTENANCE-PLAN/AGENTS。
+  package runtime/API/legacy source/固定fixture/通常tests/CIは変更していない。
+
+### 新commandと実行結果
+
+root Node26.10.0、既存Acorn8.18.0を使用。以下はすべて成功。
+生成物/draftはignored `artifacts/remotion/task19/`に保存した。
+
+```sh
+node scripts/inventory-legacy.mjs --output=artifacts/remotion/task19/inventory
+node scripts/create-effect-audit-manifest.mjs --output=artifacts/remotion/task19/candidate
+node scripts/create-effect-audit-manifest.mjs --output=artifacts/remotion/task19/repeat
+cmp docs/remotion/effect-audits/manifest.json artifacts/remotion/task19/repeat/manifest.json
+node scripts/validate-effect-audits.mjs
+node scripts/test-effect-audits.mjs
+node scripts/validate-effect-audits.mjs --init=layout-01 --output=artifacts/remotion/task19/layout-01.json
+node scripts/validate-effect-audits.mjs --slice=layout-01 --result=artifacts/remotion/task19/layout-01.json
+node scripts/validate-effect-audits.mjs --init=layout-special --output=artifacts/remotion/task19/layout-special.json
+node scripts/validate-effect-audits.mjs --slice=layout-special --result=artifacts/remotion/task19/layout-special.json
+```
+
+inventoryは通常860・特殊2、registry/order一致、旧注釈の集計を保持。
+AST locatorは全862定義を一意に照合。一括登録/別名関数/object代入/factory代入を扱う。
+manifest再生成はbyte/hash一致。初期validatorは862件/24単位の被覆を確認し、結果0・全単位未調査を報告。
+layout-01の46件とspecialの2件の雛形/対象指定検査も成功した。
+正例29（全24雛形＋synthetic A/B/C/D/判断不足）、不正例34を確認。
+欠落/重複/未知ID・slice、不正enum、未調査へのD付与、古いrevision/hash/source、
+出典欠落/不正path/範囲/シンボル、B/C/D必須情報、未知統合先等を拒否した。
+不正sliceと全結果なしの`--require-complete`は実CLIでexit1を確認した。
+これらsynthetic分類はテストfixtureだけで、追跡する調査結果に保存していない。
+
+21の新入口は`--init=<単位ID> --output=<担当JSON path>`、
+担当完了検査は`--slice=<単位ID> --require-complete`。
+22の全体引継ぎ検査は`--require-complete`（全24JSON/要約、未調査0件を要求）。
+ignored候補の`--result=<path>`では要約存在の検査を省く。詳細は固定手順へ記録した。
+
+文書検査は`python3 /tmp/remotion-task19-doc-check.py`で変更/追加Markdown12本のlocal links194件
+（anchor1件）、24開始依頼のID/出力pathを照合し、エラー0。
+新4scriptの`node --check`と`git diff --check`も成功した。
+
+### 制約と次の入口
+
+inventoryはengine初期化に計測context stubを用い、計測回数0を要求する。
+AST/source/schema検査は依存の完全性や分類根拠の妥当性を保証しない。
+NodeのTypeScript stripはexperimental警告を出す。新たな登録形式はlocatorの別対応が必要。
+129sourceの保守的な固定は、担当外のsource修正でも再固定が必要になり得る。
+固定manifest/hash/schemaは21が変更しない。sourceが変わったら共通担当が別versionを設計する。
+
+全effectの個別精査、Graphify評価、計測/描画/Remotion/consumer検証は未実施。
+npm run check/check:legacy/spikeはruntime/build pathを変えていないため今回実行していない。
+1080p/swangle/performanceの過去課題と人間レビュー履歴は保持し、今回解決していない。
+次は[単位別依頼文](effect-audits/REQUESTS.md)で21の1単位を指定できる。
+20は任意。分類集約22、移植26、静的site23以降は未実施。
 
 2026-10-05：ユーザー補足を受け、CをRemotionの拡張機構としての再実装/標準利用と明確化した。
 custom effects/custom presentationsを例示し、wrapperやSequenceの使用だけではCにしない基準を追記。

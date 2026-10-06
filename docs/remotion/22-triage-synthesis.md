@@ -7,11 +7,12 @@
 
 [共通計画](MAINTENANCE-PLAN.md)、[AGENTS](../../AGENTS.md)、[README](../../README.md)、
 [作業一覧](README.md)、[初期計画](PLAN.md)、[拡張実績](EXTENSION-PLAN.md)、
-確定manifest/schemaと全slice結果、20の採否（あれば）、16/17の結果（完了していれば）。
+[確定manifest/schema](effect-audits/README.md)と全slice結果、20の採否（あれば）、16/17の結果（完了していれば）。
 
 ## 作業
 
-1. 860通常件＋特殊2件の被覆/revisionを検査する。分類数、判断不足、矛盾、source不一致を集計する。
+1. `node scripts/validate-effect-audits.mjs --require-complete`で860通常件＋特殊2件の
+   全24JSON/要約・被覆/revision・未調査0件を検査する。途中集計には完了flagなしで実行する。分類数、判断不足、矛盾、source不一致を集計する。
    全体完了を名乗る前に全担当結果を確認する。途中集約を行う場合は対象と残数を明示する。
 2. sourceを再確認して分類の矛盾・統合候補を解決し、判断不足には狭い追加調査を割り当てる。
    未調査のまま見送りへ移したり、既存のgroup延期を個別精査済みと扱ったりしない。
@@ -38,3 +39,12 @@
 ## 結果・引継ぎ
 
 未実施。全件照合、分類数、矛盾解消/未解決、依存、次batch/coreメモと優先理由を記入する。
+
+## 19からの確定引継ぎ（2026-10-06）
+
+固定対象は`legacy-effects-v1`（通常23単位＋特殊1単位）。
+各担当のJSON/要約のpathは[manifest](effect-audits/manifest.json)に固定され、
+statusは結果から導出する。全24単位は未調査で、19の照合成功を分類完了と扱わない。
+旧精査15/粗分類845件と移植済み12件は歴史fieldで、今回の分類へ自動変換しない。
+source内容の変化はvalidatorが拒否する。必要なら別versionへの再固定/結果再照合を設計する。
+判断不足が残る単位は対象key/不足情報/次作業を読み、追加調査へ回す。技術成立の認定ではない。

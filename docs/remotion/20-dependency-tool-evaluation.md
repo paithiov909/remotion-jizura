@@ -5,7 +5,8 @@
 ## 開始時に読むもの
 
 [共通計画](MAINTENANCE-PLAN.md)、[AGENTS](../../AGENTS.md)、[README](../../README.md)、
-[作業一覧](README.md)、[初期計画](PLAN.md)、[拡張実績](EXTENSION-PLAN.md)、19のschema/manifest。
+[作業一覧](README.md)、[初期計画](PLAN.md)、[拡張実績](EXTENSION-PLAN.md)、[19の確定手順/schema/manifest](effect-audits/README.md)。
+対象を選ぶ際も固定manifestのkey/source revisionを用い、共通manifestや21の結果を変更しない。
 [Graphifyの公式資料](https://github.com/Graphify-Labs/graphify)を実施時の版で確認する。
 コードのlocal AST解析と文書/mediaのsemantic処理を区別する。
 
