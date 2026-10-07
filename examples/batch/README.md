@@ -2,7 +2,7 @@
 
 `FirstEffectBatch.tsx` imports the mixed/slideLeft/shrink/jitter/brackets factories from the public package.
 Register `FirstEffectBatch` (640×360, 24fps, 60 frames) or open
-`/?batch&candidate=combined` with `npm run player:remotion -- --port=3108`.
+`/?batch&candidate=combined` with `npm run player -- --port=3108`.
 The catalog's five records also select this component. Studio registers
 `FirstEffectBatch` with literal candidate/amount/rotAmp default props.
 
@@ -13,10 +13,11 @@ item at its own center. The shrink-only example also uses breathe to expose the
 size/spacing interaction. The catalog's movie for shrink shows that combination.
 `amount` adjusts jitter displacement; `rotAmp` adjusts mixed item rotation.
 
-Prepare the fixed font in `artifacts/remotion/stage04/assets`, then run from repo root:
+The harness prepares the fixed font/OFL in `.cache/remotion/fonts` automatically.
+The first run (or a deleted cache) needs network access. Run from repo root:
 
 ```sh
-npm run check:remotion
+npm run check
 node tests/port-validation.mjs --case=mixed,slideLeft,shrink,jitter,brackets,batch --output=artifacts/remotion/stage13
 node tests/batch-consumer.mjs --all
 node tests/catalog-browser.mjs --all

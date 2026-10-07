@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 const targetIds = ['lyrics', 'image', 'scene'];
 const args = process.argv.slice(2);
 const caseArg = args.find(a=>a.startsWith('--case='));
@@ -17,7 +18,8 @@ const log=execFileSync(process.execPath,[path.join(import.meta.dirname,'consumer
 await writeFile(path.join(out,'legacy-consumer.log'),log);
 const legacy=JSON.parse(await readFile(path.join(repo,'artifacts/remotion/stage16/consumer/consumer-result.json'),'utf8')), {consumer}=legacy;
 await mkdir(path.join(consumer,'public'),{recursive:true});
-for (const file of ['NotoSansJP.ttf','OFL.txt']) await cp(path.join(repo,'artifacts/remotion/stage04/assets',file),path.join(consumer,'public',file));
+const assetsDir = await prepareComparisonAssets();
+for (const file of ['NotoSansJP.ttf','OFL.txt']) await cp(path.join(assetsDir, file),path.join(consumer,'public',file));
 // Only the caller example imports this dev dependency. The package uses its peers.
 execFileSync('npm',['install','--save-dev','--save-exact','@remotion/effects@4.0.532','--cache','/tmp/jizura-remotion-npm-cache','--prefer-offline','--fetch-retries=0','--fetch-timeout=15000','--no-audit','--no-fund'],{cwd:consumer,stdio:'pipe'});
 await cp(path.join(repo,'examples/image-effects/ImageEffects.tsx'),path.join(consumer,'ImageEffects.tsx'));

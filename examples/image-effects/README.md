@@ -11,8 +11,8 @@ Player. Remotion enables it for rendering. The browser harness uses
 HtmlInCanvas wrapper: nesting is rejected by the pinned Remotion4.0.532.
 
 ```sh
-npm run studio:remotion -- --port=3110 --no-open --public-dir=artifacts/remotion/stage04/assets
-npm run player:remotion -- --port=3108
+npm run studio -- --port=3110 --no-open
+npm run player -- --port=3108
 ```
 
 Choose `ImageEffects` in Studio, or open `http://localhost:3108/?image-effects`.
@@ -45,7 +45,7 @@ Player inputs,
 Studio source and saved JSON are not automatically synchronized.
 
 ```sh
-npm run check:remotion
+npm run check
 node tests/image-effects-browser.mjs --all
 # While Studio is running:
 node tests/image-effects-studio.mjs --all

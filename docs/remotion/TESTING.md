@@ -1,7 +1,7 @@
 # 通常回帰と対象指定の技術検証
 
 全commandsはrepo rootで実行する。
-`npm run check`と互換`check:remotion`は同じ通常契約。新しいeffectの網羅的描画をCIへ追加しない。
+`npm run check`は通常契約を検査する。新しいeffectの網羅的描画をCIへ追加しない。
 
 | 入口 | 対象・依存 | 実行量と意味 |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Node固有テストでもhelper/旧core・packをimport/registerする固定コ�
 単独caseでも行うため固定コストが残る。実際の実行caseはconsoleとresult.selection.caseIdsへ保存する。
 
 `--stills-only`は動画だけを省略し、`parallel:true`のcaseは従来のconcurrency1/2比較を保つ。
-16GB hostではChrome/build/renderを重ねず、動画concurrency1、stillは逐次。
+16GB hostではChrome/build/renderを重ねず、stillは逐次。
 並列比較が不要なfocused確認はpop/slideLeft/image-glitchなどparallelでないcaseを指定する。
 固定font/hash/backend/取得経路/許容差は[PORTING](PORTING.md)を読む。baseline更新は行わない。
 新runは`result.json`と`handoff.json`を生成し、技術結果、agent目視、掲載、後日feedbackを分離する。
@@ -83,7 +83,8 @@ customはbaseline/edited各11PNG、nativeはlyrics5PNG/image1PNG/scene1PNGを既
 厳密照合するためstage09/custom-result.jsonまたはstage10/image-effects-result.jsonが必要。
 batchは各5PNGを同環境のfresh local exportと照合し、各60frame動画をconcurrency1でdecodeする。
 個別consumerは内部で`consumer-validation.mjs --prepare-render`を呼び、renderer依存を含む
-実tarball環境を準備するが、stage07描画は実行しない。固定font/OFLはその後publicへコピーする。
+実tarball環境を準備するが、stage07描画は実行しない。固定font/OFLはhash検証付きhelperで`.cache/remotion/fonts/`へ準備してpublicへコピーする。cache不足時のみネットワーク接続が必要。
+`artifacts/`内の既存比較report/画像を削除した場合は、そのworkspace描画harnessを再実行する。
 境界result/packはignored `artifacts/remotion/stage16/consumer/`、インストールは`/tmp/`。
 既存個別consumerの証拠出力はstage09/10/13、同名resultは直近実行の選択対象だけを記録する。
 

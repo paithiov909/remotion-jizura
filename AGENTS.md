@@ -6,4 +6,4 @@
 
 ## Notes
 
-On the current 16 GB host, keep Remotion render concurrency low and explicit; avoid overlapping heavy Chrome, rendering and build checks to prevent memory pressure.
+On the current 16 GB host, keep Remotion render concurrency explicit; avoid overlapping heavy Chrome, rendering and build checks to prevent memory pressure.

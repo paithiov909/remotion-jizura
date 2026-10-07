@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 // Opt-in issue reproduction. Differences are evidence, never a passing tolerance.
 import assert from 'node:assert/strict';
 import {build} from 'vite';
@@ -18,7 +19,7 @@ const frames = option('frames', '36,180,224,240').split(',').map(Number);
 assert.ok(['original', 'revised'].includes(candidate)); assert.ok(['1080', 'portrait'].includes(size));
 assert.ok(frames.length && frames.every(f => Number.isSafeInteger(f) && f >= 0 && f < 288));
 const [id, width, height] = size === '1080' ? ['Diagnostic1080', 1920, 1080] : ['DiagnosticPortrait', 360, 640];
-const repo = path.resolve(import.meta.dirname, '..'), publicDir = path.join(repo, 'artifacts/remotion/stage04/assets');
+const repo = path.resolve(import.meta.dirname, '..'), publicDir = await prepareComparisonAssets();
 const parent = path.join(repo, 'artifacts/remotion/stage15/diagnostics'); await mkdir(parent, {recursive: true});
 const out = await mkdtemp(path.join(parent, 'run-')); console.log(`Diagnostic evidence: ${out}`);
 const font = await readFile(path.join(publicDir, 'NotoSansJP.ttf'));

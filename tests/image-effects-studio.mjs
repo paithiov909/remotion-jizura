@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 import {explicitSuite} from './explicit-suite.mjs';
 explicitSuite('image-effects-studio.mjs');
 // Real Studio schema/save backend, source persistence, full reload and PNG export.
@@ -12,6 +13,7 @@ import {parse} from '@babel/parser';
 import {sliceGlitch} from '../dist/index.js';
 import path from 'node:path';
 const repo = path.resolve(import.meta.dirname,'..'), out = path.join(repo,'artifacts/remotion/stage10');
+const publicDir = await prepareComparisonAssets();
 const fileName = path.join(repo,'examples/image-effects/ImageEffects.tsx');
 const original = await readFile(fileName,'utf8'), ast = parse(original,{sourceType:'module',plugins:['typescript','jsx']});
 const targets = [];
@@ -60,7 +62,7 @@ try {
     const png=await page.evaluate(()=>document.querySelector('canvas')?.toDataURL()); assert.ok(png);
     const file=path.join(out,`studio-${records.length}-24.png`);await writeFile(file,Buffer.from(png.split(',')[1],'base64'));
     const bytes=rgba(file);
-    const serveUrl=await bundle({entryPoint:path.join(repo,'examples/studio-entry.tsx'),outDir:path.join(out,`studio-bundle-${records.length}`),publicDir:path.join(repo,'artifacts/remotion/stage04/assets')});
+    const serveUrl=await bundle({entryPoint:path.join(repo,'examples/studio-entry.tsx'),outDir:path.join(out,`studio-bundle-${records.length}`),publicDir});
     const inputProps={target:'lyrics',mode:'combined'},composition=await selectComposition({serveUrl,id:'ImageEffects',browserExecutable,chromiumOptions,inputProps});
     const exported=path.join(out,`studio-export-${records.length}-24.png`);
     await renderStill({serveUrl,composition,browserExecutable,chromiumOptions,inputProps,frame:24,output:exported,imageFormat:'png',logLevel:'error'});

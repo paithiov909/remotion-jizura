@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 // Case-driven development harness. Never writes accepted baselines.
 import assert from 'node:assert/strict';
 import {build} from 'vite';
@@ -51,7 +52,7 @@ console.log(`Selected drawing cases (${selected.length}): ${selected.map(c=>c.id
 if (flags.plan) process.exit(0);
 if (flags.inject && !['pixels', 'parameter', 'empty', 'stale-props'].includes(flags.inject)) throw new Error('Unknown injection');
 const repo = path.resolve(import.meta.dirname, '..'), parent = flags.output ? path.resolve(flags.output) : path.join(repo, 'artifacts/remotion/stage12');
-const publicDir = path.join(repo, 'artifacts/remotion/stage04/assets');
+const publicDir = await prepareComparisonAssets();
 const font = await readFile(path.join(publicDir, 'NotoSansJP.ttf'));
 const browserExecutable = process.env.JIZURA_BROWSER ?? '/usr/bin/google-chrome';
 const backends = {text: {gl: null}, image: {gl: 'swangle'}};

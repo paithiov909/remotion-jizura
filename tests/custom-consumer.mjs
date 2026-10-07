@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 const targetIds = ['baseline', 'edited'];
 const args = process.argv.slice(2);
 const caseArg = args.find(a=>a.startsWith('--case='));
@@ -19,7 +20,8 @@ await writeFile(path.join(out, 'legacy-consumer.log'), log);
 const legacy = JSON.parse(await readFile(path.join(repo, 'artifacts/remotion/stage16/consumer/consumer-result.json'), 'utf8'));
 const {consumer} = legacy;
 await mkdir(path.join(consumer,'public'),{recursive:true});
-for (const file of ['NotoSansJP.ttf','OFL.txt']) await cp(path.join(repo,'artifacts/remotion/stage04/assets',file),path.join(consumer,'public',file));
+const assetsDir = await prepareComparisonAssets();
+for (const file of ['NotoSansJP.ttf','OFL.txt']) await cp(path.join(assetsDir, file),path.join(consumer,'public',file));
 for (const file of ['effects.tsx', 'CustomEffects.tsx']) await cp(path.join(repo, 'examples/custom', file), path.join(consumer, file));
 await cp(path.join(repo, 'tests/custom-types.tsx'), path.join(consumer, 'custom-types.tsx'));
 await writeFile(path.join(consumer, 'custom-entry.tsx'), `import {Composition,registerRoot} from 'remotion';

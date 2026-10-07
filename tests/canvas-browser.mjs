@@ -1,4 +1,5 @@
-// Run from the repository root after building the package. Fonts stay in dist.
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
+// Run from the repository root after building the package. Inputs use a regenerable cache.
 import {build} from 'vite';
 import {openBrowser} from '@remotion/renderer';
 import {createServer} from 'node:http';
@@ -8,7 +9,7 @@ import {createHash} from 'node:crypto';
 const repo = path.resolve(import.meta.dirname, '..');
 const out = path.join(repo, 'artifacts/remotion/stage04');
 await mkdir(out, {recursive: true});
-const fontPath = path.join(out, 'assets/NotoSansJP.ttf');
+const fontPath = path.join(await prepareComparisonAssets(), 'NotoSansJP.ttf');
 const fontData = await readFile(fontPath);
 await build({configFile: false, root: repo, publicDir: false, logLevel: 'warn', define: {'process.env.NODE_ENV': '"development"'}, build: {
   outDir: path.join(out, 'browser'), emptyOutDir: true, target: 'chrome88',

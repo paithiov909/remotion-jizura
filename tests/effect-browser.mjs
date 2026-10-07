@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 import {explicitSuite} from './explicit-suite.mjs';
 explicitSuite('effect-browser.mjs');
 // Fixed-font, same-browser source comparisons plus actual Remotion exports.
@@ -13,7 +14,7 @@ import path from 'node:path';
 import {prepareScene} from '../dist/core/scene-plan.js';
 import {effectCases} from './effect-cases.js';
 const repo = path.resolve(import.meta.dirname, '..'), out = path.join(repo, 'artifacts/remotion/stage06');
-const publicDir = path.join(repo, 'artifacts/remotion/stage04/assets'), fontData = await readFile(path.join(publicDir, 'NotoSansJP.ttf'));
+const publicDir = await prepareComparisonAssets(), fontData = await readFile(path.join(publicDir, 'NotoSansJP.ttf'));
 const browserExecutable = process.env.JIZURA_BROWSER ?? '/usr/bin/google-chrome';
 await mkdir(out, {recursive: true});
 await build({configFile: false, root: repo, publicDir: false, logLevel: 'warn', define: {'process.env.NODE_ENV': '"development"'}, build: {outDir: path.join(out, 'browser'), emptyOutDir: true, target: 'chrome88', lib: {entry: path.join(repo, 'tests/effect-entry.jsx'), formats: ['iife'], name: 'EffectTest', fileName: () => 'test.js'}}});

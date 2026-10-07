@@ -3,7 +3,7 @@
 From the repository root, run the existing Player server:
 
 ```sh
-npm run player:remotion -- --host 127.0.0.1 --port 3108
+npm run player -- --host 127.0.0.1 --port 3108
 ```
 
 Open `http://localhost:3108/?catalog`. The list contains twelve built-in text/decor
@@ -73,7 +73,7 @@ Static production builds do not bundle these ignored movies.
 Focused catalog checks:
 
 ```sh
-npm run check:remotion
+npm run check
 node tests/catalog-browser.mjs --case=layout/center,hold/example.glyphWave,image/io.jizura.sliceGlitch,image/dev.remotion.effects.blur,layout/mixed
 # Preserved full preview suite, opt-in only:
 node tests/catalog-browser.mjs --all

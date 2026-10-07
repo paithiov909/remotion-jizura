@@ -24,7 +24,7 @@ Prepare Noto Sans JP and OFL as described in the [package README](../../docs/rem
 From the repository root:
 
 ```sh
-npm run studio:remotion -- --port=3109 --no-open --public-dir=artifacts/remotion/stage04/assets
+npm run studio -- --port=3109 --no-open
 ```
 
 Select `CustomEffects`. Change `amplitude` from 12 to 32, compare frame24,
@@ -32,7 +32,7 @@ then frame84/112 of the reference, and restore 12. `amplitude` is an example pro
 not a Scene prop. The Studio registration uses literal default props.
 
 ```sh
-npm run check:remotion
+npm run check
 node tests/custom-browser.mjs --all
 node tests/custom-consumer.mjs --all
 ```

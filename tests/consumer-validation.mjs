@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 // Install an actual tarball in a directory outside the repository. No workspace
 // symlinks, tsconfig paths or repository node_modules are used by this consumer.
 import assert from 'node:assert/strict';
@@ -105,7 +106,8 @@ const boundary = {consumer, tarball: path.join(packDir, pack.filename), files, f
 await writeFile(path.join(out, 'consumer-result.json'), JSON.stringify(boundary, null, 2));
 if (!renderFrames.length) {console.log(JSON.stringify({consumer,fileCount:files.length,importsChecked,typecheck:true,deepImportsRejected:true,frames:0,elapsedSeconds:boundary.elapsedSeconds})); process.exit(0);}
 const publicDir = path.join(consumer, 'public'); await mkdir(publicDir);
-for (const file of ['NotoSansJP.ttf', 'OFL.txt']) await cp(path.join(repo, 'artifacts/remotion/stage04/assets', file), path.join(publicDir, file));
+const assetsDir = await prepareComparisonAssets();
+for (const file of ['NotoSansJP.ttf', 'OFL.txt']) await cp(path.join(assetsDir, file), path.join(publicDir, file));
 await writeFile(path.join(consumer, 'render.mjs'), `import {writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';

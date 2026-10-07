@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 import {explicitSuite} from './explicit-suite.mjs';
 explicitSuite('custom-browser.mjs');
 // Stage09: public custom effects through two real Players and real Remotion PNGs.
@@ -11,7 +12,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 const repo = path.resolve(import.meta.dirname, '..'), out = path.join(repo, 'artifacts/remotion/stage09');
-const publicDir = path.join(repo, 'artifacts/remotion/stage04/assets');
+const publicDir = await prepareComparisonAssets();
 const font = await readFile(path.join(publicDir, 'NotoSansJP.ttf'));
 const browserExecutable = process.env.JIZURA_BROWSER ?? '/usr/bin/google-chrome';
 await mkdir(out, {recursive: true});

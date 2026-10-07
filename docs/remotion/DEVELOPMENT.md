@@ -26,11 +26,11 @@ npm run check:consumer
 | spike:build / spike:test | 保全したspikeのbuild/VM/muxer/AE mock。実Adobeではない |
 
 通常11ファイルと対象指定の個別式/描画/consumerの選択は[TESTING](TESTING.md)。
-`*:remotion`は互換aliasであり、新しい手順はrootの短いcommand名を使う。
 旧アプリは`legacy/jizura/`にありroot依存を共有する。npm workspaceでも別install先でもない。
 
-root `dist/`はpackage buildだけ。font、HTML/bundle、PNG/movie、reports/cache、ZIP/tarballは
+root `dist/`はpackage buildだけ。HTML/bundle、PNG/movie、reports、ZIP/tarballは
 ignored `artifacts/remotion/`（旧アプリ生成物はlegacy dist）へ置く。
+比較font/OFLは入力用のignored `.cache/remotion/fonts/`へ分離する。
 実行コード/公開型はretained legacyやexamples/testsをimportしない。
 
 ## Local tarball
@@ -51,23 +51,26 @@ GitHub sourceはprivate。Pages公開・npm公開は、それぞれ指定され�
 ## 比較フォントとpreview
 
 固定比較fontはNoto Sans JP可変TTF、weight700/normal（StaticOverrideは400）。
-ファイルとOFLは次の固定revisionから取得する：
+開発用helperが固定revision `295d98a7a0c17c68f1341eaeea354e7960ea70d3`からfontとOFLを取得し、
+両方のSHA256を検証する：
 
 ```sh
-mkdir -p artifacts/remotion/stage04/assets
-curl -fL 'https://raw.githubusercontent.com/google/fonts/295d98a7a0c17c68f1341eaeea354e7960ea70d3/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf' -o artifacts/remotion/stage04/assets/NotoSansJP.ttf
-curl -fL 'https://raw.githubusercontent.com/google/fonts/295d98a7a0c17c68f1341eaeea354e7960ea70d3/ofl/notosansjp/OFL.txt' -o artifacts/remotion/stage04/assets/OFL.txt
-sha256sum artifacts/remotion/stage04/assets/NotoSansJP.ttf
+npm run prepare:assets
 ```
 
 期待SHA256：`c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`。
 再配布時はOFLを保持する。packageはこのfontを同梱/自動取得しない。
+Player、Studio、fontを使う描画harnessは起動時に同じhelperを呼ぶ。
+`artifacts/`を削除してもfont入力には影響しない。`.cache/`も削除可能で、
+次の起動時に再取得する（初回/削除後はネットワーク接続が必要）。
+cacheがあればオフラインで再利用でき、hash不一致はエラーとして停止する。
+通常check/描画0枚のconsumerと無指定/一覧/`--plan`では取得しない。
 採取環境、GL/swangle/取得経路、許容条件は[PORTING](PORTING.md)を使う。
 
 ```sh
 npm run player -- --host 127.0.0.1 --port 3108
 # 別terminalでStudioを必要とするとき：
-npm run studio -- --port=3107 --public-dir=artifacts/remotion/stage04/assets
+npm run studio -- --port=3107
 ```
 
 Playerは`http://localhost:3108/`、catalogは`/?catalog`。
@@ -79,18 +82,20 @@ ReviewWorkbenchは[固定描画fixture](../../examples/review/README.md)。
 
 Studio/still/render commandsは先にbuildする。CLIが必要とするbrowser/runtime librariesを用意する。
 local Chrome指定を省くとRemotionがHeadless Shellを取得する場合がある。
-空Sceneだけはfont不要。文字例は上のpublic directoryとstaticFile名を一致させる。
+空Sceneだけはfont不要。Remotion CLIを直接使う文字例は`npm run prepare:assets`を実行し、
+上のpublic directoryとstaticFile名を一致させる。
 E_FONTでは[入力・解決URLと修復手順](REFERENCE-ERRORS.md)を確認する。
 
 ## 選択した書き出しと検証
 
-16GB hostではChrome/build/renderを重ねず、動画concurrency1、stillは逐次実行する。
+16GB hostではChrome/build/renderを重ねない。stillは逐次実行する。
 例のframe80を必要とする場合：
 
 ```sh
 npm run build
-npm exec -- remotion still examples/index.tsx LyricsDemo artifacts/remotion/stage07/example.png --frame=80 --public-dir=artifacts/remotion/stage04/assets --browser-executable=/usr/bin/google-chrome
-npm exec -- remotion render examples/index.tsx LyricsDemo artifacts/remotion/stage07/example.mp4 --concurrency=1 --public-dir=artifacts/remotion/stage04/assets --browser-executable=/usr/bin/google-chrome
+npm run prepare:assets
+npm exec -- remotion still examples/index.tsx LyricsDemo artifacts/remotion/stage07/example.png --frame=80 --public-dir=.cache/remotion/fonts --browser-executable=/usr/bin/google-chrome
+npm exec -- remotion render examples/index.tsx LyricsDemo artifacts/remotion/stage07/example.mp4 --public-dir=.cache/remotion/fonts --browser-executable=/usr/bin/google-chrome
 ```
 
 `npm run still`/`render`はEmptySceneをartifacts/remotion/still.png、empty.mp4へ出力する。
@@ -113,6 +118,12 @@ Remotion render/Studio/Player、consumer、人間の採用判断を別の証拠�
 MP4の圧縮差をPNG一致と混同しない。旧fixture/baselineを成功のために更新しない。
 
 ## 作業記録と生成物
+
+`artifacts/`は再生成可能な作業出力で、テストの恒久的な入力置場にはしない。
+bundle、preview、Player build、decode途中のframesは確認後に削除できる。
+比較元として指定したrunの画像/入力/結果、catalogの参照動画、未解決問題の観測画像は、
+必要な確認が終わるまで保持する。古い生成reportを使う任意consumer/Studio比較では、
+削除後に対応するworkspace描画を再実行してから比較する（[TESTING](TESTING.md)）。
 
 タスクの範囲・状態・引き継ぎは[GitHub Issues](https://github.com/paithiov909/remotion-jizura/issues)を使う。
 実行command、観測結果、証拠の範囲、残るリスクはIssueコメントまたはPR本文へ残す。

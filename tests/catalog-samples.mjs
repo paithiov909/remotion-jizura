@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 // Fixed drawing/media only. Replaces the retired stage08 editing UI checks.
 import assert from 'node:assert/strict';
 import {bundle} from '@remotion/bundler';
@@ -13,7 +14,7 @@ if (args.some(a => a !== '--stills-only' && !a.startsWith('--candidate='))) thro
 const selected = args.find(a => a.startsWith('--candidate='))?.slice(12).split(',') ?? names;
 assert.ok(selected.length && selected.every(n => names.includes(n)), 'Unknown fixed drawing candidate');
 const repo = path.resolve(import.meta.dirname, '..'), out = path.join(repo, 'artifacts/remotion/stage08');
-const publicDir = path.join(repo, 'artifacts/remotion/stage04/assets');
+const publicDir = await prepareComparisonAssets();
 const browserExecutable = process.env.JIZURA_BROWSER ?? '/usr/bin/google-chrome';
 const fontSHA256 = createHash('sha256').update(await readFile(path.join(publicDir, 'NotoSansJP.ttf'))).digest('hex');
 assert.equal(fontSHA256, 'c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f');

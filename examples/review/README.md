@@ -18,7 +18,7 @@ are required; `JIZURA_BROWSER` overrides `/usr/bin/google-chrome`.
 ```sh
 npm run build
 node tests/catalog-samples.mjs --candidate=center --stills-only
-# Generate the fixed drawings' nine catalog movies at concurrency1:
+# Generate the fixed drawings' nine catalog movies:
 node tests/catalog-samples.mjs
 node tests/catalog-browser.mjs --all
 ```

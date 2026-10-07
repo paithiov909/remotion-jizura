@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 // Fixed-font development verification. Run from the root after package build.
 import assert from 'node:assert/strict';
 import {build} from 'vite';
@@ -11,7 +12,7 @@ import path from 'node:path';
 
 const repo = path.resolve(import.meta.dirname, '..');
 const out = path.join(repo, 'artifacts/remotion/stage05');
-const publicDir = path.join(repo, 'artifacts/remotion/stage04/assets');
+const publicDir = await prepareComparisonAssets();
 const fontData = await readFile(path.join(publicDir, 'NotoSansJP.ttf'));
 const browserExecutable = process.env.JIZURA_BROWSER ?? '/usr/bin/google-chrome';
 await mkdir(out, {recursive: true});

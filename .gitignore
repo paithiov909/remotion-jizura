@@ -1,6 +1,7 @@
 # Package-only build output and development/render evidence.
 /dist/
 /artifacts/
+/.cache/
 node_modules/
 __pycache__/
 *.pyc

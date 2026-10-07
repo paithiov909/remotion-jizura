@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 import assert from 'node:assert/strict';
 import {build} from 'vite';
 import {openBrowser} from '@remotion/renderer';
@@ -17,7 +18,7 @@ if (args.length !== 1 || (args[0] !== '--all' && !args[0].startsWith('--case='))
 const keys = args[0] === '--all' ? null : [...new Set(args[0].slice(7).split(','))];
 if (keys?.some(k=>!k)) throw new Error('Empty catalog case');
 await mkdir(out,{recursive:true});
-const font=await readFile(path.join(repo,'artifacts/remotion/stage04/assets/NotoSansJP.ttf'));
+const font=await readFile(path.join(await prepareComparisonAssets(), 'NotoSansJP.ttf'));
 await build({configFile:false,root:repo,publicDir:false,logLevel:'warn',define:{'process.env.NODE_ENV':'"development"'},
  build:{outDir:path.join(out,'preview'),emptyOutDir:true,lib:{entry:path.join(import.meta.dirname,'catalog-entry.jsx'),formats:['iife'],name:'CatalogTest',fileName:()=> 'test.js'}}});
 const source=await readFile(path.join(out,'preview/test.js'));

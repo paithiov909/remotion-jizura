@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 import {explicitSuite} from './explicit-suite.mjs';
 explicitSuite('image-effects-browser.mjs');
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 const repo = path.resolve(import.meta.dirname, '..'), out = path.join(repo, 'artifacts/remotion/stage10');
-const publicDir = path.join(repo, 'artifacts/remotion/stage04/assets');
+const publicDir = await prepareComparisonAssets();
 const font = await readFile(path.join(publicDir, 'NotoSansJP.ttf'));
 const browserExecutable = process.env.JIZURA_BROWSER ?? '/usr/bin/google-chrome';
 const chromiumOptions = {gl: 'swangle'};

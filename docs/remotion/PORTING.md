@@ -8,13 +8,14 @@
 
 repo root、Node26.10.0、root lockfileの依存、local Chrome、ffmpeg/ffprobeが必要。
 package READMEの[固定font取得](DEVELOPMENT.md#比較フォントとpreview)で
-`artifacts/remotion/stage04/assets/NotoSansJP.ttf`とOFLを用意する。
+`npm run prepare:assets`で`.cache/remotion/fonts/NotoSansJP.ttf`とOFLを準備できる。
+描画harnessも起動時に不足分を取得し、両方のhashを検証する。
 font SHA256は`c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`。
 異なるfontを同じ回帰条件へ黙って代入しない。`JIZURA_BROWSER`でChromeの絶対pathを指定できる。
 serverはharnessが起動・停止し、既存Studio/Playerを必要としない。
 
 ```sh
-npm run check:remotion
+npm run check
 node tests/port-validation.mjs --list
 node tests/port-validation.mjs --case=pop,slideLeft,image-glitch --stills-only
 node tests/port-validation.mjs --case=combined,custom,image-combined
@@ -28,8 +29,9 @@ node tests/port-validation.mjs --case=center,custom,image-combined --stills-only
 `--stills-only`は動画取得だけを省略し、代表PNG・seek/remount・negative gate・指定caseの
 並列比較は実行する。`--output=artifacts/remotion/stage13`は保存先parentだけを変え、run directoryを毎回新規作成する。
 全case全parameter全frameの総当たりではない。
-Chrome/build/render checksを重ねず、この16GB hostでは通常concurrency1、combinedの
-PNG比較だけconcurrency1/2を順次実行する。文字はGL既定（gl:null）、画像fxはswangle。
+Chrome/build/render checksは重ねない。
+描画harnessは`parallel:true`のcaseでconcurrency1/2のPNG比較を順次実行する。
+文字はGL既定（gl:null）、画像fxはswangle。
 種類が変わるとbrowserを閉じて次を開き、同時に所有するbrowserは1つ。条件はcase別にも保存する。
 
 ## 追加する順序とsource

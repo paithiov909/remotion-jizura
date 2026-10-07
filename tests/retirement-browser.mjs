@@ -1,3 +1,4 @@
+import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 // Focused task15 checks against the real Vite routes and Studio registration.
 import assert from 'node:assert/strict';
 import {createServer as createViteServer} from 'vite';
@@ -45,7 +46,7 @@ try {
     routes.push({query, allReady: state.allReady, effects: state.effects, selected: state.selected, file});
   }
   assert.deepEqual(errors, []);
-  const serveUrl = await bundle({entryPoint: path.join(repo, 'examples/studio-entry.tsx'), outDir: path.join(out, 'bundle'), publicDir: path.join(repo, 'artifacts/remotion/stage04/assets')});
+  const serveUrl = await bundle({entryPoint: path.join(repo, 'examples/studio-entry.tsx'), outDir: path.join(out, 'bundle'), publicDir: await prepareComparisonAssets()});
   const compositions = await getCompositions(serveUrl, {browserExecutable, chromiumOptions, puppeteerInstance: browser, logLevel: 'error'});
   const ids = compositions.map(c => c.id);
   assert.ok(!ids.some(id => id.startsWith('ReviewLoop') || id.startsWith('Diagnostic')));
