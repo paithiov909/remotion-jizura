@@ -19,25 +19,25 @@ PNG・短いMP4書き出しを確認しました。段階03でparser・時間配
 短い書き出しを検証しました。段階06で7effectを移植し、参照283frameの画素差0と
 実RemotionのPNG・動画、非連続seek・cache再生成を確認しました。
 段階07でPartA/PartBの120frame例、Player、tarballの外部利用まで検証し、初期7段階を完了しました。
-[利用手順](../../README.md)と[検証結果・制約](../../docs/remotion/VALIDATION.md)を参照してください。
+[利用手順](../../README.md)と[検証結果・制約](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/VALIDATION.md)を参照してください。
 
 次は、AIが組んだコードを人間が見て直す制作フローに向け、表現の拡充・選択・レビュー体験を整えます。
-[拡張計画](../../docs/remotion/EXTENSION-PLAN.md)に08〜14の7タスクを用意しました。
-[08：既存7effectの最小レビュー環境](../../docs/remotion/08-review-workbench.md)を実装し、
+[拡張計画](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/EXTENSION-PLAN.md)に08〜14の7タスクを用意しました。
+[08：既存7effectの最小レビュー環境](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/08-review-workbench.md)を実装し、
 比較9案・局所変更と復元・保存入力からのPNG/短い動画・Studio保存を検証しました。
-[09：独自effect・構成確認API](../../docs/remotion/09-custom-effects.md)では、利用側のlayout/motion/decor定義、
+[09：独自effect・構成確認API](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/09-custom-effects.md)では、利用側のlayout/motion/decor定義、
 解決済み構成取得、実Player・22 PNG・外部tarball利用を検証しました。
-[10：Remotion標準effects接続の試作](../../docs/remotion/10-remotion-effects.md)では、HtmlInCanvasで
+[10：Remotion標準effects接続の試作](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/10-remotion-effects.md)では、HtmlInCanvasで
 標準blurと独自sliceをJIZURAへ接続し、独立画像・実Player/Studio/PNG/動画・外部tarballを検証しました。
-[11：選択カタログ・移植候補の整理](../../docs/remotion/11-effect-catalog.md)では、12件の検索・実Player一覧、
+[11：選択カタログ・移植候補の整理](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/11-effect-catalog.md)では、12件の検索・実Player一覧、
 旧860部品の登録照合・分類と最初の移植5件を確定し、公開検索APIの外部tarball利用を確認しました。
-[12：共通の移植・検証手順](../../docs/remotion/12-port-validation.md)では、理由付き23case、
+[12：共通の移植・検証手順](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/12-port-validation.md)では、理由付き23case、
 実PNG/短い動画・並列比較・失敗診断と[追加手順](../../docs/remotion/PORTING.md)を整備しました。
-[13：最初の小さな移植群](../../docs/remotion/13-first-effect-batch.md)では、mixed/slideLeft/shrink/jitter/bracketsを
+[13：最初の小さな移植群](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/13-first-effect-batch.md)では、mixed/slideLeft/shrink/jitter/bracketsを
 明示指定専用で追加し、21case149PNG・動画・外部tarball・17件catalogと既存回帰を検証しました。
-[14：AI生成コードからのレビュー体験](../../docs/remotion/14-review-loop.md)では、4Cut・12秒の統合例、
+[14：AI生成コードからのレビュー体験](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/14-review-loop.md)では、4Cut・12秒の統合例、
 3局所修正・比較・保存/復元、100PNG一致・実Studio保存・2動画・font/性能実測を確認しました。
-08〜14の実装・技術検証は完了。[統合例の手順](../../examples/review-loop/README.md)を入口に、
+08〜14の実装・技術検証は完了。[統合例の手順](https://github.com/paithiov909/remotion-jizura/blob/1d8f83674a4bbb67c255f29603ce08f97663fa81/examples/review-loop/README.md)を入口に、
 次は動画のユーザーレビューと1080pの文字端差/画像処理性能を切り分け、次の群・UXを別途選びます。
 旧版の完全互換は目標にせず、LRC・音声解析・拍スナップは利用側のワークフローで扱います。
 AE/CEP連携は対象外。大きなプロジェクト構造・導入・配布の決定は後段に置きます。
@@ -60,9 +60,9 @@ AE/CEP連携は対象外。大きなプロジェクト構造・導入・配布�
 ## 作業資料
 
 - [現在の目的と参照マップ](../../docs/remotion/README.md)
-- [初期開発の共通計画](../../docs/remotion/PLAN.md)・[段階01：API仕様](../../docs/remotion/01-api-contract.md)
-- [表現拡充・レビュー体験の計画と08〜14](../../docs/remotion/EXTENSION-PLAN.md)
-- [今回の整理と検証記録](../../docs/remotion/CLEANUP.md)
+- [初期開発の共通計画](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/PLAN.md)・[段階01：API仕様](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/01-api-contract.md)
+- [表現拡充・レビュー体験の計画と08〜14](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/EXTENSION-PLAN.md)
+- [今回の整理と検証記録](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/CLEANUP.md)
 - [このブランチの作業指示](../../AGENTS.md)
 - [以前のv1.x移行計画・タスク結果](docs/v1x/README.md)
 - [旧JIZURAの利用ガイド](docs/legacy/README.md)・[変更履歴](docs/legacy/CHANGELOG.md)

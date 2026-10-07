@@ -27,6 +27,11 @@ caller3定義と標準blurはローカル例が第二引数へ供給するもの
 | parameters | key別CatalogParameter。下記の型/既定/用途/範囲を説明する |
 | provenance | description=source、sources/evidenceは実装元・技術記録。workspace資料をtarballへ同梱する契約ではない |
 
+`provenance.evidence`には過去の技術記録を示すrepository相対パスも含まれる。
+削除済みの履歴文書は[履歴資料一覧](https://github.com/paithiov909/remotion-jizura/issues/36)のpermalink、
+または[保存コミットの文書](https://github.com/paithiov909/remotion-jizura/tree/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion)で同じパスを辿って参照する。
+これらは保存時点の証拠で、現在のAPI・実行手順には現行referenceを使う。
+
 parameterはnumber/boolean/enumのscalar情報。必須description/usage/default、任意unit/required。
 numberはmin/max/bounds必須、integer/exclusiveMax任意。enumはvaluesを持つ。
 usage=effectiveは描画に有効、ignoredは共有bagで受理するだけ。

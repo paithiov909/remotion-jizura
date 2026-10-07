@@ -1,6 +1,6 @@
 # JIZURA v1.x migration plan
 
-> Historical plan on the `remotion` branch (2026-10-02). The user changed this branch to an independent Remotion canvas package. Tasks 01–07 and their recorded evidence remain references; tasks 08–13 are not the current roadmap. See [the current work entry](../../../../docs/remotion/README.md) and [cleanup record](../../../../docs/remotion/CLEANUP.md).
+> Historical plan on the `remotion` branch (2026-10-02). The user changed this branch to an independent Remotion canvas package. Tasks 01–07 and their recorded evidence remain references; tasks 08–13 are not the current roadmap. See [the current work entry](../../../../docs/remotion/README.md) and [cleanup record](https://github.com/paithiov909/remotion-jizura/blob/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion/CLEANUP.md).
 
 Status: plan and task handoff notes. Creating this document does not execute the migration tasks.
 
