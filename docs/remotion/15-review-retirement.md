@@ -57,7 +57,7 @@ core機能の削除、inspection廃止、新レビューUI、サイト化、1080
 | `ReviewWorkbench.tsx` / `inputs.tsx`、同名Studio Composition | 操作機能のない固定描画として保持。CatalogPreviewとfresh referenceが7入力を使用、全9入力は固定技術fixtureとして保持。Studioの通常描画候補も残す |
 | `tests/review-entry.jsx` / `review-browser.mjs` / `review-studio.mjs`、`tests/loop-entry.jsx` / `loop-validation.mjs` / `loop-studio.mjs` | 操作・保存・転記・source復元専用の検証を撤去。過去command/result/未確認statusは08〜14とmigration資料で履歴として保全 |
 | 14の描画・scalar入力・caller再構築 | `tests/diagnostics/Stage14Diagnostic.tsx` / `stage14-inputs.tsx`へ最小再現を移動。original/revisedは過去propsと構造完全一致。通常Studio/Playerへの再登録なし |
-| 14の1080p/縦長環境・source hash・frame差・性能・font試験 | 小さな`tests/diagnostics/stage14-evidence.json`と[RENDERING-ISSUES](RENDERING-ISSUES.md)へ保全。大きいPNG/動画/bundleと旧resultはignored stage14へ残す |
+| 14の1080p/縦長環境・source hash・frame差・性能・font試験 | 小さな`tests/diagnostics/stage14-evidence.json`と[RENDERING-ISSUES](https://github.com/paithiov909/remotion-jizura/issues/11)へ保全。大きいPNG/動画/bundleと旧resultはignored stage14へ残す |
 | `custom` / `image-effects` / `batch` | caller factory/inspection、native画像境界とtarget選択、明示5effectの通常利用例に必要なので保持。レビュー依頼・保存往復UIへの依存なし |
 | CatalogPreview / CatalogPlayer / getEffectCatalog / searchEffects | 17描画先を保持。旧7件の実リンクを`?catalog&effect=group%2Fid`へ変更し、initialEffectで対象を選択。公開metadataの`visual.route='review'`は既存描画種別として保持し、ブラウザrouteへ直結させない。公開契約/用途タグ整理は17へ残す |
 | inspection / caller effects / HtmlInCanvas接続 | 公開export変更なし。`ReviewWorkbench.onInspect`も描画用callbackとして保持 |

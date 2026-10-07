@@ -117,11 +117,11 @@ environment/17metadata/query/選択links/5preview/4videoを保存し、PNGとUI 
 全17preview画素比較/全effect/source端点比較/Remotion export/新動画render/Studio操作/
 consumer描画は再実行していない。今回の実描画は選択5件のPlayerで、既存動画は提供byteのみを確認した。
 大量の個別描画は通常checkへ戻さない。build経路/legacyは変更していないためlegacy/spikeは再実行しない。
-1080p文字端差、swangle文字再現性、画像有効時性能は[独立課題](RENDERING-ISSUES.md)のまま。
+1080p文字端差、swangle文字再現性、画像有効時性能は[独立課題](https://github.com/paithiov909/remotion-jizura/issues/11)のまま。
 18の全面文書整理、effect追加、site設計/manifest/build、Pages/npm公開は未実施。
 commit/pushは行っていない。
 
-次は[18](18-user-documentation.md)。[23](23-static-catalog.md)も17の結果から独立開始できる。
+次は[18](18-user-documentation.md)。[23](https://github.com/paithiov909/remotion-jizura/issues/6)も17の結果から独立開始できる。
 26は16/17に加え22の選定・batch指定・必要core拡張が前提、27は23と対応26の引継ぎから開始する。
 
 ## タスク16からの確定入口（2026-10-05）

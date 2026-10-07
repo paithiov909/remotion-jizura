@@ -1,13 +1,12 @@
 # 開発ガイド
 
-[作業入口・担当タスク](README.md)、[ユーザーREADME](../../README.md)、
-[現行API](API.md)。commandsはすべて`main`のrepository rootから実行する。
-担当stageと必要な修正だけを実施し、source/fixtures/過去の証拠を保持する。
+[文書案内](README.md)、[ユーザーREADME](../../README.md)、
+[現行API](API.md)。commandsはすべてrepository rootから実行する。
+担当Issueの範囲で作業し、source/fixturesを保持する。
 
 ## Setupと出力
 
 Node26.10.0/npm11.19.1、React/React DOM19.3.0、Remotion関連4.0.532、root lockfileを使う。
-旧アプリの[toolchain記録](../../legacy/jizura/docs/v1x/BUILD.md)も参照する。
 
 ```sh
 npm ci
@@ -33,7 +32,6 @@ npm run check:consumer
 root `dist/`はpackage buildだけ。font、HTML/bundle、PNG/movie、reports/cache、ZIP/tarballは
 ignored `artifacts/remotion/`（旧アプリ生成物はlegacy dist）へ置く。
 実行コード/公開型はretained legacyやexamples/testsをimportしない。
-構造変更の証拠は[REPOSITORY-MIGRATION](REPOSITORY-MIGRATION.md)。
 
 ## Local tarball
 
@@ -48,7 +46,7 @@ npm pack --pack-destination artifacts/remotion/package
 `prepack`がbuildする。pack内容はdist/README/LICENSE/manifestで、詳細docsや例は含まない。
 別アプリへこのtgzとexact peersをinstallする手順は[ユーザーREADME](../../README.md)。
 `npm pack --dry-run`は内容確認用。packはnpm公開/releaseではない。
-GitHub sourceはprivateで、公開URL/Pagesは25、npm公開は別判断。通常開発でdeploy/publishしない。
+GitHub sourceはprivate。Pages公開・npm公開は、それぞれ指定されたIssueで扱う。
 
 ## 比較フォントとpreview
 
@@ -76,7 +74,7 @@ Playerは`http://localhost:3108/`、catalogは`/?catalog`。
 [固定catalog](../../examples/catalog/README.md)、[caller例](../../examples/custom/README.md)、
 [画像例](../../examples/image-effects/README.md)、[batch例](../../examples/batch/README.md)を使える。
 通常Studio entryは`examples/studio-entry.tsx`、描画entryは`examples/index.tsx`。
-旧review/loop操作UIは廃止済み。ReviewWorkbenchは[固定描画fixture](../../examples/review/README.md)。
+ReviewWorkbenchは[固定描画fixture](../../examples/review/README.md)。
 公開catalog URLは未提供。local media middlewareとignored動画は静的配布の実装ではない。
 
 Studio/still/render commandsは先にbuildする。CLIが必要とするbrowser/runtime librariesを用意する。
@@ -110,15 +108,13 @@ npm run validate:effect -- --case=slideLeft --stills-only
 [記録template](PORT-REVIEW-TEMPLATE.md)。人間へのレビュー依頼/回答待ちは完了条件ではない。
 
 文書のみならlocal links/anchorsと`git diff --check`、README例の型確認を行う。
-build path変更ならAGENTSのcheck/legacy/spikeを行う。型/mock、実font/Chrome、PNG比較、
+build path変更なら通常check/legacy/spikeを行う。型/mock、実font/Chrome、PNG比較、
 Remotion render/Studio/Player、consumer、人間の採用判断を別の証拠として記録する。
 MP4の圧縮差をPNG一致と混同しない。旧fixture/baselineを成功のために更新しない。
 
-## 過去の契約と実測
+## 作業記録と生成物
 
-[API-HISTORY](API-HISTORY.md)はタスク18開始時のAPI全文。PRNG導出、driftの内部cache、
-plan/geometry説明、acceptance表、段階11の旧field契約を保全している。
-現行利用referenceは[API](API.md)、全export対応は[EXPORTS](EXPORTS.md)。
-初期検証は[VALIDATION](VALIDATION.md)、追加検証は各番号メモ、
-1080p/swangle/性能制約は[RENDERING-ISSUES](RENDERING-ISSUES.md)。
-古いworkspace/branch/commandsと当時のuser未確認記録は履歴であり、現行運用へ戻さない。
+タスクの範囲・状態・引き継ぎは[GitHub Issues](https://github.com/paithiov909/remotion-jizura/issues)を使う。
+実行command、観測結果、証拠の範囲、残るリスクはIssueコメントまたはPR本文へ残す。
+文書には現在の契約・手順・制約を記載し、実施ログやbatchメモを追加しない。
+監査JSON/要約はignored作業ファイルで、[Issue保存・復元手順](effect-audits/README.md#issueへの保存と復元)に従う。

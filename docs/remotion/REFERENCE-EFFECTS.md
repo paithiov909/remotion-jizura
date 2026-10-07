@@ -115,6 +115,3 @@ Scene seed既定20260922。未指定Cut seedはScene seedと**宣言index**か�
 時間/text/font/Style/Cut seed/effect seed/全paramsを固定し、同じ定義・寸法/fps・描画環境で再現する。
 Cut数の変更は自動時間配分へ、mixed item数/順序の変更はmotion seedへ影響する。
 旧plannerのhistory/重み/単一stream/旧project seedとの互換は保証しない。
-数値hashとPRNG導出式、drift内部geometry/cache、比較adapterは
-[旧APIのseed記録](API-HISTORY.md#seed導出契約version-1)と
-[drift記録](API-HISTORY.md#driftのglyph分解とcache)に保持する。

@@ -50,14 +50,14 @@
 | 17 | [カタログの用途タグと公開契約の整理](17-catalog-contract.md) | 15、16 | 最小metadata/検索、用途フィルター廃止、型/consumer更新 |
 | 18 | [ユーザー文書の全面整理](18-user-documentation.md) | 16、17 | README、短いAPI入口、詳細リファレンスと開発資料の分離 |
 | 19 | [候補分類の手順・担当一覧の確定](19-effect-triage-workflow.md) | 本計画、11/13の結果 | 不変の対象manifest、分類schema、source位置、23通常単位＋特殊単位 |
-| 20 | [Graphify等の依存解析の小評価](20-dependency-tool-evaluation.md) | 19 | 任意。少数例による効果/精度/コストの評価と採否 |
-| 21-単位ID | [既存effectの分担調査](21-effect-audit.md) | 19。20は任意 | 担当範囲だけの根拠付き分類。実装しない |
-| 22 | [分類結果の集約と移植順の決定](22-triage-synthesis.md) | 対象の21完了 | 重複/未調査の照合、共通拡張の依存、少数batchの実行メモ |
-| 23 | [独立した静的カタログの基盤](23-static-catalog.md) | 17 | 再現可能なサイトbuild、動画/画像、一覧/詳細/安定URL、掲載manifest |
-| 24 | [カタログのデザイン・操作の改善](24-catalog-ux.md) | 23 | 一覧比較、検索、スマホ/keyboard、説明とコード導線の改善 |
-| 25 | [GitHub Pages公開と更新経路](25-catalog-pages.md) | 23、24 | 公開先/権利/asset確認、deploy workflow、実URL確認 |
-| 26-batchID | [選定済みeffectの小batch移植](26-effect-port-batch.md) | 16、17、22、必要なcore拡張 | 実装、個別検証、利用可能性の更新、27への引継ぎ |
-| 27-batchID | [移植済みeffectのサイト掲載](27-catalog-intake.md) | 23、対応26。公開更新は25 | デモ・説明・掲載差分。必要なら通常のPages更新 |
+| 20 | [Graphify等の依存解析の小評価](https://github.com/paithiov909/remotion-jizura/issues/3) | 19 | 任意。少数例による効果/精度/コストの評価と採否 |
+| 21-単位ID | [既存effectの分担調査](https://github.com/paithiov909/remotion-jizura/issues/4) | 19。20は任意 | 担当範囲だけの根拠付き分類。実装しない |
+| 22 | [分類結果の集約と移植順の決定](https://github.com/paithiov909/remotion-jizura/issues/5) | 対象の21完了 | 重複/未調査の照合、共通拡張の依存、少数batchの実行メモ |
+| 23 | [独立した静的カタログの基盤](https://github.com/paithiov909/remotion-jizura/issues/6) | 17 | 再現可能なサイトbuild、動画/画像、一覧/詳細/安定URL、掲載manifest |
+| 24 | [カタログのデザイン・操作の改善](https://github.com/paithiov909/remotion-jizura/issues/7) | 23 | 一覧比較、検索、スマホ/keyboard、説明とコード導線の改善 |
+| 25 | [GitHub Pages公開と更新経路](https://github.com/paithiov909/remotion-jizura/issues/8) | 23、24 | 公開先/権利/asset確認、deploy workflow、実URL確認 |
+| 26-batchID | [選定済みeffectの小batch移植](https://github.com/paithiov909/remotion-jizura/issues/9) | 16、17、22、必要なcore拡張 | 実装、個別検証、利用可能性の更新、27への引継ぎ |
+| 27-batchID | [移植済みeffectのサイト掲載](https://github.com/paithiov909/remotion-jizura/issues/10) | 23、対応26。公開更新は25 | デモ・説明・掲載差分。必要なら通常のPages更新 |
 
 最初は15→16→17→18を進める。分類側は完了済み19の固定manifest→21の各単位→22、サイト側は17→23→24→25。
 20は有用性がある場合のみ行い、調査全体の必須前提にしない。
@@ -127,7 +127,7 @@ Playerのreview/loop分岐と14の通常Studio3登録、専用操作検証を撤
 公開exports/候補/font処理、固定ReviewWorkbench/9入力と17catalog描画先は保全した。
 既存metadataのreview描画種別はAPI変更せず保持し、実リンクをcatalogの対象entry選択へ変更した。
 
-1080p課題は[RENDERING-ISSUES](RENDERING-ISSUES.md)と固定入力/独立開発entryへ移し、
+1080p課題は[RENDERING-ISSUES](https://github.com/paithiov909/remotion-jizura/issues/11)と固定入力/独立開発entryへ移し、
 frame180/224でmaxRaw1/maxAlpha0の差と画像有効seek約1.04秒（4RAF含む）を再採取した。
 差の解消や一般許容差の導入は行っていない。08〜14の技術結果/未確認statusは履歴として保持する。
 
@@ -180,4 +180,4 @@ source変更は拒否、文書だけのcommitは許す。共通manifest/schema/s
 statusは結果から導出し、必要な再固定は共通担当が別versionを設計する。
 正例29/不正例34、同revisionのmanifest再生成byte一致、通常/special雛形を確認。
 AST/Node stub/source/schema検査のみで、分類精査・計測・描画・Graphify・site公開は未実施。
-次は[単位別依頼文](effect-audits/REQUESTS.md)の21を1つ指定できる。20は任意のまま。
+次は[単位別依頼文](https://github.com/paithiov909/remotion-jizura/issues/4)の21を1つ指定できる。20は任意のまま。

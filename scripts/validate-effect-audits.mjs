@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile, readdir, writeFile} from 'node:fs/promises';
+import {readFile, readdir, writeFile, mkdir} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -133,13 +133,15 @@ async function main() {
     validateResult(result,context);
     const out = path.resolve(repo,opts.output);
     assert.ok(out === path.join(repo,slice.result) || out.startsWith(path.join(repo,'artifacts/remotion')+path.sep),'Draft output must be the assigned result path or under artifacts/remotion/');
+    await mkdir(path.dirname(out),{recursive:true});
     await writeFile(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
     console.log(JSON.stringify({draft:opts.output,slice:slice.id,entries:result.entries.length,progress:'uninvestigated'}));
     return;
   }
   if (opts.slice) assert.ok(manifest.slices.some(s => s.id === opts.slice),`Unknown slice: ${opts.slice}`);
   const knownFiles = new Set(manifest.slices.flatMap(s=>[path.basename(s.result),path.basename(s.summary)]));
-  for (const file of await readdir(path.join(repo,auditDir,'results'))) assert.ok(file === 'README.md' || knownFiles.has(file),`Unknown result file: ${file}`);
+  const files = await readdir(path.join(repo,auditDir,'results')).catch(error => {if (error.code === 'ENOENT') return []; throw error;});
+  for (const file of files) assert.ok(file === 'README.md' || knownFiles.has(file),`Unknown result file: ${file}`);
   const summaries = [], missing = [];
   for (const slice of manifest.slices.filter(s => !opts.slice || s.id === opts.slice)) {
     const file = opts.result ?? slice.result;

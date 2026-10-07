@@ -1,6 +1,9 @@
 // Opt-in task19 tool checks; deliberately outside routine package regression.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
 import {loadContext,validateManifest,validateResult} from './validate-effect-audits.mjs';
 import {blankResult,repo} from './effect-audit-model.mjs';
 const context = await loadContext(), {manifest,manifestHash} = context;
@@ -60,5 +63,7 @@ rejects(manifest,v=>v.effects.push(v.effects[0]),/effect.*drift/,checkManifest);
 rejects(manifest,v=>v.slices[0].keys[0]='layout/unknown',/membership/,checkManifest);
 rejects(manifest,v=>v.sourceFiles['src/custom-types.ts']='0'.repeat(64),/Stale source/,checkManifest);
 const cli=spawnSync(process.execPath,['scripts/validate-effect-audits.mjs','--slice=layout-unknown'],{cwd:repo,encoding:'utf8'}); assert.equal(cli.status,1);assert.match(cli.stderr,/Unknown slice/);negative++;
-const complete=spawnSync(process.execPath,['scripts/validate-effect-audits.mjs','--require-complete'],{cwd:repo,encoding:'utf8'});assert.equal(complete.status,1);assert.match(complete.stderr,/Missing results/);negative++;
+// Local ignored results may already contain all slices. Use an absent explicit
+// result so this negative CLI check never depends on an operator's audit state.
+const complete=spawnSync(process.execPath,['scripts/validate-effect-audits.mjs','--slice=layout-01',`--result=${path.join(tmpdir(),`missing-effect-audit-${randomUUID()}.json`)}`,'--require-complete'],{cwd:repo,encoding:'utf8'});assert.equal(complete.status,1);assert.match(complete.stderr,/ENOENT/);negative++;
 console.log(JSON.stringify({positive,negative,scope:'inventory/schema/evidence guard checks; synthetic classifications only, no drawing'}));

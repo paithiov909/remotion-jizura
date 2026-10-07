@@ -1,6 +1,6 @@
 # 通常回帰と対象指定の技術検証
 
-[タスク16の決定・実測](16-validation-separation.md)。全commandsはrepo rootで実行する。
+全commandsはrepo rootで実行する。
 `npm run check`と互換`check:remotion`は同じ通常契約。新しいeffectの網羅的描画をCIへ追加しない。
 
 | 入口 | 対象・依存 | 実行量と意味 |
@@ -62,7 +62,7 @@ Node固有テストでもhelper/旧core・packをimport/registerする固定コ�
 並列比較が不要なfocused確認はpop/slideLeft/image-glitchなどparallelでないcaseを指定する。
 固定font/hash/backend/取得経路/許容差は[PORTING](PORTING.md)を読む。baseline更新は行わない。
 新runは`result.json`と`handoff.json`を生成し、技術結果、agent目視、掲載、後日feedbackを分離する。
-過去の`review.json`/user未確認/candidateは履歴として保持する。
+実行結果・目視範囲・掲載引き継ぎはIssueコメントまたはPR本文に記録する。
 
 ## 外部consumerの描画と保全した固定suite
 
@@ -92,13 +92,25 @@ batchは各5PNGを同環境のfresh local exportと照合し、各60frame動画�
 | `effect-browser.mjs` | `--all`、旧7件の固定283比較＋実export。`JIZURA_EFFECT_COMPARE_ONLY=1`も`--all`が必要 |
 | `custom-browser.mjs` | `--all`、caller3定義/22PNG、固定fontとChrome |
 | `image-effects-browser.mjs` | `--all`、native/標準blur/45PNG・動画・1080p、software WebGL2 |
-| `catalog-browser.mjs` | `--case=group/id,...`でfocused、`--all`で全17preview。全metadata/最小検索、選択previewと動画提供byte、既存生成媒体。[17の契約](17-catalog-contract.md) |
+| `catalog-browser.mjs` | `--case=group/id,...`でfocused、`--all`で全17preview。全metadata/最小検索、選択previewと動画提供byte、既存生成媒体。[catalog契約](REFERENCE-CATALOG.md) |
 | `image-effects-studio.mjs` | `--all`、稼働Studio/save backend/別bundle PNG |
 | `canvas-browser.mjs` / `frame-browser.mjs` / `scene-browser.mjs` | 共通rendererの固定suite。通常CI外、実font/Chrome/ffmpeg、sceneは120frame全比較。無指定の既存入口を維持 |
 | `studio-validation.mjs` / `retirement-browser.mjs` | 共通例/route/登録のfocused確認。通常CI外。Studio入口は稼働Studioが必要 |
-| `stage14-diagnostic.mjs` | 指定candidate/サイズ/frameの技術課題。[再現資料](RENDERING-ISSUES.md) |
-| `catalog-samples.mjs` | 固定catalog媒体採取。検証分離とは別の入口。媒体の独立生成再編は23のscope |
+| `stage14-diagnostic.mjs` | 指定candidate/サイズ/frameの技術課題。[再現資料](https://github.com/paithiov909/remotion-jizura/issues/11) |
+| `catalog-samples.mjs` | 固定catalog媒体採取。検証分離とは別の入口。媒体生成は個別検証と分けて扱う |
 
 固定effect/catalog suite無指定は一覧/usageだけ。assertionは全て保全し、個別case検証は
 上のport runnerへ集約する。全case/全browser/全consumerの再実行は通常完了gateにしない。
-所要時間は環境と対象で変わる。タスク16で実行した範囲と秒数は[結果](16-validation-separation.md#結果引継ぎ)へ記録する。
+所要時間は環境と対象で変わる。実行した範囲・command・秒数・結果は担当IssueまたはPR本文に記録する。
+
+## source監査の検査
+
+監査は通常package testsから独立している。[固定対象・記録手順](effect-audits/README.md)に従う。
+
+```sh
+node scripts/validate-effect-audits.mjs
+node scripts/test-effect-audits.mjs
+node scripts/test-effect-audit-issues.mjs
+```
+
+これらは対象被覆・schema・出典整合・Issue保存/復元の検査であり、font計測や描画は実行しない。

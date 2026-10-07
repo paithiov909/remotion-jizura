@@ -1,9 +1,6 @@
 # 移植・技術検証記録template
 
-> 2026-10-05：[16](16-validation-separation.md)で技術完了と掲載引継ぎの記録へ更新。
-> 旧レビューtemplateと技術・未確認statusはgit履歴（`1d8f836`）/過去runへ保持する。
-
-[共通手順](PORTING.md)で採取したrunに対応する記録。技術完了、担当者の目視、
+[共通手順](PORTING.md)で採取したrunに対応する記録。IssueコメントまたはPR本文へコピーして記入し、結果文書をリポジトリに追加しない。技術完了、担当者の目視、
 掲載依頼/掲載完了、任意の後日feedbackを分離する。人間の回答・baseline採用・サイトの完成は
 実装完了gateにしない。該当しない項目は理由、未実施項目は未確認と書く。
 新runのhandoff.jsonはこの記録への入口で、成功runだけで移植全体を自動完了にしない。
@@ -37,18 +34,18 @@
 
 - 状態：candidate / 採用 / 不採用。採取だけで採用にしない：
 - 採用者/理由/条件/参照artifact（source fixtureが必要なら出所/採取条件）：
-- 未確認条件、制約、次の作業・担当メモ：
+- 未確認条件、制約、次の作業・担当Issue：
 
 ## 技術完了の判断
 
-- batchID / source revision / 担当メモ / 実装状態：未実施・失敗・技術完了：
+- batchID / source revision / 担当Issue / 実装状態：未実施・失敗・技術完了：
 - 原型の特徴と意図した適応、必要な検証の成立、残る制約と判断理由：
 - 通常check/公開consumerと対象指定の固有検証command・日時・秒数・結果path：
 - agent目視範囲と未確認条件（人間の確認待ちは設けない）：
 
-## 27への掲載引継ぎ
+## 掲載Issueへの引継ぎ
 
-- 掲載状態：未着手 / 引継ぎ済み / 掲載完了。掲載担当のメモ・batchID：
+- 掲載状態：未着手 / 引継ぎ済み / 掲載完了。掲載担当Issue・batchID：
 - effect group/ID/公開import、package metadata/reference/source位置：
 - 表現の説明、scalar固定入力/seed/時間/font hash/寸法/fps、最小demoコード：
 - 単独/組み合わせの意図、実行要件・意図した差・clip等の制約：

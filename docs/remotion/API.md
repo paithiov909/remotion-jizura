@@ -2,7 +2,6 @@
 
 現在の`0.1.0-alpha.0`の公開入口。root ESM importと公開型を対象とする。
 仕様の根拠は[src/index.ts](../../src/index.ts)とそこからexportされる型。
-タスク18は文書構造だけを変え、実装・入力契約を変更していない。
 導入とComposition登録は[package README](../../README.md)。npm未公開、公開catalog URLも未提供。
 
 ## Reference map
@@ -19,8 +18,6 @@
 | 全値・全型の個別対応 | [Export map](EXPORTS.md) |
 
 開発commandsとtoolchainは[DEVELOPMENT](DEVELOPMENT.md)、検証境界は[TESTING](TESTING.md)。
-旧API全文、PRNG/geometry実装説明、段階別決定/受け入れケースは
-[API-HISTORY](API-HISTORY.md)に保存した。旧catalog fieldや廃止UIは現行仕様として使わない。
 
 ## SceneとCut
 
@@ -176,5 +173,4 @@ font非同期失敗もpreviewへ伝え、書き出しを失敗させる。
 sliceGlitchのoptionsとsearchEffectsのquery不正はTypeError。詳細は[Errors](REFERENCE-ERRORS.md)。
 
 重複Cut/transition、grapheme組版、LRC/audio/beat、AE/CEP、全旧effectは対象外。
-1080p文字端差・swangle文字再現性・画像有効時性能は[未解決の技術課題](RENDERING-ISSUES.md)。
-技術検証・agent目視・人間の採用判断は別で、文書整理は新たな描画認定を意味しない。
+1080p文字端差・swangle文字再現性・画像有効時性能は[未解決の技術課題](https://github.com/paithiov909/remotion-jizura/issues/11)。

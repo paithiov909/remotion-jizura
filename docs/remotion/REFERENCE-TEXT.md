@@ -85,5 +85,4 @@ type ParsedChunk = Readonly<{
 type ParseLinesOptions = Readonly<{numCuts?: 'auto'}>;
 ```
 
-分割の参照アルゴリズムとの対応・受け入れ例は
-[旧APIの記録](API-HISTORY.md#テキストとparser)。現在の公開型は[src/types.ts](../../src/types.ts)。
+現在の公開型は[src/types.ts](../../src/types.ts)。

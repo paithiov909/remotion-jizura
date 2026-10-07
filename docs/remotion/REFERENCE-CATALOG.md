@@ -54,12 +54,10 @@ const slice = searchEffects({id: 'io.jizura.sliceGlitch'}, getEffectCatalog());
 用途field `tags/moods/movements/uses/suitability`、query `tags/uses/conditions`は廃止済み。
 conditionsはレコード説明として残るが専用filterではない。
 独自factory.metadata.tagsは独自定義契約に残り、catalogへ転写しない。
-旧契約/変更理由は[17の結果](17-catalog-contract.md)と[履歴](API-HISTORY.md#段階11のcatalogsearch契約2026-10-03)。
 
 ## ローカル例と公開サイトの境界
 
 packageにvisual/route/movie/preview URLはない。ローカル17描画は例側
 [presentation.ts](../../examples/catalog/presentation.ts)がgroup/idをkeyに保持する。
 [例の操作・生成手順](../../examples/catalog/README.md)は開発用で、公開asset配布の仕様ではない。
-静的site/manifest/buildはタスク23、公開URLはタスク25で用意する。現時点で公開catalog URLは未提供。
-将来のsiteではrevision/固定入力/seed/font/寸法/fps/frame、単独か組み合わせか、媒体/code/noticeを別管理する。
+公開catalog URLは未提供。サイト専用の入力・media・code・noticeはpackage metadataとは別に管理する。

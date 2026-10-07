@@ -137,15 +137,14 @@ underline. Full parameter bounds and limitations are in the
 - [Catalog/search](docs/remotion/REFERENCE-CATALOG.md): search ID/name/text/group/origin; import a factory to execute it.
 - [Errors](docs/remotion/REFERENCE-ERRORS.md): codes, paths and font diagnosis.
 
-The public catalog URL is **not yet available**; Pages publication is planned
-for task25. A [local catalog example](examples/catalog/README.md) has17 drawing
+The public catalog URL is **not yet available**. A [local catalog example](examples/catalog/README.md) has17 drawing
 previews. Same-environment determinism does not guarantee identical pixels across
 fonts, OSes, browsers or GPUs. Known high-resolution/backend/performance limits
-remain in the [technical issue record](docs/remotion/RENDERING-ISSUES.md).
+remain in the [rendering/performance issue](https://github.com/paithiov909/remotion-jizura/issues/11).
 
 Repository setup, preview commands and validation belong in the
 [development guide](docs/remotion/DEVELOPMENT.md) and
-[task handoffs](docs/remotion/README.md). Routine package checks and selected
+[documentation guide](docs/remotion/README.md). Routine package checks and selected
 effect/source/drawing validation are separate; human catalog feedback is optional.
 
 [MIT License](LICENSE). Dependency licenses and [third-party notices](THIRD_PARTY_NOTICES.md)

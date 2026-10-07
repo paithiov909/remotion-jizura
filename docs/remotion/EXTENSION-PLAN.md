@@ -215,7 +215,7 @@ item数変更のmotion seedへの影響を渡した。14の統合例/UXと次の
 Player/Studio/renderへ往復し、変更対象外のCut、復元、計測snapshotと画像の対応を確認。
 640×360の5案100PNGはraw差0、2本の12秒動画、実Studio6保存/18PNG/6fresh bundle、
 共通harness9case68PNG/旧参考53比較/並列1・2、root/spikeとproduction bundleも確認した。
-詳細なcommand・目視・制約は[14の結果](14-review-loop.md)、手順は[後継の技術再現資料](RENDERING-ISSUES.md)。
+詳細なcommand・目視・制約は[14の結果](14-review-loop.md)、手順は[後継の技術再現資料](https://github.com/paithiov909/remotion-jizura/issues/11)。
 
 遅延fontのpreloadはScene準備前へ待機を移したが総時間削減ではない。1080p/縦長の代表16PNGと
 時間を採取し、縦長はpreview/export/再exportが一致、1080pは文字端maxRaw1の差を未解決として保存。

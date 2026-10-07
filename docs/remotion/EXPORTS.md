@@ -1,8 +1,8 @@
 # 文書mapと全公開export対応
 
-[API入口](API.md)。タスク18時点の[src/index.ts](../../src/index.ts)を基準に、
+[API入口](API.md)。現在の[src/index.ts](../../src/index.ts)を基準に、
 値exportと`export type *`の全型を下表へ展開した。privateな計画/registry/PRNGは公開しない。
-名前の増減があるタスクは対応referenceとこの一覧を同時に更新する。
+公開exportが変わった場合は対応referenceとこの一覧を同時に更新する。
 
 ## 文書の役割
 
@@ -12,9 +12,7 @@
 | [API](API.md) | 現行alpha公開契約の短い入口 |
 | REFERENCE-* | 下表から進む7本の詳細契約 |
 | [DEVELOPMENT](DEVELOPMENT.md) / [TESTING](TESTING.md) | 開発setup/preview/packと通常・個別の検証境界 |
-| [API-HISTORY](API-HISTORY.md) | 開始時API全文。過去決定、内部導出/geometry、acceptance、旧catalog |
-| [PLAN](PLAN.md) / [VALIDATION](VALIDATION.md) / [EXTENSION-PLAN](EXTENSION-PLAN.md) / 番号メモ | 当時の計画・実測・未確認条件 |
-| [作業入口](README.md) / [MAINTENANCE](MAINTENANCE-PLAN.md) | 現在の状態と次タスクの前提 |
+| [文書案内](README.md) / [GitHub Issues](https://github.com/paithiov909/remotion-jizura/issues) | 現行資料への入口 / タスク・結果・引き継ぎ |
 
 ## 値と型
 

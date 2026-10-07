@@ -1,4 +1,4 @@
-# Native image effects experiment (stage 10)
+# Native image effects
 
 `ImageEffects` wraps JIZURA in Remotion's public `HtmlInCanvas`, combining
 standard WebGL2 `blur()` with Canvas2D `sliceGlitch()` in an ordinary `effects`
@@ -6,10 +6,9 @@ array. Scene/Cut props stay unchanged. The same slice factory runs on
 `CanvasImage` using a caller-authored SVG, independent of lyrics and fonts.
 
 Use Chrome149+ with `chrome://flags/#canvas-draw-element` enabled for Studio and
-Player. Remotion enables it for rendering. Our fixed Chrome154/Linux test uses
+Player. Remotion enables it for rendering. The browser harness uses
 `{gl: 'swangle'}` for software WebGL2 blur, and `pixelDensity={1}`. Keep one
 HtmlInCanvas wrapper: nesting is rejected by the pinned Remotion4.0.532.
-Other GPU/browser/OS paths have not been measured.
 
 ```sh
 npm run studio:remotion -- --port=3110 --no-open --public-dir=artifacts/remotion/stage04/assets
@@ -40,11 +39,9 @@ Default Composition duration144 leaves room for an offset24 test.
 does not quantize it. This is caller code, not a new `Cut.fx` contract.
 
 Keep literal `effects={[blur(...), sliceGlitch(...)]}` arrays for native editing.
-Studio's save backend persisted displacement .05 → .1 → .05 in the array;
-full reload and separately bundled PNGs confirmed the changes and restoration.
 Amount/seed/frame/fps/disabled are expressions here and Studio reports them as
 computed. Edit intensity through Composition `amount`, or change caller code.
-The checker does not claim a manual Inspector/Save-button run. Player inputs,
+Player inputs,
 Studio source and saved JSON are not automatically synchronized.
 
 ```sh
@@ -61,9 +58,6 @@ consumer. Ignored `artifacts/remotion/stage10/` holds input JSON, Player/export 
 `image-effects.mp4`, 1080p samples, environment/hash reports and Studio/consumer
 results. The Studio checker restores source and detects concurrent edits.
 
-45 PNG comparisons: 26 raw RGBA matches; 19 with RGB delta at most1, identical
-alpha and integer premultiplied RGB. Direct canvas PNG and Chromium screenshot
-unpremultiply differently at some transparent edges. This is a fixed-environment
-capture condition, not a general GPU tolerance. The 120-frame MP4 is lossy and
-checked separately. See the [stage10 memo](../../docs/remotion/10-remotion-effects.md)
-for measured performance, reference adaptations and remaining limits.
+Canvas PNG and Chromium screenshot comparisons can differ at transparent edges.
+Use the backend-specific [capture/comparison conditions](../../docs/remotion/PORTING.md);
+they do not define a general GPU tolerance. MP4 is lossy and checked separately.

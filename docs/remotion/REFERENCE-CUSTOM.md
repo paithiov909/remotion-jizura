@@ -103,7 +103,6 @@ React memoには私有identityを使う。この値はseedにも公開snapshot�
 
 例は [custom/effects.tsx](../../examples/custom/effects.tsx) と
 [CustomEffects.tsx](../../examples/custom/CustomEffects.tsx)。
-実装・検証・未確認条件は [09の結果](09-custom-effects.md)を参照。
 
 
 ## 公開型の使い分け

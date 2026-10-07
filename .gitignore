@@ -5,3 +5,6 @@ node_modules/
 __pycache__/
 *.pyc
 *.tgz
+
+# Local effect audit drafts/results; durable records live in GitHub Issues.
+/docs/remotion/effect-audits/results/

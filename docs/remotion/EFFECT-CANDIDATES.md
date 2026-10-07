@@ -2,7 +2,7 @@
 
 > 現在の候補選定は[新計画](MAINTENANCE-PLAN.md)の19〜22へ移る。
 > 本書の粗分類と延期は当時の判断であり、全860件の個別精査ではない。
-> [調査単位案](EFFECT-AUDIT-SLICES.md)から根拠付きの再分類を行う。
+> [調査単位案](https://github.com/paithiov909/remotion-jizura/issues/4)から根拠付きの再分類を行う。
 
 段階11（2026-10-03）の選定資料。分類source/reportの15精査・860件という当時の記録は保持し、13の5件の実装結果は下記へ追補する。[実行可能な検索一覧](../../examples/catalog/README.md)とは分離する。
 旧通常カタログをgroup/IDと登録順で集計し、[fixture](../../legacy/jizura/tests/baseline/v1/registry.json)へ照合した。

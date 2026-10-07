@@ -1,8 +1,8 @@
-# Caller-owned effects and inspection (stage 09)
+# Caller-owned effects and inspection
 
 `effects.tsx` imports only the public package entry and defines one layout,
 per-glyph hold motion, and back decor. `CustomEffects.tsx` applies them to the
-stage08 lyric/target `[0,60)` and keeps a fixed reference Cut `[60,120)`.
+fixed lyric/target `[0,60)` and keeps a fixed reference Cut `[60,120)`.
 Definitions live outside React renders. No global registration is required.
 
 - `offsetLines`: uses font-ready `fitText` and returns a placement.
@@ -50,10 +50,8 @@ then copies caller definitions and type cases to that independent installation.
 It compiles them with strict TypeScript and compares 22 rendered PNGs to the
 browser/export result. It requires npm registry access or the established cache,
 and the existing `artifacts/remotion/stage09/custom-result.json`.
-Use `--case=baseline` or `--case=edited` for one variant. Stage07 rendering is a separate opt-in;
+Use `--case=baseline` or `--case=edited` for one variant. Fixed scene rendering is a separate opt-in;
 see [validation boundaries](../../docs/remotion/TESTING.md).
 
 See the [API contract](../../docs/remotion/REFERENCE-CUSTOM.md)
-for lifecycle, schema, seeds and bounds limitations. These are small new examples;
-no additional legacy catalog ports or native image effects are introduced here.
-Human design/motion acceptance remains separate from technical verification.
+for lifecycle, schema, seeds and bounds limitations. Human design/motion acceptance remains separate from technical verification.

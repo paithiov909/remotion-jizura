@@ -97,10 +97,10 @@ API-HISTORY内の当時の文章/自己anchor/相対pathはそのまま保存し
 
 ### 制約と次の入口
 
-1080p文字端差、swangle文字逆seek差、画像有効時性能は[技術課題](RENDERING-ISSUES.md)のまま。
+1080p文字端差、swangle文字逆seek差、画像有効時性能は[技術課題](https://github.com/paithiov909/remotion-jizura/issues/11)のまま。
 別OS/GPU/font/browser認定、npm/Pages公開、詳細docsのtarball配布は行っていない。
 次は[19](19-effect-triage-workflow.md)の分類手順/対象manifest、または前提17を満たす
-[23](23-static-catalog.md)の独立site基盤。26は22/割当batch等が別途必要で、全export/referenceを
+[23](https://github.com/paithiov909/remotion-jizura/issues/6)の独立site基盤。26は22/割当batch等が別途必要で、全export/referenceを
 更新する担当作業として引き継ぐ。サイト媒体/掲載/公開は23/27/25の担当。
 
 ## タスク17からの確定入口（2026-10-05）

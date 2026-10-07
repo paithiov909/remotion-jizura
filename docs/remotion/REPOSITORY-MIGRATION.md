@@ -1,6 +1,6 @@
 # Repository migration — 2026-10-04
 
-> Task15 retired the historical review/loop UI checks below. Current drawing and issue-reproduction entries are recorded in [task15](15-review-retirement.md) and [RENDERING-ISSUES](RENDERING-ISSUES.md). Earlier runtime evidence is preserved.
+> Task15 retired the historical review/loop UI checks below. Current drawing and issue-reproduction entries are recorded in [task15](15-review-retirement.md) and [RENDERING-ISSUES](https://github.com/paithiov909/remotion-jizura/issues/11). Earlier runtime evidence is preserved.
 
 The active Remotion package moved to the Git root. The old application and its
 reference/build material are retained in `legacy/jizura/`. Remotion public API,

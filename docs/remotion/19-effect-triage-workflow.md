@@ -7,7 +7,7 @@
 
 [AGENTS](../../AGENTS.md)、[README](../../README.md)、[作業一覧](README.md)、
 [初期計画](PLAN.md)、[拡張実績](EXTENSION-PLAN.md)、[候補資料](EFFECT-CANDIDATES.md)、
-[11](11-effect-catalog.md)、[13](13-first-effect-batch.md)、[確定調査単位](EFFECT-AUDIT-SLICES.md)、
+[11](11-effect-catalog.md)、[13](13-first-effect-batch.md)、[確定調査単位](https://github.com/paithiov909/remotion-jizura/issues/4)、
 `scripts/inventory-legacy.mjs`、`scripts/legacy-catalog-rules.mjs`、旧registry/fixture、現在のcore/canvas/custom型。
 
 ## 分類schema
@@ -37,7 +37,7 @@ native sliceGlitchは旧fx/sliceとの完全一致ではないため、旧effect
 
 1. 860通常effectの`group/id`、登録順、pack、sourceのfile/定義位置を照合する。
    通常外のlayout/title・interludeを別枠にし、style/fontは調査件数に含めない。
-2. [単位案](EFFECT-AUDIT-SLICES.md)からimmutableな担当manifestを確定する。
+2. [単位案](https://github.com/paithiov909/remotion-jizura/issues/4)からimmutableな担当manifestを確定する。
    group順の最大50件を基本に、複雑なsliceはpack/helperのまとまりを保ち20〜30件へ分割できる。
    必ず対象IDを列挙し、manifest version/hash・source revisionを記録する。
 3. 各sliceの出力pathとstatusを指定し、source/理由/依存/不足能力/再実装先・標準代替/統合先/適応/
@@ -76,7 +76,7 @@ source revisionは開始HEAD、SHA256は
 `beae55d5d2465fbf09744e296fee1838126f124487cc05407b545550bce9a396`。
 全860通常件＋layout/title・interludeの2件へgroup/ID/index/name/pack/定義位置を付与し、
 登録順とfixtureを照合した。旧案の通常23単位＋特殊1単位を範囲変更なしで確定。
-全ID・JSON/要約の出力pathはmanifest、件数/範囲/初期statusは[担当表](EFFECT-AUDIT-SLICES.md)。
+全ID・JSON/要約の出力pathはmanifest、件数/範囲/初期statusは[担当表](https://github.com/paithiov909/remotion-jizura/issues/4)。
 個別の複雑さは未調査なので恣意的な再分割はせず、必要な追調査は21から共通担当へ提案する。
 
 [固定手順](effect-audits/README.md)へ判定基準、読む順、結果field、statusと証拠の限界を記録した。
@@ -148,7 +148,7 @@ NodeのTypeScript stripはexperimental警告を出す。新たな登録形式は
 全effectの個別精査、Graphify評価、計測/描画/Remotion/consumer検証は未実施。
 npm run check/check:legacy/spikeはruntime/build pathを変えていないため今回実行していない。
 1080p/swangle/performanceの過去課題と人間レビュー履歴は保持し、今回解決していない。
-次は[単位別依頼文](effect-audits/REQUESTS.md)で21の1単位を指定できる。
+次は[単位別依頼文](https://github.com/paithiov909/remotion-jizura/issues/4)で21の1単位を指定できる。
 20は任意。分類集約22、移植26、静的site23以降は未実施。
 
 2026-10-05：ユーザー補足を受け、CをRemotionの拡張機構としての再実装/標準利用と明確化した。

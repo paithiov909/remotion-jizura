@@ -10,7 +10,7 @@ custom/image/batch例、package本体のfont待機は保全した。
 `node tests/catalog-browser.mjs`は17previewの実比較。過去Player PNGは任意の履歴資料へ変更した。
 `node tests/retirement-browser.mjs`はルート/登録のfocused確認、
 `node tests/stage14-diagnostic.mjs`は指定frameの1080p/縦長技術再現のみで、通常checkには追加していない。
-[15の結果](15-review-retirement.md)と[描画課題](RENDERING-ISSUES.md)から現行入口を読む。
+[15の結果](15-review-retirement.md)と[描画課題](https://github.com/paithiov909/remotion-jizura/issues/11)から現行入口を読む。
 通常64Node契約、CI、port/consumerの分類はまだ変更していない。
 PORTING/templateの現行人間依頼欄は15で撤去したが、runのuser=unconfirmed/candidate等は履歴として残る。
 16で技術完了/掲載引継ぎtemplateとcommandの境界を確定する。
@@ -184,7 +184,7 @@ final check/Node/ports/legacy/spikeのlogsとsource-check/legacy-guard JSONはig
 
 全44case/全fixed browser/catalog全preview/全consumer/Studioは再実行していない。
 今回の分離は個別アルゴリズム/画像/全環境の認定を増やすものではない。
-既知の1080p文字端差・画像有効時の高解像度性能・swangle文字逆seek差は[技術課題](RENDERING-ISSUES.md)へ保持し、
+既知の1080p文字端差・画像有効時の高解像度性能・swangle文字逆seek差は[技術課題](https://github.com/paithiov909/remotion-jizura/issues/11)へ保持し、
 一般許容差/baseline更新で吸収していない。実Adobe/CEP、別OS/GPU/fontは確認していない。
 CI設定は更新し、同じcommandsをlocal実行した。remote GitHub Actionsの新runは起動していない。
 

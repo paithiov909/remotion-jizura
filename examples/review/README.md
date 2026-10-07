@@ -1,8 +1,4 @@
-# Fixed effect drawings retained from stage08
-
-Task15 retired `ReviewPlayer`, `/?review`, storage/edit/restore operations and
-their UI/Studio-saving tests. Historical results remain in the
-[stage08 memo](../../docs/remotion/08-review-workbench.md).
+# Fixed effect drawings
 
 [ReviewWorkbench.tsx](ReviewWorkbench.tsx) is a drawing component with no editing
 or persistence controls. [inputs.tsx](inputs.tsx) retains all nine fixed inputs:
@@ -29,6 +25,5 @@ node tests/catalog-browser.mjs --all
 
 The sample command writes `sample-<candidate>-<frame>.png`, 60-frame MP4s and
 `catalog-samples-result.json` under ignored `artifacts/remotion/stage08/`.
-It never writes historical Player PNGs or the stage08 review result. These are
-fixed rendering/media exports; no source saving, settings roundtrip or approval.
+These are fixed rendering/media exports with no source-saving or approval workflow.
 Browse the current [catalog](../catalog/README.md) for normal Player playback.

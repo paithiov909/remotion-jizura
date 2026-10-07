@@ -3,7 +3,7 @@
 > 2026-10-05：以下は08〜14当時の計画・実績・未確認statusの履歴。
 > [タスク15](15-review-retirement.md)で操作UIとレビュー依頼運用を廃止した。
 > 現在の描画例は[カタログ](../../examples/catalog/README.md)、技術課題の再現は
-> [RENDERING-ISSUES](RENDERING-ISSUES.md)を参照。廃止commandを現行手順として実行しない。
+> [RENDERING-ISSUES](https://github.com/paithiov909/remotion-jizura/issues/11)を参照。廃止commandを現行手順として実行しない。
 
 状態：完了（2026-10-03、共通harness・実装/技術検証。ユーザーのdesign/motion確認は未実施）。前提：[11の結果](11-effect-catalog.md)、09の定義と10の実測。
 次段階：[13：最初の移植群](13-first-effect-batch.md)。

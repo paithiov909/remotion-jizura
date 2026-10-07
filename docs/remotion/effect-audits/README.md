@@ -1,11 +1,9 @@
-# 旧effectの分担調査：固定対象と記録手順
+# 旧effectのsource監査：固定対象と記録手順
 
-[タスク19](../19-effect-triage-workflow.md)で確定した調査入口。
-[21](../21-effect-audit.md)では単位IDを指定し、担当のJSONと短い要約だけを更新する。
-[担当表](../EFFECT-AUDIT-SLICES.md)、[単位別依頼文](REQUESTS.md)、
-[要約template](SUMMARY-TEMPLATE.md)を参照する。
+担当Issueで指定された単位IDのsourceを調査し、JSONと要約をローカル作業ファイルへ保存する。
+結果・進捗・引き継ぎはGitHub Issueで管理する。resultsはgit管理しない。
 
-## 固定対象と履歴
+## 固定対象
 
 - [manifest](manifest.json)：`legacy-effects-v1`、通常860件＋特殊layout/title・interludeの2件。
   通常23単位＋特殊1単位。style/fontは含めない。group/indexは旧registryの順序、indexは0始まり。
@@ -16,14 +14,14 @@
 - 各entryの`source`はfile・symbol（IDまたは代入先）・1始まりの行範囲。
   通常は定義objectの範囲。`exit/slideOutL`・`exit/slideOutR`はfactoryへの代入位置なので、
   その位置から`slideOut`を読む。callback/helperの完全な依存図ではない。
-- `historicalAnnotation`は[11/13の注釈](../../../scripts/legacy-catalog-rules.mjs)を保全する。
-  旧通常集計の粗分類845件、source-reviewed15件、旧dispositionのported7件/selected5件は履歴。
+- `historicalAnnotation`は[固定対象の注釈](../../../scripts/legacy-catalog-rules.mjs)を保全する。
+  粗分類・source-reviewed・dispositionは入力資料の履歴field。
   今回のA〜Dや調査進捗に変換しない。group単位の延期も個別のD判定ではない。
-- `implementation`は旧7件＋13の5件だけが`ported`、計12件。`enter/slideL`の公開名は`slideLeft`。
+- `implementation`は12件が`ported`。`enter/slideL`の公開名は`slideLeft`。
   未移植の`publicName`は旧注釈の候補名を含み得るため、将来の公開名確定と扱わない。
   native `sliceGlitch`を旧`fx/slice`の移植済みにしない。
 
-manifest/hash/schemaは共通の固定契約。21の担当者は変更しない。
+manifest/hash/schemaは共通の固定契約。各単位の調査担当は変更しない。
 sourceや現在の能力が変わった場合、旧manifestを上書きして検査を通さず、集約担当へ返す。
 対象集合の変更は別versionのmanifest、source再固定だけでも新versionと結果の再照合が必要。
 文書・調査結果だけのcommitではHEADが変わってもよい。固定revisionがHEADの祖先で、
@@ -60,7 +58,7 @@ sourceや現在の能力が変わった場合、旧manifestを上書きして検
 `rg`を入口に手読みする。inventoryの`helperHints`は直接の`J.member`だけで、
 alias/closure/間接呼出の根拠にならない。AST locatorも定義位置の照合用であり、依存解析器ではない。
 現行sourceにある静的登録形式を扱い、ID/name/groupの一致と定義位置の一意性を要求する。
-Graphify等の評価は任意の[20](../20-dependency-tool-evaluation.md)へ分離し、導入を待たない。
+依存解析toolの評価・導入をsource監査の前提にしない。
 
 ## 判定基準
 
@@ -78,7 +76,7 @@ CanvasImage/HtmlInCanvasは接続方法、Composition/Sequenceは構成・時間
 Cは`custom-effect`/`custom-presentation`/`standard-effect`/`standard-presentation`/
 `other-extension`から方式を選ぶ。候補は将来API名ではなく実装先や既存機能を識別する文字列。
 `target`/`alpha`/`backend`/`timing`/`inputs`を記入し、無関係な項目は理由付きで「非該当」とする。
-利用上の利点と内部Canvas案との比較はreasonに書く。配布単位・API・依存追加は22以降に決める。
+利用上の利点と内部Canvas案との比較はreasonに書く。配布単位・API・依存追加は集約・移植Issueで決める。
 
 `uninvestigated`は未調査（分類null・確度uninvestigated）。
 `insufficient`は調査したが判断不足（分類null・不足情報と次作業が必要）。
@@ -111,52 +109,78 @@ assessedでは割当定義の全範囲を含むdefinition出典、callbackまた
 caller、capabilityの各roleを必須とする。helperは依存がある場合に加える。
 同じ範囲に複数roleを付けてもよい。insufficientも担当定義の出典・理由・不足情報・次作業が必要。
 未調査draftは空fieldを許すが、完了モードでは未調査を拒否する。
-validatorは記録の整合性を検査し、出典の内容が分類を裏付けるかまでは認定しない。22で精査する。
+validatorは記録の整合性を検査し、出典の内容が分類を裏付けるかまでは認定しない。集約Issueで精査する。
 
 resultsにJSONがない単位は未調査として表示する。固定manifestに可変statusを混ぜない。
-初期状態は24単位/862件すべて未調査。draftがあっても分類件数に加えない。
-短い要約は指定された`.md`へtemplateに沿って書く。全体完了の判定には全24JSONと要約、
-未調査0件が必要。判断不足は残数と追調査を明示すれば21の引継ぎ可能で、分類全体完了とは区別する。
+draftがあっても分類件数に加えない。
+短い要約は指定された`.md`へ下記項目を記入する。全体完了の判定には全24JSONと要約、
+未調査0件が必要。判断不足は残数と追調査を明示すれば単位調査の引継ぎ可能で、分類全体完了とは区別する。
+
+## 作業要約の項目
+
+- 単位ID、manifest version/hash、source revision、担当JSONのpath。
+- 担当件数とA/B/C/D/判断不足/未調査の件数（合計一致）。
+- 主要source/caller/capability、共通拡張と対象key、統合候補、Cの方式・接続条件。
+- 判断不足key、不足情報、狭い追調査、Dの再検討条件。
+- 正確な検査command・結果、証拠の範囲、次の集約・検証作業。
+
+source調査・schema確認と、実装・font計測・描画・採用判断を区別する。
+共通文書へ状態表や結果ログを追記せず、Issueコメントへ渡す。
 
 ## 実行方法
 
-既存のroot Node26.10.0と依存installを使う。package scripts/通常CIへは追加していない。
-以下は全てrepository rootで実行する。新commandの導入記録は[19の結果](../19-effect-triage-workflow.md#結果引継ぎ)。
+repository rootでNode26.10.0とroot依存を使用する。通常package CIへ監査を追加しない。
 
 ```sh
-# 現在の固定対象とsourceを照合。結果ゼロでも全862件の被覆を検査する。
+# 固定sourceと対象の照合・現在のローカル結果を途中集計。
 node scripts/validate-effect-audits.mjs
-
-# 担当開始時に全IDの未調査雛形を作成。既存fileは上書きしない。
+# 担当雛形。親directoryを作成し、既存fileは上書きしない。
 node scripts/validate-effect-audits.mjs --init=layout-01 --output=docs/remotion/effect-audits/results/layout-01.json
-
-# 下書きの確認 / 担当完了時の確認（未調査を拒否、判断不足は残せる）。
-node scripts/validate-effect-audits.mjs --slice=layout-01
+# 担当完了。Markdown要約と未調査0件を要求。判断不足は残せる。
 node scripts/validate-effect-audits.mjs --slice=layout-01 --require-complete
-
-# ignoredの候補結果だけを確認する場合（要約の存在検査を省く）。
-node scripts/validate-effect-audits.mjs --slice=layout-01 --result=artifacts/remotion/task19/layout-01.json
-
-# 22で全担当の引継ぎを照合。全JSON/要約と未調査0件を要求。
+# 明示した別のignored JSONを検査（要約存在検査は省略）。
+node scripts/validate-effect-audits.mjs --slice=layout-01 --result=artifacts/remotion/audits/layout-01.json
+# 全24単位をIssueから復元した後、全JSON/要約・未調査0件を検査。
 node scripts/validate-effect-audits.mjs --require-complete
-
-# validatorの正/負例を再確認。通常package testsとは独立。
+# source/schemaとIssue保存・復元ツールの独立した検査。
 node scripts/test-effect-audits.mjs
+node scripts/test-effect-audit-issues.mjs
 ```
 
-`--init`のoutputは担当結果pathまたはignored `artifacts/remotion/`内だけ。
-ignored出力の親directoryは先に用意する。追跡対象の初期draft/要約は調査担当が作り、
-19では空の調査結果を完成済みのように保存しない。
-`--slice`なしは全体の途中集計、指定すると担当だけのチェック。
-不足/出典等は非zero終了。source snapshotの古さは対象指定に関係なく非zero終了。
+results directoryがないcheckoutは全単位未調査として扱う。ローカルで結果がないことは、
+GitHub上のタスクが未着手であることを意味しない。進捗はIssueを確認する。
+`--init`の出力は担当結果pathまたはignored `artifacts/remotion/`内に限定する。
+不足/出典エラーやsource snapshotの不一致は非zero終了。未知の結果fileも拒否する。
 
-manifest再作成は21では行わない。19の再現・将来version検討用の候補出力は次の入口：
+## Issueへの保存と復元
+
+GitHub CLI `gh`の認証と当repositoryのIssue読取・書込権限を用意する。
+担当子Issueのtitleには `21-<sliceId>` が必要。以下の番号は担当Issueに置き換える。
 
 ```sh
-node scripts/create-effect-audit-manifest.mjs --output=artifacts/remotion/task19/candidate
+node scripts/effect-audit-issues.mjs publish --slice=layout-01 --issue=12
+node scripts/effect-audit-issues.mjs restore --slice=layout-01 --issue=12
+node scripts/validate-effect-audits.mjs --slice=layout-01 --require-complete
 ```
 
-生成scriptはsourceがHEADにcommit済みであることを確認し、現在の登録形式を読み候補を生成する。
-初回確定revisionで再生成すれば同じbyte/hashになる。後のHEADでの実行はsourceRevisionが変わり、
-自動採用しない。version変更の設計は共通担当の別作業。
-NodeのTypeScript strip/Acornで定義位置を取得する。experimental警告は出るが、計測・plan・renderは実行しない。
+publishは固定source/schemaと担当完了を検査し、JSON・Markdownの原文をgzip＋Base64で
+40,000文字以下の分割コメントへ保存する。最後に読みやすい要約・検査結果・SHA256・
+分割コメントIDを持つ完了記録を投稿する。同じ内容は再利用し、途中失敗は再実行できる。
+完了記録のない投稿は引き継ぎ完了としない。
+
+restoreは全コメントをページ取得して最新の完了記録を選び、分割の欠落・破損・slice・
+SHA256とsource/schemaを確認してmanifest所定のJSON/Markdownへ復元する。
+同じ内容の既存fileはそのまま使い、異なるfileは上書きせずエラーにする。
+異なる作業版がある場合は担当者が内容を比較し、必要な版を退避してから復元する。
+復元と完了モード検査を確認して子Issueを閉じ、親Issueと集約Issueへ受け渡す。
+元の要約に古い作業pathや手順がある場合、現在の進め方はIssue本文とこの文書を使う。
+
+manifestの再固定は個別監査で行わない。将来version検討用の候補は次で生成できる：
+
+```sh
+node scripts/create-effect-audit-manifest.mjs --output=artifacts/remotion/audits/candidate
+```
+
+生成scriptはsourceのcommitを確認し、登録・定義位置をNode TypeScript strip/Acornで照合する。
+experimental警告はあり得るが計測・描画は行わない。後のHEADではsourceRevisionが変わるため、
+候補を自動採用せず別versionと既存結果の再照合を設計する。

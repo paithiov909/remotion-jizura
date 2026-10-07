@@ -138,7 +138,7 @@ Style.trackの明示があれば自動生成trackを上書きする。
 それ以外はcenterの生成値を使う。この「明示」の情報を解決済みplanに残す。
 Styleとfontを先に解決してから計測し、centerの自動改行にもemphasis範囲を追従させる。
 centerは明示改行を境界として保持し、各行に旧splitLines/splitWordsを適用する。
-段階06で「単一Cut文字列は改行を保持」の契約を優先し、旧splitLinesの複数行全体の再分割とは区別した。
+単一Cut文字列の改行を保持し、複数行全体を再分割しない。
 palette.bgはdecorの明暗判定用で、CutごとにSceneの基底背景を塗り直す指定ではない。
 強調はglyphのfillをemphasisColorに変更するだけ。文字サイズ・font・時間・seedを変えない。
 旧plannerの「強調が抽選の重みを変える」挙動は採用しない。
@@ -166,6 +166,5 @@ cleanupでScene所有faceと待機handleを解放し、caller登録faceは保持
 同じ入力・font資源・寸法/fps・browser/backendでの同frameは、逆seek、再mount、cache再生成で
 履歴に依存しない。CSS表示拡縮は計測/seedを変えない。別font/OS/GPU/browserで同じ画素になる保証はない。
 1080p文字端差、software WebGL2時の文字再現性・画像有効時性能は
-[未解決の技術課題](RENDERING-ISSUES.md)。数値numCuts、grapheme組版、Cut重複/transition、
+[未解決の技術課題](https://github.com/paithiov909/remotion-jizura/issues/11)。数値numCuts、grapheme組版、Cut重複/transition、
 音声/LRC/BPM処理、AE/CEP連携は対応しない。
-内部plan/geometry/cache設計と過去acceptanceは[履歴](API-HISTORY.md#非公開の計画と描画境界)へ分ける。

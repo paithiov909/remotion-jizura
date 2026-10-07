@@ -28,13 +28,13 @@ Canvas2D backend。targetを毎回clearしてsourceを帯単位で描き、端�
 空の背景を塗らず、alphaを持つ画像をそのまま移動する。旧sliceの重ね描き/alphaGuardとは
 異なる適応で、旧pixel・旧planner/seed互換は主張しない。setupはnull、独自buffer/履歴なし。
 targetとchain資源はRemotionが所有し、文字用の資源hookは追加しない。
-同targetへの効果は配列順。blur→sliceとslice→blurの違いを実測した。
+同targetへの効果は配列順。blur→sliceとslice→blurは別の加工順になる。
 Standard schemaはRemotionのInteractivitySchemaで、独自effectのEffectSchemaではない。
 
 JIZURA接続は利用側の単一 `HtmlInCanvas` wrapperを採用した。
 通常canvasへeffects propsを付けたり、内部refを取得するAPIは追加しない。
 `background={null}` のSceneを包めば歌詞/decor層、背景色付きSceneなら背景込みになる。
-wrapper外のDOM/背景は加工対象外。複数Scene/任意DOM全合成の保証は今回未測定。
+wrapper外のDOM/背景は加工対象外。複数Scene/任意DOM全合成は保証しない。
 独立画像は公開 `CanvasImage` で同factoryを使用する。
 
 [実例](../../examples/image-effects/ImageEffects.tsx)は同じCut宣言を
@@ -43,7 +43,7 @@ resolveSceneへ渡し、解決済み `[from,end)`、Cut seed、frame-fromから�
 これはcaller側のsidecarで、新しいCut.fx/decor指定や保存project契約ではない。
 
 Chrome149以降のHTML-in-Canvas flag、採用Remotion4.0.532を前提とする試作。
-実測はChrome154/Linux、pixelDensity1、blur WebGL2をswangle、sliceを2dで行った。
+比較harnessはpixelDensity1、blur WebGL2をswangle、sliceを2dで使用する。
 採用実装はHtmlInCanvasのnestingを拒否する。portableな汎用DOM加工保証には広げない。
 font/初回Canvas描画は既存Sceneの待機、capture/chain/paintはHtmlInCanvasの待機に従い、
 別のsetTimeoutによるproduction描画同期や新しい出力callbackを設けない。
@@ -63,5 +63,5 @@ export const GlitchedImage = () => {
 
 標準blurは別package `@remotion/effects@4.0.532`からimportする。
 そのschema/default/editor rangeをsliceの入力契約と混ぜない。
-描画/取得丸め・Studio保存の過去の実測範囲は[10の結果](10-remotion-effects.md)、
-1080p/swangle/performanceの未解決条件は[技術課題](RENDERING-ISSUES.md)。
+描画比較のbackend・取得条件は[PORTING](PORTING.md)。
+1080p/swangle/performanceの未解決条件は[技術課題](https://github.com/paithiov909/remotion-jizura/issues/11)。
