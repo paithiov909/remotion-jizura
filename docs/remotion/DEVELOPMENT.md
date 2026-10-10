@@ -6,7 +6,9 @@
 
 ## Setupと出力
 
-Node26.10.0/npm11.19.1、React/React DOM19.3.0、Remotion関連4.0.532、root lockfileを使う。
+環境に導入済みのNode.js/npmとroot lockfileを使う。Node/npmのバージョンは固定しない。
+依存パッケージのNode互換性要件は満たす必要がある。CIでは最新リリースのNodeを使う。
+React/React DOM19.3.0、Remotion関連4.0.532を使う。
 
 ```sh
 npm ci

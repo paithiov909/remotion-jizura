@@ -3,7 +3,7 @@
 > Retained reference-build instructions. This branch now develops a Remotion canvas package; these commands validate the old JIZURA source, not that future package. See [the current work entry](../../../../docs/remotion/README.md).
 
 Install dependencies at the Remotion repository root; run the legacy commands
-from `legacy/jizura/`, or use `npm run check:legacy` at the root. Use **Node 26.10.0** (`.node-version`, npm 11.19.1 checked) and **Python 3** (3.14.7 checked). The npm engine check accepts Node 26.10+ within major 26; only 26.10.0 was exercised for task 03. Native Node TypeScript stripping runs the `.mts` orchestration; `npm run typecheck` separately checks its types. Vite 8.3.1, TypeScript 7.0.2, Acorn 8.18.0 and Node types are pinned in the single Remotion repository root lockfile.
+from `legacy/jizura/`, or use `npm run check:legacy` at the root. Use the **Node.js/npm installed in your environment** and **Python 3**. Node/npm versions are not pinned; Node must satisfy the dependencies' compatibility requirements and support native TypeScript stripping to run the `.mts` orchestration. `npm run typecheck` separately checks its types. Vite 8.3.1, TypeScript 7.0.2, Acorn 8.18.0 and Node types are pinned in the single Remotion repository root lockfile.
 
 ```sh
 npm ci --prefix ../..

@@ -22,7 +22,8 @@ npm install /absolute/path/to/remotion-jizura-0.1.0-alpha.0.tgz react@19.3.0 rea
 npm install @remotion/player@4.0.532
 ```
 
-Node must be `>=26.10.0 <27`; repository development uses Node26.10.0/npm11.19.1.
+Use Node.js and npm supported by the dependencies; this repository does not pin
+their versions.
 React, React DOM and Remotion versions above are the supported peer combination.
 Use matching versions for any additional `@remotion/*` packages. Import from
 `remotion-jizura`; CommonJS and deep imports are unsupported.

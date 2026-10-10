@@ -14,7 +14,7 @@ python3 -m venv /tmp/jizura-task02-python
 /tmp/jizura-task02-python/bin/python dev/cep-offline-spike/browser_test.py --browser /usr/bin/google-chrome
 ```
 
-Task 03 consolidated the spike into the root dependency tree and shared classic Vite configuration/packaging validation. Use Node 26.10.0, Python and an installed Chrome/Chromium; task 02's historical environment is recorded in [the decision record](../../docs/v1x/CEP-OFFLINE-DECISION.md). No downloaded browser is required. Pass the installed browser path explicitly on another OS. The small package manifest only marks the ESM boundary; do not install dependencies in this directory.
+Task 03 consolidated the spike into the root dependency tree and shared classic Vite configuration/packaging validation. Use Node.js/npm installed in your environment, Python and an installed Chrome/Chromium; task 02's historical environment is recorded in [the decision record](../../docs/v1x/CEP-OFFLINE-DECISION.md). No downloaded browser is required. Pass the installed browser path explicitly on another OS. The small package manifest only marks the ESM boundary; do not install dependencies in this directory.
 
 All outputs and raw results go into ignored `dist/task02/`:
 

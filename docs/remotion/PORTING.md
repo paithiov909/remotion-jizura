@@ -6,7 +6,7 @@
 
 ## 実行と前提
 
-repo root、Node26.10.0、root lockfileの依存、local Chrome、ffmpeg/ffprobeが必要。
+repo root、環境に導入済みのNode.js、root lockfileの依存、local Chrome、ffmpeg/ffprobeが必要。
 package READMEの[固定font取得](DEVELOPMENT.md#比較フォントとpreview)で
 `npm run prepare:assets`で`.cache/remotion/fonts/NotoSansJP.ttf`とOFLを準備できる。
 描画harnessも起動時に不足分を取得し、両方のhashを検証する。

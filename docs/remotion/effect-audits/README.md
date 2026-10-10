@@ -129,7 +129,7 @@ source調査・schema確認と、実装・font計測・描画・採用判断を�
 
 ## 実行方法
 
-repository rootでNode26.10.0とroot依存を使用する。通常package CIへ監査を追加しない。
+repository rootで環境に導入済みのNode.jsとroot依存を使用する。通常package CIへ監査を追加しない。
 
 ```sh
 # 固定sourceと対象の照合・現在のローカル結果を途中集計。

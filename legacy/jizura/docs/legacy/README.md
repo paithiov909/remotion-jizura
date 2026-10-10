@@ -412,7 +412,7 @@ npm run build:cep            # 日英ローカル拡張と ZIP → dist/cep/
 ```
 バージョンはリポジトリ直下の `VERSION` に書きます（ビルドのときに画面・AE パネル・CEP 版に入ります）。変えたときは `CHANGELOG.md` にも追記してください。README の見出しをたたむ形にするには `python3 tools/fold_readme.py README.md` を使います（新しい見出しは `<details>` の形で書き足してください）。
 
-v1.x 移行のビルドは Node.js 26.10.0（`.node-version`）と Python 3 を使います。出力はすべて無視対象の `dist/` に置き、生成物をコミットしません。ブラウザ検証の準備、旧ビルドとの境界、公開前に残る作業は [ビルド手順](../v1x/BUILD.md) を参照してください。AE 検査はモックであり、実機 After Effects の確認は別途必要です。表現部品の説明は `docs/EXPRESSION_PACKS.md`、テスト用ツールは `dev/` にあります。
+v1.x 移行のビルドは環境に導入済みの Node.js/npm と Python 3 を使います。Node/npm のバージョンは固定しません。出力はすべて無視対象の `dist/` に置き、生成物をコミットしません。ブラウザ検証の準備、旧ビルドとの境界、公開前に残る作業は [ビルド手順](../v1x/BUILD.md) を参照してください。AE 検査はモックであり、実機 After Effects の確認は別途必要です。表現部品の説明は `docs/EXPRESSION_PACKS.md`、テスト用ツールは `dev/` にあります。
 
 <details>
 <summary><h3>自分のリポジトリで公開する（フォークした場合など）</h3></summary>

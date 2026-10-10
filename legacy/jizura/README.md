@@ -72,7 +72,7 @@ AE/CEP連携は対象外。大きなプロジェクト構造・導入・配布�
 
 ## 既存コードの検証
 
-Node 26.10.0（`.node-version`）とPython 3を使います。
+環境に導入済みのNode.js/npmとPython 3を使います。Node/npmのバージョンは固定しません。
 
 ```sh
 cd ../..
