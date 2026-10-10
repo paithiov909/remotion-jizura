@@ -3,6 +3,10 @@
 全commandsはrepo rootで実行する。
 `npm run check`は通常契約を検査する。新しいeffectの網羅的描画をCIへ追加しない。
 
+静的サイトの`npm run site:check`は媒体生成なしの型・掲載対応検査。
+`site:media`→`site:build`→`site:test`は独立したopt-inの媒体生成・静的配信/ブラウザ確認で、
+通常package checksの前提にはしない。対象指定・base・実施範囲は[siteガイド](../../site/README.md)を参照する。
+
 | 入口 | 対象・依存 | 実行量と意味 |
 | --- | --- | --- |
 | `npm run check` / `npm test` | root依存、TS/TSX、ESM/d.ts build。下記明示リスト | 共通契約・全factoryの軽い利用可能性。実font/期待画像の証拠ではない |

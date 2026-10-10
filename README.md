@@ -138,8 +138,11 @@ underline. Full parameter bounds and limitations are in the
 - [Catalog/search](docs/remotion/REFERENCE-CATALOG.md): search ID/name/text/group/origin; import a factory to execute it.
 - [Errors](docs/remotion/REFERENCE-ERRORS.md): codes, paths and font diagnosis.
 
-The public catalog URL is **not yet available**. A [local catalog example](examples/catalog/README.md) has 17 drawing
-previews. Same-environment determinism does not guarantee identical pixels across
+The public site URL is **not yet available**. The [package site](site/README.md)
+provides Japanese/English introductions and 17 fixed motion demos, with Players
+loaded on request and rendered videos for HTML-in-Canvas examples. Build and
+preview it locally using the site guide. Same-environment determinism does not
+guarantee identical pixels across
 fonts, OSes, browsers or GPUs. Known high-resolution/backend/performance limits
 remain in the [rendering/performance issue](https://github.com/paithiov909/remotion-jizura/issues/11).
 

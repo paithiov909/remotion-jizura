@@ -65,4 +65,6 @@ conditionsはレコード説明として残るが専用filterではない。
 packageにvisual/route/movie/preview URLはない。ローカル17描画は例側
 [presentation.ts](../../examples/catalog/presentation.ts)がgroup/idをkeyに保持する。
 [例の操作・生成手順](../../examples/catalog/README.md)は開発用で、公開asset配布の仕様ではない。
-公開catalog URLは未提供。サイト専用の入力・media・code・noticeはpackage metadataとは別に管理する。
+公開site URLは未提供。[パッケージサイト](../../site/README.md)は日英の紹介と17件の固定デモを持つ。
+文字系15件は再生操作後にPlayerを読み込み、画像系2件は生成済み動画で閲覧する。
+サイト専用の入力・翻訳・media・code・noticeはpackage metadataとは別に管理する。

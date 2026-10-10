@@ -54,7 +54,12 @@
     "spike:browser": "npm --prefix legacy/jizura run spike:browser",
     "test:effect": "node scripts/test-effect.mjs",
     "validate:effect": "node tests/port-validation.mjs",
-    "check:consumer": "node tests/consumer-validation.mjs"
+    "check:consumer": "node tests/consumer-validation.mjs",
+    "site:dev": "npm run build && node site/tools.mjs dev",
+    "site:media": "npm run build && node site/tools.mjs media",
+    "site:build": "npm run build && node site/tools.mjs build",
+    "site:check": "npm run build && tsc --project site/tsconfig.json && node site/tools.mjs check",
+    "site:test": "node site/test.mjs"
   },
   "repository": {
     "type": "git",
