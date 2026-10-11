@@ -2,6 +2,8 @@ import {itemSeed} from '../core/random.js';
 import type {PreparedCut} from '../core/scene-plan.js';
 import type {FrameState} from '../core/frame.js';
 import type {FrameItem} from '../canvas/frame.js';
+import {waveChar, orbitSmallChar, dangleChar} from './motion-hold.js';
+import {spinChar, fadeStaggerChar, waveInChar} from './motion-enter.js';
 import {E, clamp, lerp, rs, r, TAU, DEG} from './math.js';
 export type CharTransform = {hide?: boolean; s?: number; rot?: number; dx?: number; dy?: number; a?: number};
 export type PieceTransform = {dx: number; dy: number; rot: number; s: number; st: number; sdir: number; a: number};
@@ -38,6 +40,9 @@ export function applyMotion(item: FrameItem, cut: PreparedCut, state: FrameState
   // Enter measures BEFORE breathe, as mainDraw does; glyphs are then re-laid out.
   if (state.applyEnter && cut.enter?.id === 'pop') motion.chars = item.glyphs.map(g => popChar(seedFor(cut.enter!), g.i, item.glyphs.length, state.pIn));
   if (state.applyEnter && cut.enter?.id === 'slideLeft') motion.chars = item.glyphs.map(g => slideLeftChar(g.i, item.glyphs.length, state.pIn, item.size));
+  if (state.applyEnter && cut.enter?.id === 'spin') motion.chars = item.glyphs.map(g => spinChar(seedFor(cut.enter!), g.i, item.glyphs.length, state.pIn));
+  if (state.applyEnter && cut.enter?.id === 'fadeStagger') motion.chars = item.glyphs.map(g => fadeStaggerChar(g.i, item.glyphs.length, state.pIn, item.size));
+  if (state.applyEnter && cut.enter?.id === 'waveIn') motion.chars = item.glyphs.map(g => waveInChar(g.i, item.glyphs.length, state.pIn, item.size));
   if (state.applyEnter && cut.enter?.id === 'wipe') {
     const width = Math.max(1, ...item.text.split('\n').map((_, li) => item.glyphs.filter(g => g.li === li).reduce((s, g, i, line) => s + g.w + (i < line.length - 1 ? item.track * item.size : 0), 0))) * item.sx;
     const height = item.text.split('\n').length * item.lead * item.size - (item.lead * item.size - item.size);
@@ -52,6 +57,12 @@ export function applyMotion(item: FrameItem, cut: PreparedCut, state: FrameState
     item.track = (item.track || 0) + 0.03 * Math.sin(state.evaluationSeconds! * TAU * 0.6) * state.holdAmount;
   }
   if (state.applyHold && cut.hold?.id === 'jitter') item.glyphs.forEach((g, i) => combine(jitterChar(seedFor(cut.hold!), state.step, g.i, item.size, state.holdAmount, cut.hold!.params.amount as number), i));
+  if (state.applyHold && cut.hold && ['wave', 'orbitSmall', 'dangle'].includes(cut.hold.id)) {
+    const k = state.holdAmount * (cut.hold.params.amount as number), seconds = state.evaluationSeconds!;
+    item.glyphs.forEach((g, i) => combine(cut.hold!.id === 'wave' ? waveChar(g.i, item.size, seconds, k)
+      : cut.hold!.id === 'orbitSmall' ? orbitSmallChar(seedFor(cut.hold!), g.i, item.size, seconds, k)
+      : dangleChar(seedFor(cut.hold!), g.i, item.size, item.sy, seconds, k), i));
+  }
   if (state.applyExit && cut.exit?.id === 'shrink') {
     const e = E.inCubic(state.pOut);
     item.size *= 1 - e * 0.96; item.track -= e * 0.2;

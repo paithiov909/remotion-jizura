@@ -10,7 +10,7 @@
 | --- | --- |
 | Scene/Cut、props、時間、font、Style、Canvas | [Scene reference](REFERENCE-SCENE.md) |
 | parseLines、構造化text、強調、escape、上限 | [Text reference](REFERENCE-TEXT.md) |
-| 12組み込みfactory、params、seed、組み合わせ制約 | [Effects reference](REFERENCE-EFFECTS.md) |
+| 18組み込みfactory、params、seed、組み合わせ制約 | [Effects reference](REFERENCE-EFFECTS.md) |
 | caller定義、context、geometry出力、inspection | [Custom/inspection reference](REFERENCE-CUSTOM.md) |
 | sliceGlitch、画像component、Chrome条件 | [Image reference](REFERENCE-IMAGE.md) |
 | catalog fields、検索、local/site境界 | [Catalog reference](REFERENCE-CATALOG.md) |
@@ -120,13 +120,13 @@ const still = <JizuraCut text="静止"
 | group | 自動候補順 | 明示追加 | 無効化 |
 | --- | --- | --- | --- |
 | layout | center | mixed、独自layout | 不可 |
-| enter | pop/wipe（等確率） | slideLeft、独自enter | null |
-| hold | breathe | jitter、独自hold | null |
+| enter | pop/wipe（等確率） | slideLeft/spin/fadeStagger/waveIn、独自enter | null |
+| hold | breathe | jitter/wave/orbitSmall/dangle、独自hold | null |
 | exit | drift | shrink、独自exit | null |
 | decor | kasumi/checkerStripから1個（等確率） | brackets、独自decor | [] |
 
 IDまたはfactory宣言で指定する。decorは最大16個の配列、重複可。
-12文字/decor factoryは`{seed?, params?}`を受け、0/falseを保持する。
+18文字/decor factoryは`{seed?, params?}`を受け、0/falseを保持する。
 未指定paramsを解決時に補完し、部分固定で他の乱数位置をずらさない。
 宣言生成はDOM/font/Canvas/PRNGへアクセスしない。未知key/不正group/ID/paramsはE_EFFECT。
 無効化にfalse/空文字/auto/none、decorにnullは使えない。
@@ -160,7 +160,7 @@ frameはcallerが渡すCut-local整数。前frameに依存せず水平帯をwrap
 HtmlInCanvas接続は採用Remotion/Chrome/flag条件付きの試作で、Scene/Cutへeffects propを追加しない。
 既定値・範囲と実行要件は[Image reference](REFERENCE-IMAGE.md)。
 
-`getEffectCatalog()`は13件のfreeze済み利用情報。`searchEffects(query?, entries?)`は
+`getEffectCatalog()`は19件のfreeze済み利用情報。`searchEffects(query?, entries?)`は
 text/id/name/group/originのAND、source順のreadonly結果を返す。idはNFKC/case-insensitive完全一致。
 実行コードや候補登録ではない。用途タグ/用途filter/visualは廃止済み。
 独自factory.metadata.tagsは定義APIに残る。詳細は[Catalog reference](REFERENCE-CATALOG.md)。

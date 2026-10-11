@@ -6,6 +6,7 @@ export type PortCase = {
   text: string; width: number; height: number; fps: number;
   duration: number; from: number; enter: number; exit: number;
   seed: number; background: string | null; motionFps: number | null;
+  motionMixed?: boolean; motionBreathe?: boolean; motionShrink?: boolean; motionPop?: boolean; holdAmount?: number; motionSy?: number;
   mixed?: Partial<MixedParams>; jitterAmount?: number; brackets?: Partial<BracketsParams>; extraFrames?: number[];
   layout?: Partial<CenterParams>; decor?: Partial<DecorParams>;
   custom?: {offset: number; amplitude: number; cycles: number; thickness: number; accent: boolean};
@@ -66,6 +67,30 @@ export const portCases: readonly PortCase[] = [
   c('batch', 'batch', 'All five plus per-item geometry/alpha/seeds; serial/parallel.', {enter: 8, exit: 10, text: '新しい*朝*ABC！', seed: 1234, video: true, parallel: true}),
   c('mixed-breathe-shrink', 'mixed-breathe-shrink', 'Mixed items with original breathe and shrinking item centers.', {exit: 10, text: '新しい*朝*ABC！？'}),
 
+  ...['spin', 'fadeStagger', 'waveIn'].flatMap(preset => {
+    const motion = {text: '文字が動く、景色が変わる', duration: 96, enter: 18, exit: 0, seed: 1234, legacy: true};
+    return [
+      c(preset, preset, 'Fixed entry demo; all phase boundaries and decoded movie samples.', {...motion, video: true, extraFrames: [4, 8, 10, 14, 18]}),
+      c(`${preset}-single`, preset, 'One glyph and short Cut with breathe/shrink composition, seed zero.', {...motion, text: '*朝*', seed: 0, duration: 7, enter: 2, exit: 2, motionBreathe: true, motionShrink: true, extraFrames: [2, 3, 5, 6]}),
+      c(`${preset}-portrait`, preset, 'Spaces, fullwidth space, newline and unequal Latin advances/emphasis; quantized transparent.', {...motion, text: 'Wi *朝* A　i\nかな 夜', width: 360, height: 640, seed: 4294967295, background: null, motionFps: 12, extraFrames: [7, 8, 9, 10]}),
+      c(`${preset}-mixed`, preset, 'One-glyph items use index zero and parent seed; item/glyph rotation composition.', {...motion, text: '朝*Wi*かな！？', motionMixed: true, mixed: {mode: 'wave', rotAmp: 20}, extraFrames: [8, 10]}),
+      c(`${preset}-composed`, preset, 'Enter measured before breathe, then hold/exit and one glyph re-layout.', {...motion, text: '朝 Wi\n*希望*かな', seed: 0, exit: 18, motionBreathe: true, motionShrink: true, extraFrames: [8, 10, 17, 18, 86, 94]}),
+      c(`${preset}-d1`, preset, 'D1 static fallback and gap/Scene-end clear.', {...motion, text: '*朝*', duration: 1, enter: 0, exit: 0, background: null}),
+    ];
+  }),
+  ...['wave', 'orbitSmall', 'dangle'].flatMap(preset => {
+    const motion = {text: '文字が動く、景色が変わる', duration: 96, enter: 0, exit: 0, seed: 1234, legacy: true};
+    return [
+      c(preset, preset, 'Fixed hold demo; startup ramp, continuous phase and decoded movie samples.', {...motion, video: true, extraFrames: [3, 7, 8, 9, 10, 40, 41, 42, 48, 72]}),
+      c(`${preset}-single`, preset, 'One glyph/short Cut and high strength with pop/shrink composition, seed zero.', {...motion, text: '*朝*', seed: 0, duration: 7, enter: 2, exit: 2, motionPop: true, motionShrink: true, holdAmount: 2, extraFrames: [2, 3, 5, 6]}),
+      c(`${preset}-portrait`, preset, 'Multiline glyph index continuity, unequal Latin/emphasis; high amount/quantized transparent.', {...motion, text: 'Wi *朝* A　i\nかな 夜', width: 360, height: 640, seed: 4294967295, background: null, motionFps: 12, holdAmount: 2, extraFrames: [7, 8, 9, 10]}),
+      c(`${preset}-mixed`, preset, 'One-glyph items use index zero and parent seed; item/glyph rotation composition.', {...motion, text: '朝*Wi*かな！？', motionMixed: true, mixed: {mode: 'wave', rotAmp: 20}, extraFrames: [8, 10, 40]}),
+      c(`${preset}-composed`, preset, 'Pop enter and shrinking exit with hold start/decay and glyph rotation composition.', {...motion, text: '朝 Wi\n*希望*かな', seed: 0, enter: 18, exit: 18, motionPop: true, motionShrink: true, extraFrames: [8, 10, 17, 18, 20, 24, 86, 94]}),
+      c(`${preset}-zero`, preset, 'Amount zero is no transform at every hold phase.', {...motion, holdAmount: 0, background: null, extraFrames: [7, 8, 40]}),
+      c(`${preset}-d1`, preset, 'D1 static fallback and gap/Scene-end clear.', {...motion, text: '*朝*', duration: 1, enter: 0, exit: 0, background: null}),
+    ];
+  }),
+  c('dangle-scaled', 'dangle', 'Existing public layout sy=1.6; top pivot includes item vertical scale.', {text: '*朝*WI', duration: 96, seed: 1234, motionSy: 1.6, holdAmount: 2, legacy: false, extraFrames: [7, 10, 40]}),
 ];
 export function getPortCase(id: string): PortCase {
   const value = portCases.find(entry => entry.id === id);

@@ -21,6 +21,8 @@ const flags = Object.fromEntries(process.argv.slice(2).map(arg => {
 }));
 const effectPresets = {center: ['center'], pop: ['pop'], wipe: ['wipe'], drift: ['drift'], breathe: ['breathe'],
   kasumi: ['kasumi'], checkerStrip: ['checker'], mixed: ['mixed'], slideLeft: ['slideLeft'], shrink: ['shrink'],
+  wave: ['wave'], orbitSmall: ['orbitSmall'], dangle: ['dangle'],
+  spin: ['spin'], fadeStagger: ['fadeStagger'], waveIn: ['waveIn'],
   jitter: ['jitter'], brackets: ['brackets','brackets-pop'], offsetLines: ['custom'], glyphWave: ['custom'], boxRule: ['custom']};
 const effectsFor = spec => spec.kind === 'image'
   ? [...(spec.image.mode !== 'standard' ? ['sliceGlitch'] : []), ...(spec.image.mode !== 'glitch' ? ['blur'] : [])]
@@ -108,7 +110,7 @@ try {
   for (const file of ['port-cases.ts', 'port-model.tsx', 'port-entry.jsx', 'port-composition.tsx', 'port-metrics.mjs', 'port-validation.mjs', 'effect-reference.jsx', 'batch-gates.jsx']) {
     report.sources.push({file: `tests/${file}`, sha256: hash(await readFile(path.join(import.meta.dirname, file)))});
   }
-  for (const file of ['src/canvas/mixed.ts', 'src/canvas/effect-frame.ts', 'src/effects/motion.ts', 'src/effects/decor.ts', 'src/effects/batch-schema.ts', 'legacy/jizura/effects/core/layouts.ts', 'legacy/jizura/effects/core/animation.ts', 'legacy/jizura/effects/core/decor.ts', 'legacy/jizura/effects/packs/enter.ts']) report.sources.push({file, sha256: hash(await readFile(path.join(repo, file)))});
+  for (const file of ['src/canvas/mixed.ts', 'src/canvas/effect-frame.ts', 'src/effects/motion.ts', 'src/effects/motion-enter.ts', 'src/effects/motion-hold.ts', 'src/effects/decor.ts', 'src/effects/batch-schema.ts', 'legacy/jizura/effects/core/layouts.ts', 'legacy/jizura/effects/core/animation.ts', 'legacy/jizura/effects/core/decor.ts', 'legacy/jizura/effects/packs/enter.ts', 'legacy/jizura/effects/packs/exit.ts', 'legacy/jizura/effects/packs/exitB.ts']) report.sources.push({file, sha256: hash(await readFile(path.join(repo, file)))});
   if (previous) {
     assert.equal(previous.status, 'passed', 'Previous run incomplete');
     assert.deepEqual(previous.environment, report.environment, 'Regression environment differs; use visual assessment for different conditions');
@@ -206,7 +208,7 @@ try {
         concurrency: 1, codec: 'h264', crf: 1, pixelFormat: 'yuv444p'});
       const stream = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate,nb_frames,duration', '-of', 'json', file], {encoding: 'utf8'})).streams[0];
       assert.deepEqual([stream.width, stream.height, stream.r_frame_rate, Number(stream.nb_frames)], [spec.width, spec.height, `${spec.fps}/1`, sceneDuration(spec)]);
-      const decoded = execFileSync('ffmpeg', ['-v', 'error', '-threads', '1', '-i', file, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {maxBuffer: 64 * 1024 * 1024});
+      const decoded = execFileSync('ffmpeg', ['-v', 'error', '-threads', '1', '-i', file, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {maxBuffer: spec.width * spec.height * 3 * sceneDuration(spec) + 1024 * 1024});
       assert.equal(decoded.length, spec.width * spec.height * 3 * sceneDuration(spec));
       const sampleFrames = record.frames.filter(f => f < sceneDuration(spec));
       const selection = sampleFrames.map(f => `eq(n\\,${f})`).join('+');

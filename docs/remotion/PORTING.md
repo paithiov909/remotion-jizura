@@ -26,7 +26,7 @@ node tests/port-validation.mjs --case=mixed,slideLeft,shrink,jitter,brackets,bat
 node tests/port-validation.mjs --case=center,custom,image-combined --stills-only --compare-to=/absolute/path/to/artifacts/remotion/stage12/run-XXXXXX
 ```
 
-明示`--all`の全runは44case/14動画。無指定はusage/一覧のみ。`video:true`を指定したcaseは自動でMP4を取得する。
+全case/動画対象は`--list`とcase定義で確認する。明示`--all`でのみ全runを実行する。無指定はusage/一覧のみ。`video:true`を指定したcaseは自動でMP4を取得する。
 `--stills-only`は動画取得だけを省略し、代表PNG・seek/remount・negative gate・指定caseの
 並列比較は実行する。`--output=artifacts/remotion/stage13`は保存先parentだけを変え、run directoryを毎回新規作成する。
 全case全parameter全frameの総当たりではない。
