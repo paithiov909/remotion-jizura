@@ -9,19 +9,19 @@ searchEffects(query?: CatalogQuery, entries?: readonly CatalogEntry[]): readonly
 // CatalogQuery: text?, id?, name?, group?, origin?
 ```
 
-package catalogはbuiltin文字/decor12件＋native sliceGlitch1件の13件。
+package catalogはbuiltin文字/decorとnative画像effectを含む。
 同じ深いfreeze済みJSON一覧を返す。記録は実行宣言でもfactory lookupでもない。
-実際のfactoryをimportして利用する。自動選択7件/候補順/seedへ影響しない。
-caller3定義と標準blurはローカル例が第二引数へ供給するもので、packageへ登録しない。
+実際のfactoryをimportして利用する。自動選択の候補集合/候補順/seedへ影響しない。
+caller定義と標準blurはローカル例が第二引数へ供給するもので、packageへ登録しない。
 
 ## レコード
 
 | field | 契約 |
 | --- | --- |
-| group/id/name/description | 実行group、識別子、名前、自由な動作説明。groupは文字5groupまたはimage |
+| group/id/name/description | 実行group、識別子、名前、自由な動作説明。groupはlayout/enter/hold/exit/decorまたはimage |
 | kind | layout/motion/decor/image |
 | origin | builtin/caller-example/native-image/standard-image |
-| status/autoSelect | implemented / 自動候補へ参加する事実。trueは初期7件のみ |
+| status/autoSelect | implemented / 自動候補へ参加する事実。trueは自動選択の候補に含まれるeffect |
 | backend/layer | backendは全件必須の2d/webgl2。decorのlayerはback/front |
 | conditions/constraints | font-ready Canvas、caller import、画像component、Chrome/flag/WebGL2等の実行要件と制約。寸法/言語/例のseedを必須としない |
 | parameters | key別CatalogParameter。下記の型/既定/用途/範囲を説明する |
@@ -62,7 +62,9 @@ conditionsはレコード説明として残るが専用filterではない。
 
 ## ローカル例と公開サイトの境界
 
-packageにvisual/route/movie/preview URLはない。ローカル17描画は例側
+packageにvisual/route/movie/preview URLはない。ローカル描画は例側
 [presentation.ts](../../examples/catalog/presentation.ts)がgroup/idをkeyに保持する。
 [例の操作・生成手順](../../examples/catalog/README.md)は開発用で、公開asset配布の仕様ではない。
-公開catalog URLは未提供。サイト専用の入力・media・code・noticeはpackage metadataとは別に管理する。
+公開site URLは未提供。[パッケージサイト](../../site/README.md)は日英の紹介と固定デモを持つ。
+文字系のデモは再生操作後にPlayerを読み込み、HtmlInCanvasを使う画像デモは生成済み動画で閲覧する。
+サイト専用の入力・翻訳・media・code・noticeはpackage metadataとは別に管理する。

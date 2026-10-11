@@ -6,6 +6,10 @@
 
 ## Setupと出力
 
+パッケージ紹介・モーションの静的サイトは[siteガイド](../../site/README.md)を参照する。
+`site:media`で媒体を独立生成し、`site:build`でignoredの`artifacts/remotion/catalog-site/`へ出力する。
+既存Player middlewareや過去の描画reportは不要。公開URLは未提供。
+
 環境に導入済みのNode.js/npmとroot lockfileを使う。Node/npmのバージョンは固定しない。
 依存パッケージのNode互換性要件は満たす必要がある。CIでは最新リリースのNodeを使う。
 React/React DOM19.3.0、Remotion関連4.0.532を使う。
