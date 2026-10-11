@@ -120,13 +120,13 @@ async function media(args) {
   const browser = await openBrowser('chrome', {browserExecutable, chromiumOptions});
   try {
     for (const demo of pending) {
-      console.log(`Rendering ${demo.key} (concurrency=1)`);
+      console.log(`Rendering ${demo.key}`);
       const common = {serveUrl, browserExecutable, chromiumOptions, puppeteerInstance: browser, logLevel: 'error'};
       const composition = await selectComposition({...common, id: assetStem(demo.key).replaceAll('.', '-')});
       await renderStill({...common, composition, frame: demo.frame, imageFormat: 'png', output: path.join(publicDir, demo.poster)});
       if (demo.movie) {
-        await renderMedia({...common, composition, outputLocation: path.join(publicDir, demo.movie), concurrency: 1, codec: 'h264', crf: 20, pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'png', muted: true});
-        execFileSync('ffmpeg', ['-v', 'error', '-threads', '1', '-i', path.join(publicDir, demo.movie), '-f', 'null', '-']);
+        await renderMedia({...common, composition, outputLocation: path.join(publicDir, demo.movie), codec: 'h264', crf: 20, pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'png', muted: true});
+        execFileSync('ffmpeg', ['-v', 'error', '-i', path.join(publicDir, demo.movie), '-f', 'null', '-']);
       }
       const assets = Object.fromEntries(await Promise.all([demo.poster, demo.movie].filter(Boolean).map(async name => [name, digest(await readFile(path.join(publicDir, name)))])));
       records[demo.key] = {fingerprint: fingerprint(data, demo), sourceRevision: data.sourceRevision,

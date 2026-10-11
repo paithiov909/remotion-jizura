@@ -38,7 +38,7 @@ npm run site:dev -- --base=/
 
 `site:dev`も先に媒体生成が必要。`site:build`は欠落・古い入力・hash不一致の媒体を拒否する。
 エラーで示されたkeyを再生成する。共有描画source/lockfileの変更は全デモを無効化する。
-生成は常にconcurrency1で順次実行する。16GB hostではChrome/render/build確認を重ねない。
+生成は順次実行する。16GB hostではChrome/render/build確認を重ねない。
 生成を通常package check/CIの前提にはしない。
 
 ## デモを追加・更新
