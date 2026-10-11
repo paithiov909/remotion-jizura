@@ -1,8 +1,8 @@
 # パッケージサイト
 
-パッケージ紹介と17件の固定モーションデモを、日本語・英語で提供する静的サイト。
-文字/decor/独自定義15件は、詳細ページで再生を押したあとにPlayerとfontを読み込む。
-HtmlInCanvasを使う画像2件は生成済みMP4を配信し、閲覧者のブラウザでは実行しない。
+パッケージ紹介と固定モーションデモを、日本語・英語で提供する静的サイト。
+文字/decor/独自定義のデモは、詳細ページで再生を押したあとにPlayerとfontを読み込む。
+HtmlInCanvasを使う画像デモは生成済みMP4を配信し、閲覧者のブラウザでは実行しない。
 紹介・カテゴリ・検索結果は静止画のみ。初期言語は日本語。
 公開URLはまだなく、Pagesのdeployは別途行う。
 
@@ -72,8 +72,8 @@ source revisionはbuild時のHEADで、描画sourceの未commit変更もsource f
 媒体ごとのrevisionは生成時のHEADであり、fingerprintを実装一致の検査に使う。
 コード・公開リンク・font URLは指定baseを使う。`localhost`や`/catalog-media`には依存しない。
 
-`site:check`は型・17件の翻訳/parameter/code/source対応を検査する軽い入口。
-`site:test`は直近buildに対し、全HTML/リンク、15Player、2動画、deferred通信、検索/言語、
+`site:check`は型・掲載デモの翻訳/parameter/code/source対応を検査する軽い入口。
+`site:test`は直近buildに対し、全HTML/リンク、Playerと動画、deferred通信、検索/言語、
 失敗/再試行、スマートフォン幅、キーボードをChromeで確認する。
 結果とスクリーンショットはignored `artifacts/remotion/catalog-site-tests/`。
 媒体/fontの取得失敗はポスターを残して再試行できる。デモmoduleの取得失敗はページ再読み込みで回復する。

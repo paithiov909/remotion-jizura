@@ -46,15 +46,15 @@ npm run test:effect -- --all
 npm run validate:effect -- --all
 ```
 
-Nodeのbatchは`initial`（旧7）、`stage13`（新5）、`native`（slice）。
-描画batchは固定case IDの`initial`15、`stage13`21、`caller`3、`native`5。
+Nodeのbatchは`initial`（初期builtin）、`stage13`（追加builtin）、`native`（slice）。
+描画batchは`initial`、`stage13`、`caller`、`native`。各batchの対象caseは`--list`で確認する。
 無指定/`--list`はusageと一覧だけ。対象を指定せず`--stills-only`等を渡すとエラー。
 `--plan`は選択caseだけを表示して終了し、font/bundle/Chromeは準備しない。
 未知effect/case/batchは起動前に拒否する。
 
 描画の`--effect`は主対象presetの全条件caseを選ぶ。例：`slideLeft`はslideLeft/slide-single/
 slide-multiline、`sliceGlitch`はglitch/combined/reverse/independent。
-callerのoffsetLines/glyphWave/boxRuleは同じcustom3caseを共有する。
+callerのoffsetLines/glyphWave/boxRuleは同じcustom caseを共有する。
 combined/batch等の複合caseは`--case`または固定batchで明示する。
 同じcase内の補助layout/motion/decorとnegative gateは省略しない。
 Node固有テストでもhelper/旧core・packをimport/registerする固定コストは残るが、対象外testのassertionは実行しない。
@@ -94,10 +94,10 @@ batchは各5PNGを同環境のfresh local exportと照合し、各60frame動画�
 
 | 保全した入口 | 明示opt-in・依存 |
 | --- | --- |
-| `effect-browser.mjs` | `--all`、旧7件の固定283比較＋実export。`JIZURA_EFFECT_COMPARE_ONLY=1`も`--all`が必要 |
-| `custom-browser.mjs` | `--all`、caller3定義/22PNG、固定fontとChrome |
+| `effect-browser.mjs` | `--all`、初期effectの固定283比較＋実export。`JIZURA_EFFECT_COMPARE_ONLY=1`も`--all`が必要 |
+| `custom-browser.mjs` | `--all`、caller定義/22PNG、固定fontとChrome |
 | `image-effects-browser.mjs` | `--all`、native/標準blur/45PNG・動画・1080p、software WebGL2 |
-| `catalog-browser.mjs` | `--case=group/id,...`でfocused、`--all`で全17preview。全metadata/最小検索、選択previewと動画提供byte、既存生成媒体。[catalog契約](REFERENCE-CATALOG.md) |
+| `catalog-browser.mjs` | `--case=group/id,...`でfocused、`--all`で全preview。全metadata/最小検索、選択previewと動画提供byte、既存生成媒体。[catalog契約](REFERENCE-CATALOG.md) |
 | `image-effects-studio.mjs` | `--all`、稼働Studio/save backend/別bundle PNG |
 | `canvas-browser.mjs` / `frame-browser.mjs` / `scene-browser.mjs` | 共通rendererの固定suite。通常CI外、実font/Chrome/ffmpeg、sceneは120frame全比較。無指定の既存入口を維持 |
 | `studio-validation.mjs` / `retirement-browser.mjs` | 共通例/route/登録のfocused確認。通常CI外。Studio入口は稼働Studioが必要 |

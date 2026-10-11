@@ -4,9 +4,9 @@ Draw lyric motion directly on a Remotion canvas. Split text into timed Cuts,
 choose text layouts, entrances, holds, exits and decoration, and reproduce the
 same frame from fixed inputs and seeds.
 
-This ESM package is **0.1.0-alpha.0**. It includes twelve text/decor effects,
-caller-defined effects, configuration inspection, and an experimental native
-image effect. Audio analysis, LRC/BPM synchronization and beat snapping belong
+This ESM package is **0.1.0-alpha.0**. It includes text/decor effects,
+caller-defined effects, configuration inspection, and experimental native
+image effects. Audio analysis, LRC/BPM synchronization and beat snapping belong
 to your application. Legacy project/planner compatibility and AE/CEP integration
 are outside the package's scope.
 
@@ -65,7 +65,7 @@ registerRoot(Root);
 
 This creates three Cuts at `[0,20)`, `[20,40)` and `[40,60)` and colors `希望`
 with the emphasis color. Omitted effects are chosen reproducibly from the
-original seven candidates. Scene width/height default to the Composition;
+automatic candidate set. Scene width/height default to the Composition;
 Scene duration is always required.
 
 The Scene collects direct `JizuraCut` elements, arrays and Fragments. Build Cut
@@ -139,7 +139,7 @@ underline. Full parameter bounds and limitations are in the
 - [Errors](docs/remotion/REFERENCE-ERRORS.md): codes, paths and font diagnosis.
 
 The public site URL is **not yet available**. The [package site](site/README.md)
-provides Japanese/English introductions and 17 fixed motion demos, with Players
+provides Japanese/English introductions and fixed motion demos, with Players
 loaded on request and rendered videos for HTML-in-Canvas examples. Build and
 preview it locally using the site guide. Same-environment determinism does not
 guarantee identical pixels across
