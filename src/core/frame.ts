@@ -1,4 +1,5 @@
 import type {PreparedScene} from './scene-plan.js';
+import {MOTION} from '../effects/motion-definitions.js';
 import {integer} from './validation.js';
 
 export type FrameState = Readonly<{
@@ -34,7 +35,7 @@ export function evaluateFrame(scene: PreparedScene, frame: number): FrameState {
   const holdAmount = clamp((t - inDur * 0.85) / 0.25) * (1 - pOut);
   return {
     sceneActive, activeCutIndex: index, localFrame, evaluationSeconds: t, durationSeconds: dur,
-    enterSeconds: inDur, exitSeconds: outDur, step: Math.floor(t * 24 + 1e-6),
+    enterSeconds: inDur, exitSeconds: outDur, step: Math.floor(t * MOTION.jitterHz + 1e-6),
     pIn, pOut, holdAmount,
     applyEnter: cut.enter !== null && inDur > 0 && pIn < 1,
     applyHold: cut.hold !== null && holdAmount > 0,

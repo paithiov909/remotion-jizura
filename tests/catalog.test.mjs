@@ -19,7 +19,8 @@ test('minimal search combines id, name, tokens, group and origin without changin
   assert.deepEqual(api.searchEffects({id:'brea'}), []);
   assert.deepEqual(api.searchEffects({text:'not-an-effect'}), []);
   assert.deepEqual(api.searchEffects({group:'decor',origin:'native-image'}), []);
-  assert.deepEqual(api.searchEffects({text:'画像 wrap'}).map(e=>e.id), ['io.jizura.sliceGlitch']);
+  assert.deepEqual(api.searchEffects({text:'ＩＭＡＧＥ WRAP'}).map(e=>e.id), ['io.jizura.sliceGlitch']);
+  assert.deepEqual(api.searchEffects({text:'画像'}), []);
   assert.deepEqual(api.searchEffects({group:'hold'}), catalog.filter(e=>e.group==='hold'));
   assert.deepEqual(api.searchEffects({origin:'caller-example'}), []);
   const supplied = [...catalog].reverse();

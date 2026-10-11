@@ -1,5 +1,6 @@
 // Center reflow/fit from legacy/jizura/effects/core/layouts.ts. Explicit line breaks remain
 // boundaries; token objects carry original code-point emphasis through reflow.
+import {CENTER} from './center-definition.js';
 import {clamp} from '../effects/math.js';
 import type {PreparedCut, PreparedScene} from '../core/scene-plan.js';
 import {isHira, latinText} from '../core/scripts.js';
@@ -44,7 +45,7 @@ function splitLine(a: Token[], max: number): Token[][] {
 }
 export function centerText(cut: PreparedCut, width: number, height: number): {text: string; indices: number[]} {
   let index = 0;
-  const lines = cut.text.split('\n').flatMap(line => {const tokens = [...line].map(ch => ({ch, index: index++})); index++; return splitLine(tokens, width < height ? 5 : 11);});
+  const lines = cut.text.split('\n').flatMap(line => {const tokens = [...line].map(ch => ({ch, index: index++})); index++; return splitLine(tokens, width < height ? CENTER.portraitLineLimit : CENTER.landscapeLineLimit);});
   return {text: lines.map(l => l.map(t => t.ch).join('')).join('\n'), indices: lines.flatMap(l => l.map(t => t.index))};
 }
 export function itemBox(item: StaticItem, glyphs: readonly Glyph[] = item.glyphs): Box | null {

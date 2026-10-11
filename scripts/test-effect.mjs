@@ -1,6 +1,6 @@
 // Opt-in Node equations/geometry/endpoint checks. Routine tests use a separate list.
 import {spawnSync} from 'node:child_process';
-const effects = ['center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','jitter','brackets','sliceGlitch','spin','fadeStagger','waveIn','wave','orbitSmall','dangle'];
+const effects = ['center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','jitter','brackets','sliceGlitch','spin','fadeStagger','waveIn','wave','orbitSmall','dangle','offsetLines','glyphWave','boxRule','blur'];
 const args = process.argv.slice(2);
 const effectArg = args.find(a => a.startsWith('--effect='));
 const batchArg = args.find(a => a.startsWith('--batch='));
@@ -26,10 +26,12 @@ const formula = {center:'center ', pop:'pop formulas', drift:'drift formulas|fra
 for (const id of selected) {
   console.log(`Individual Node target: ${id}`);
   run(['catalog-individual'],null,id);
+  if (!['offsetLines','glyphWave','boxRule','blur'].includes(id)) run(['shared-definitions'],null,id);
   if (['mixed', 'kasumi', 'brackets'].includes(id)) run(['pilot-definitions'],null,id);
   if (formula[id]) run([['mixed','slideLeft','shrink','jitter'].includes(id)?'batch-individual':'effects-individual'],formula[id],id);
   if (id === 'sliceGlitch') run(['image-effects-individual'],null,id);
 }
+if (selected.some(id => ['offsetLines','glyphWave','boxRule','blur'].includes(id))) run(['development-catalog'],null,selected.filter(id => ['offsetLines','glyphWave','boxRule','blur'].includes(id)).join(','));
 if (args.includes('--reference') || args.includes('--all')) run(['text-individual','scene-plan-individual']);
 if (args.includes('--harness') || args.includes('--all')) run(['port']);
 console.log(`Individual Node targets: ${selected.join(',') || args.join(',')}; ${((performance.now()-start)/1000).toFixed(2)}s`);

@@ -1,3 +1,4 @@
+import {MOTION} from './motion-definitions.js';
 import {itemSeed} from '../core/random.js';
 import type {PreparedCut} from '../core/scene-plan.js';
 import type {FrameState} from '../core/frame.js';
@@ -13,12 +14,12 @@ export function popChar(seed: number, i: number, n: number, p: number): CharTran
   return q <= 0 ? {hide: true} : {s: E.outBack(q, 2.6), rot: (1 - E.outCubic(q)) * rs(seed | 0, i, 9) * 28};
 }
 export function slideLeftChar(i: number, n: number, p: number, size: number): CharTransform {
-  const d = n > 1 ? i / (n - 1) * 0.5 : 0, q = clamp((p - d) / 0.5);
+  const d = n > 1 ? i / (n - 1) * MOTION.slideStagger : 0, q = clamp((p - d) / 0.5);
   return q <= 0 ? {hide: true} : q >= 1 ? {} : {dx: -0.85 * size * (1 - E.outQuint(q)), a: Math.pow(clamp(q * 1.6), 1.6)};
 }
 export function jitterChar(seed: number, step: number, i: number, size: number, amt: number, amount: number): CharTransform {
-  const a = size * 0.025 * amt * amount;
-  return a < 0.2 ? {} : {dx: rs(seed | 0, step, i, 1) * a, dy: rs(seed | 0, step, i, 2) * a, rot: rs(seed | 0, step, i, 3) * 4 * amt};
+  const a = size * MOTION.jitterSize * amt * amount;
+  return a < MOTION.jitterThreshold ? {} : {dx: rs(seed | 0, step, i, 1) * a, dy: rs(seed | 0, step, i, 2) * a, rot: rs(seed | 0, step, i, 3) * MOTION.jitterDegrees * amt};
 }
 export function driftPiece(seed: number, ci: number, pj: number, size: number, elapsed: number, dur: number): PieceTransform | null {
   seed |= 0;
@@ -53,8 +54,8 @@ export function applyMotion(item: FrameItem, cut: PreparedCut, state: FrameState
     motion.bar = {x: edge, h: height * 1.3 + item.size * 0.2};
   }
   if (state.applyHold && cut.hold?.id === 'breathe') {
-    item.size *= 1 + 0.035 * Math.sin(state.evaluationSeconds! * TAU * 0.9) * state.holdAmount;
-    item.track = (item.track || 0) + 0.03 * Math.sin(state.evaluationSeconds! * TAU * 0.6) * state.holdAmount;
+    item.size *= 1 + MOTION.breatheSize * Math.sin(state.evaluationSeconds! * TAU * MOTION.breatheSizeHz) * state.holdAmount;
+    item.track = (item.track || 0) + MOTION.breatheTrack * Math.sin(state.evaluationSeconds! * TAU * MOTION.breatheTrackHz) * state.holdAmount;
   }
   if (state.applyHold && cut.hold?.id === 'jitter') item.glyphs.forEach((g, i) => combine(jitterChar(seedFor(cut.hold!), state.step, g.i, item.size, state.holdAmount, cut.hold!.params.amount as number), i));
   if (state.applyHold && cut.hold && ['wave', 'orbitSmall', 'dangle'].includes(cut.hold.id)) {

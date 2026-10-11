@@ -1,4 +1,7 @@
 import {createEffect, type InteractivitySchema} from 'remotion';
+import type {CatalogEntry} from '../catalog-types.js';
+import {imageParameters} from './catalog-adapters.js';
+import {freeze} from '../core/validation.js';
 import {h} from '../core/random.js';
 
 /** Image-space parameters, independent of glyph motion/decor declarations. */
@@ -21,13 +24,13 @@ const resolved = (params: SliceGlitchParams) => Object.fromEntries(Object.keys(d
 const numberField = (value: number, min: number, max: number, description: string, integer = false) =>
   ({type: 'number', default: value, min, max, description, integer, step: integer ? 1 : 0.01, hiddenFromList: false} as const);
 const schema = {
-  amount: numberField(defaults.amount, 0, 1, 'Slice intensity'),
-  displacement: numberField(defaults.displacement, 0, 0.2, 'Maximum shift / canvas width'),
-  bands: numberField(defaults.bands, 1, 128, 'Horizontal bands', true),
-  seed: {...numberField(defaults.seed, 0, 0xffffffff, 'Pattern seed', true), keyframable: false},
-  frame: {...numberField(0, 0, Number.MAX_SAFE_INTEGER, 'Cut-local frame', true), hiddenFromList: true, keyframable: false},
-  fps: {...numberField(24, Number.MIN_VALUE, 1000, 'Composition fps'), hiddenFromList: true, keyframable: false},
-  rate: numberField(defaults.rate, 0, 120, 'Patterns / second'),
+  amount: numberField(defaults.amount, 0, 1, 'The multiplier for horizontal displacement. Zero keeps the input image.'),
+  displacement: numberField(defaults.displacement, 0, 0.2, 'The maximum horizontal shift as a fraction of the target width, before amount is applied.'),
+  bands: numberField(defaults.bands, 1, 128, 'The number of horizontal bands. Fractional pixel boundaries use floor rounding.', true),
+  seed: {...numberField(defaults.seed, 0, 0xffffffff, 'The unsigned integer seed for the slice pattern.', true), keyframable: false},
+  frame: {...numberField(defaults.frame, 0, Number.MAX_SAFE_INTEGER, 'The Cut-local integer frame. Pass it explicitly to animate.', true), hiddenFromList: true, keyframable: false},
+  fps: {...numberField(defaults.fps, Number.MIN_VALUE, 1000, 'The composition frame rate. Pass it with frame for the correct time.'), hiddenFromList: true, keyframable: false},
+  rate: numberField(defaults.rate, 0, 120, 'The number of distinct patterns per second. Zero keeps one seeded pattern.'),
 } satisfies InteractivitySchema;
 
 /** Remotion-native, stateless, alpha-preserving 2D image effect. */
@@ -72,4 +75,22 @@ export const sliceGlitch = createEffect<SliceGlitchParams, null>({
       }
     } finally {ctx.restore();}
   },
+});
+
+// The descriptor remains the owner of fixed defaults and accepted input bounds.
+const descriptor = sliceGlitch({}).definition;
+if (descriptor.backend !== '2d') throw new Error('Expected a 2D slice glitch descriptor');
+export const sliceGlitchCatalogEntry: CatalogEntry = freeze({
+  group: 'image', id: descriptor.type, name: 'Image slice glitch', kind: 'image', origin: 'native-image',
+  description: 'Split the whole image into horizontal bands and shift them sideways. Preserve alpha and wrap displaced edges.',
+  status: 'implemented', autoSelect: false, backend: descriptor.backend,
+  conditions: ['Remotion CanvasImage or HtmlInCanvas', 'HtmlInCanvas requires a supported Chrome version and the HTML-in-Canvas flag'],
+  constraints: ['Ordinary DOM canvas elements cannot receive Remotion effects directly.',
+    'Pass frame, fps, and seed from the caller. This factory does not use hooks and is not a Cut effect declaration.',
+    'The effect acts on the whole image. It does not use glyph geometry.'],
+  provenance: {description: 'source', sources: ['src/effects/slice-glitch.ts'], evidence: ['docs/remotion/10-remotion-effects.md']},
+  parameters: imageParameters(descriptor.schema, 'input', {
+    amount: {unit: 'scale'}, displacement: {unit: 'target width'}, bands: {unit: 'count'},
+    seed: {unit: 'uint32'}, frame: {unit: 'frames'}, fps: {unit: 'frames/sec'}, rate: {unit: 'patterns/sec'},
+  }),
 });

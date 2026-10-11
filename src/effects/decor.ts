@@ -2,7 +2,7 @@
 import type {Box} from '../canvas/geometry.js';
 import type {ResolvedStyle} from '../core/style.js';
 import {E, clamp, r, contrast, lum, lerp} from './math.js';
-import {BRACKETS, KASUMI} from './decor-definitions.js';
+import {BRACKETS, KASUMI, CHECKER} from './decor-definitions.js';
 type Point = [number, number];
 export type DecorBag = {seed: number; n: number; v: number; right: boolean; low: boolean; accent: boolean; pad?: number; stroke?: number};
 export type DecorEnv = {W: number; H: number; sc: ResolvedStyle['palette']; ctx: CanvasRenderingContext2D; lt: number; ltb: number; pOut: number; pass: 'main'};
@@ -69,10 +69,10 @@ export function drawCheckerStrip(env: DecorEnv, bb0: Box, P: DecorBag) {
   if (env.pass !== 'main') return;
   const bb = getBB(env, bb0), { W, sc } = env, u = U(env);
   const o = outE(env); if (o <= 0.003 || env.lt < 0) return;
-  const v = (P.v | 0) % 3, rows = v === 1 ? 3 : v === 2 ? 1 : 2;
+  const v = (P.v | 0) % CHECKER.variantModulo, rows = CHECKER.rows[v];
   const c = clamp(Math.min(W, env.H) * 0.016, 10 * u, 18 * u), L = Math.min(W * 0.32, 400 * u), h = rows * c;
   const sp = cornerSpot(env, bb, L, h + (v === 2 ? 10 * u : 0), P, 1);
-  const a = o * (sp.ok ? 1 : 0.35), x0 = sp.x, y0 = sp.y + (v === 2 ? 5 * u : 0);
+  const a = o * (sp.ok ? 1 : CHECKER.overlapAlpha), x0 = sp.x, y0 = sp.y + (v === 2 ? 5 * u : 0);
   const e = E.outExpo(clamp(env.lt / 0.55)), vis = L * e, off = (env.ltb * c * 1.6 * (P.right ? -1 : 1)) % (2 * c);
   const list: number[][] = [];
   for (let j = 0; j < rows; j++) for (let i = -2; i * c < L + 2 * c; i++) {
@@ -117,7 +117,7 @@ export function drawKasumi(env: DecorEnv, bb: Box, P: DecorBag) {
 // The new brackets uses the current box, or the original central fallback on null.
 // No frame-history cache or static-geometry fallback is used by this effect.
 export function bracketGeometry(env: Pick<DecorEnv, 'W' | 'H' | 'lt' | 'pOut'>, box: Box | null, padBase: number) {
-  const bb = box ?? {x0: env.W * 0.35, x1: env.W * 0.65, y0: env.H * 0.4, y1: env.H * 0.6};
+  const bb = box ?? {x0: env.W * BRACKETS.fallbackX0, x1: env.W * BRACKETS.fallbackX1, y0: env.H * BRACKETS.fallbackY0, y1: env.H * BRACKETS.fallbackY1};
   const e = E.outExpo(clamp(env.lt / BRACKETS.openSeconds)) * (1 - E.inCubic(env.pOut));
   const pad = padBase + (bb.y1 - bb.y0) * BRACKETS.heightPadding;
   const x0 = bb.x0 - pad, x1 = bb.x1 + pad, y0 = bb.y0 - pad, y1 = bb.y1 + pad;
