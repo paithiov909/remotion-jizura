@@ -38,14 +38,15 @@
 
 ## 技術完了の判断
 
-- batchID / source revision / 担当Issue / 実装状態：未実施・失敗・技術完了：
+- batchID / 全対象key / source revision / 実装commit / 担当Issue・仕様permalink / 実装状態：未実施・失敗・技術完了：
+- 共通拡張Issue / 受入commit・検査 / 依存なし：
 - 原型の特徴と意図した適応、必要な検証の成立、残る制約と判断理由：
 - 通常check/公開consumerと対象指定の固有検証command・日時・秒数・結果path：
 - agent目視範囲と未確認条件（人間の確認待ちは設けない）：
 
 ## 掲載Issueへの引継ぎ
 
-- 掲載状態：未着手 / 引継ぎ済み / 掲載完了。掲載担当Issue・batchID：
+- 掲載状態：未着手 / 引継ぎ済み / 掲載済み・公開待ち / 公開済み。掲載担当Issue・batchID・全key・実装結果permalink：
 - effect group/ID/公開import、package metadata/reference/source位置：
 - 表現の説明、scalar固定入力/seed/時間/font hash/寸法/fps、最小demoコード：
 - 単独/組み合わせの意図、実行要件・意図した差・clip等の制約：

@@ -2,6 +2,7 @@
 
 開発用harness。公開APIや保存project形式ではない。
 [API](API.md)と[TESTING](TESTING.md)を併用する。
+対象batchの仕様・依存・実装/掲載台帳はIssueへ置き、複数batchは[batch実行手順](BATCH-WORKFLOW.md)に従って順次進める。
 旧source・baselineを保持し、生成物はignored `artifacts/remotion/stage12/run-*/`へ毎回新規保存する。
 
 ## 実行と前提
