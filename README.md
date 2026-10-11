@@ -1,20 +1,15 @@
 # remotion-jizura
 
-Draw lyric motion directly on a Remotion canvas. Split text into timed Cuts,
-choose text layouts, entrances, holds, exits and decoration, and reproduce the
-same frame from fixed inputs and seeds.
-
-This ESM package is **0.1.0-alpha.0**. It includes text/decor effects,
-caller-defined effects, configuration inspection, and experimental native
-image effects. Audio analysis, LRC/BPM synchronization and beat snapping belong
-to your application. Legacy project/planner compatibility and AE/CEP integration
-are outside the package's scope.
+Draw lyric motion on a [Remotion](https://www.remotion.dev/) canvas.
+Split text into timed Cuts, choose text layouts, entrances, holds, exits and decoration, and reproduce the same frame from fixed inputs and seeds.
 
 ## Install the local alpha
 
-The package has **not been published to npm**. Obtain a local tarball from an
-authorized repository checkout using the [development guide](docs/remotion/DEVELOPMENT.md#local-tarball).
-Install it with its exact peers in your Remotion application:
+The package is not published to npm.
+Use the [development guide](docs/remotion/DEVELOPMENT.md#local-tarball) to make a tarball from a repository checkout that you can access.
+
+Install the tarball in your Remotion application with the versions below.
+These peer dependencies are packages that your application supplies.
 
 ```sh
 npm install /absolute/path/to/remotion-jizura-0.1.0-alpha.0.tgz react@19.3.0 react-dom@19.3.0 remotion@4.0.532
@@ -22,25 +17,20 @@ npm install /absolute/path/to/remotion-jizura-0.1.0-alpha.0.tgz react@19.3.0 rea
 npm install @remotion/player@4.0.532
 ```
 
-Use Node.js and npm supported by the dependencies; this repository does not pin
-their versions.
-React, React DOM and Remotion versions above are the supported peer combination.
-Use matching versions for any additional `@remotion/*` packages. Import from
-`remotion-jizura`; CommonJS and deep imports are unsupported.
+Use Node.js and npm versions that the dependencies support.
+The React, React DOM, and Remotion versions above are the supported combination.
+For additional `@remotion/*` packages, use matching versions.
 
-Detailed references are maintained in this repository under
-[docs/remotion/API.md](docs/remotion/API.md). The tarball contains built code,
-declarations, this README, LICENSE and the manifest; it does not include the
-repository's detailed docs or examples.
+Read [docs/remotion/API.md](docs/remotion/API.md) for the detailed API reference.
 
 ## A complete Composition
 
-Place a font file at `public/NotoSansJP.ttf` in your Remotion application. The
-package does not bundle or fetch fonts. Preserve the font's license when sharing
-it; the [repository font guide](docs/remotion/DEVELOPMENT.md#比較フォントとpreview)
-identifies the comparison font and its OFL notice.
+Place a font file at `public/NotoSansJP.ttf` in your Remotion application.
+The package does not include or fetch fonts.
 
-Save this as your Remotion entry, such as `src/index.tsx`:
+The [repository font guide](docs/remotion/DEVELOPMENT.md#比較フォントとpreview) names the font for comparisons and its OFL license notice.
+
+A Scene draws its Cuts on one canvas.
 
 ```tsx
 import {Composition, registerRoot, staticFile} from 'remotion';
@@ -63,43 +53,63 @@ const Root = () => (
 registerRoot(Root);
 ```
 
-This creates three Cuts at `[0,20)`, `[20,40)` and `[40,60)` and colors `希望`
-with the emphasis color. Omitted effects are chosen reproducibly from the
-automatic candidate set. Scene width/height default to the Composition;
-Scene duration is always required.
+This example creates three Cuts at `[0,20)`, `[20,40)`, and `[40,60)`.
+Each interval includes its first frame and excludes its last frame.
+The example draws `希望` in the emphasis color.
 
-The Scene collects direct `JizuraCut` elements, arrays and Fragments. Build Cut
-arrays in the caller; a custom component or `Sequence` inside the Scene is an
-unsupported child. Put `Sequence` **around** a Scene when offsetting it.
+Automatic candidates are effects that the Scene can select.
+If you omit effects, the Scene selects them from these candidates with repeatable results.
+The Scene uses the Composition width and height by default.
+You must always supply the Scene duration.
+
+The Scene accepts direct `JizuraCut` elements, arrays, and Fragments.
+Do not place a custom component or `Sequence` inside the Scene.
+If you need to offset a Scene, put `Sequence` around it.
 
 ## Fonts and appearance
 
-`font.src` may be a reachable URL or `staticFile()` result. Without it, register
-a matching `FontFace` or CSS `@font-face` before mounting. The default family is
-Noto Sans JP, weight700, normal. Missing, conflicting, failed or timed-out faces
-throw `E_FONT`; check the font URL, public directory and CORS. Rendering waits
-for preparation, and Player playback buffers until the current frame is ready.
+`font.src` can be a reachable URL or the result of `staticFile()`.
+If you omit `font.src`, register a matching `FontFace` or CSS `@font-face` before you mount the Scene.
+The default font family is Noto Sans JP, with weight 700 and style normal.
 
-A Cut's `font` replaces the whole Scene FontSpec. Cut `style` overrides defined
-fields and merges palette keys. `style` is a drawing configuration, not CSS:
-fontSize is a fit upper limit, track/lead use em, and colors accept only #RGB or
-#RRGGBB. The default background is `#111111`; `background={null}` is transparent.
-See [font, Style and Canvas rules](docs/remotion/REFERENCE-SCENE.md).
+Missing, conflicting, failed, or timed-out font faces cause `E_FONT`.
+CORS is the browser rule for access across website origins.
+If you get `E_FONT`, make sure that the font URL and public directory are correct.
+Also make sure that CORS permits access to the font.
+
+Video rendering waits for font preparation and drawing.
+The Player pauses playback until the current frame is ready.
+
+A Cut's `font` replaces the whole Scene `FontSpec`, which describes the font.
+A Cut's `style` overrides the fields that you define. The `style` property controls drawing and does not accept CSS.
+A palette is a set of named colors. The Cut palette keys merge with the Scene palette keys.
+
+The `fontSize` value is the upper limit for text size.
+The `track` value controls character spacing. The `lead` value controls line spacing.
+Both values use em.
+
+Colors accept only #RGB or #RRGGBB values.
+The default background is `#111111`. Use `background={null}` for a transparent background.
+
+Read the [font, Style, and Canvas rules](docs/remotion/REFERENCE-SCENE.md) for details.
 
 ## Timing and effect choices
 
-Frame values are safe integers. With every `from` omitted, explicit durations
-are reserved first and the remaining frames are shared by unspecified Cuts.
-If any `from` is supplied, supply `from` and `durationInFrames` on every Cut.
-Intervals must fit within the Scene and cannot overlap. Gaps show the Scene
-background; frames outside the Scene clear the canvas.
+Frame values must be safe integers, which JavaScript represents exactly.
+If you omit `from` on every Cut, the Scene reserves explicit durations first.
+It shares the remaining frames among Cuts without durations.
 
-The Scene uses its enclosing Sequence's local frame directly. For a 24fps
-Composition, `motionFps={12}` repeats motion poses on twos without delaying Cut
-switches. See [timing and phase rules](docs/remotion/REFERENCE-SCENE.md#時間配分とframe評価).
+If you supply any `from`, supply `from` and `durationInFrames` on every Cut.
+All Cut intervals must fit within the Scene. They cannot overlap.
+Gaps show the Scene background. Frames outside the Scene clear the canvas.
 
-Inside a font-ready Scene, choose IDs or factories and fix only the options you
-need:
+The Scene uses the local frame from its enclosing Sequence directly.
+A local frame counts from the start of the Sequence.
+At 24fps, `motionFps={12}` repeats each motion pose for two frames without delaying Cut switches.
+Read the [timing and phase rules](docs/remotion/REFERENCE-SCENE.md#時間配分とframe評価) for details.
+
+An effect factory is a function that creates an effect declaration.
+Choose effect IDs or factories for your Cuts. Set only the parameters that you need.
 
 ```tsx
 import {JizuraCut, center, pop, jitter, brackets} from 'remotion-jizura';
@@ -114,42 +124,32 @@ const selectedCut = (
 // Place {selectedCut} directly inside your Scene.
 ```
 
-| Group | Automatic candidates | Additional explicit choices | Disable |
-| --- | --- | --- | --- |
-| layout | center | mixed, custom layout | Required |
-| enter | pop, wipe | slideLeft, custom enter | null |
-| hold | breathe | jitter, custom hold | null |
-| exit | drift | shrink, custom exit | null |
-| decor | One kasumi or checkerStrip | brackets, custom decor | [] |
+If you omit an effect group, the Scene selects an automatic candidate.
+If you omit parameters, the package can generate them from seeds.
+To control local changes, fix the Cut seeds, effect seeds, and parameters.
+The order of decoration effects affects omitted seeds.
+Use `enter={null} exit={null} hold={null} decor={[]}` to disable motion and decoration.
 
-Seed0, numeric0 and false are preserved. Omitted parameters may be seeded;
-fix Cut/effect seeds and parameters to control local changes. Decor order affects
-omitted seeds. `enter={null} exit={null} hold={null} decor={[]}` disables motion
-and decoration; center parameters can still produce offsets, subtitle or
-underline. Full parameter bounds and limitations are in the
-[effect reference](docs/remotion/REFERENCE-EFFECTS.md).
+Read the [effect reference](docs/remotion/REFERENCE-EFFECTS.md) for parameter bounds and limits.
 
 ## Further use
 
-- [API entry and all public exports](docs/remotion/API.md): props, declarations and reference map.
-- [Text parsing](docs/remotion/REFERENCE-TEXT.md): manual `/` boundaries, `*emphasis*`, escapes and auto splitting.
-- [Custom effects and inspection](docs/remotion/REFERENCE-CUSTOM.md): define factories in caller code; inspect with `resolveScene` and `onInspect`.
-- [Native image effects](docs/remotion/REFERENCE-IMAGE.md): `sliceGlitch` with `CanvasImage` or one `HtmlInCanvas` wrapper; experimental browser requirements apply.
-- [Catalog/search](docs/remotion/REFERENCE-CATALOG.md): search ID/name/text/group/origin; import a factory to execute it.
-- [Errors](docs/remotion/REFERENCE-ERRORS.md): codes, paths and font diagnosis.
+Use these references for additional features:
 
-The public site URL is **not yet available**. The [package site](site/README.md)
-provides Japanese/English introductions and fixed motion demos, with Players
-loaded on request and rendered videos for HTML-in-Canvas examples. Build and
-preview it locally using the site guide. Same-environment determinism does not
-guarantee identical pixels across
-fonts, OSes, browsers or GPUs. Known high-resolution/backend/performance limits
-remain in the [rendering/performance issue](https://github.com/paithiov909/remotion-jizura/issues/11).
+- Read the [API entry and all public exports](docs/remotion/API.md) for component properties, declarations, and the reference map.
+- Read [Text parsing](docs/remotion/REFERENCE-TEXT.md) for manual `/` boundaries, `*emphasis*`, escapes, and automatic splitting.
+- Read [Custom effects and inspection](docs/remotion/REFERENCE-CUSTOM.md) to define factories and inspect results with `resolveScene` and `onInspect`.
+- Read [Native image effects](docs/remotion/REFERENCE-IMAGE.md) for `sliceGlitch` with `CanvasImage` or one `HtmlInCanvas` wrapper and experimental browser requirements.
+- Read [Catalog/search](docs/remotion/REFERENCE-CATALOG.md) for search by ID, name, text, group, or origin and explicit factory imports.
+- Read [Errors](docs/remotion/REFERENCE-ERRORS.md) for error codes, paths, and font diagnosis.
 
-Repository setup, preview commands and validation belong in the
-[development guide](docs/remotion/DEVELOPMENT.md) and
-[documentation guide](docs/remotion/README.md). Routine package checks and selected
-effect/source/drawing validation are separate; human catalog feedback is optional.
+Use the [development guide](docs/remotion/DEVELOPMENT.md) for repository setup, preview commands, and package testing.
+Use the [documentation guide](docs/remotion/README.md) to find related references.
+Routine package tests are separate from tests of selected effects, sources, and drawings.
 
-[MIT License](LICENSE). Dependency licenses and [third-party notices](THIRD_PARTY_NOTICES.md)
-apply to their respective components.
+## License
+
+[MIT License](LICENSE).
+
+Dependency licenses apply to their respective components.
+Read the [third-party notices](THIRD_PARTY_NOTICES.md) for those components.

@@ -1,5 +1,9 @@
 # Third-party notices
 
+## JIZURA
+
+`legacy/jizura` is a product derived from [852wa/JIZURA](https://github.com/852wa/JIZURA). Many of the effects included in this package have been ported from JIZURA's implementation. JIZURA is licensed under [the MIT License](legacy/jizura/LICENSE).
+
 ## mp4-muxer 5.2.2 (bundled)
 
 `legacy/jizura/vendor/mp4-muxer.min.js` is used by the retained browser export source to write MP4 files.
