@@ -1,5 +1,15 @@
 import {JizuraScene, JizuraCut, center, parseLines, type JizuraCutProps} from '../src/index.js';
 
+import {spin, fadeStagger, waveIn, type SpinEffect, type FadeStaggerEffect, type WaveInEffect} from '../src/index.js';
+const spinEffect: SpinEffect = spin({seed: 0, params: {}});
+const fadeEffect: FadeStaggerEffect = fadeStagger();
+const waveEffect: WaveInEffect = waveIn();
+export const EnterBatch = () => <JizuraCut text="朝" enter={spinEffect} hold={null} exit={null} decor={[]} />;
+export const EnterStrings: JizuraCutProps[] = ['spin', 'fadeStagger', 'waveIn'].map(enter => ({text: '朝', enter: enter as 'spin' | 'fadeStagger' | 'waveIn'}));
+// @ts-expect-error enter factories have no amount parameter.
+spin({params: {amount: 1}});
+void fadeEffect; void waveEffect;
+
 // Compile-only public API contracts; rendering is implemented in later stages.
 export const declaration = <JizuraScene durationInFrames={60}>
   <JizuraCut text="朝" layout={center({params: {sx: 1, under: false}})} decor={[]} />

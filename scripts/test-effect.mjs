@@ -1,6 +1,6 @@
 // Opt-in Node equations/geometry/endpoint checks. Routine tests use a separate list.
 import {spawnSync} from 'node:child_process';
-const effects = ['center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','jitter','brackets','sliceGlitch'];
+const effects = ['center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','jitter','brackets','sliceGlitch','spin','fadeStagger','waveIn'];
 const args = process.argv.slice(2);
 const effectArg = args.find(a => a.startsWith('--effect='));
 const batchArg = args.find(a => a.startsWith('--batch='));
@@ -20,6 +20,7 @@ function run(files, pattern, effect) {
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
+for (const id of selected.filter(id => ['spin','fadeStagger','waveIn'].includes(id))) run(['motion-enter-individual'], id, id);
 const formula = {center:'center ', pop:'pop formulas', drift:'drift formulas|fragment polygons', mixed:'mixed measures', slideLeft:'slideLeft matches', shrink:'shrink modifies', jitter:'jitter matches'};
 for (const id of selected) {
   console.log(`Individual Node target: ${id}`);

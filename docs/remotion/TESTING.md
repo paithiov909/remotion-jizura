@@ -79,7 +79,12 @@ node tests/consumer-validation.mjs --frames=3,80
 node tests/custom-consumer.mjs --case=baseline
 node tests/image-effects-consumer.mjs --case=image
 node tests/batch-consumer.mjs --case=slideLeft
+# 明示追加motionのtarball描画。過去stage reportには依存しない。
+node tests/motion-consumer.mjs --effect=spin,fadeStagger,waveIn
 ```
+
+motion-consumerは対象ごとに5枚の外部tarball PNGをfresh workspace PNGへraw一致で照合する。
+`--effect`で対象を指定し、動画・旧planner互換はこのconsumerの検査に含めない。
 
 各consumerの`--list`で一覧、`--all`で全variant/candidate。個別consumer無指定はusage。
 型/import確認は全公開型を軽く確認し、個別描画だけを対象へ限定する。

@@ -2,6 +2,7 @@ import {itemSeed} from '../core/random.js';
 import type {PreparedCut} from '../core/scene-plan.js';
 import type {FrameState} from '../core/frame.js';
 import type {FrameItem} from '../canvas/frame.js';
+import {spinChar, fadeStaggerChar, waveInChar} from './motion-enter.js';
 import {E, clamp, lerp, rs, r, TAU, DEG} from './math.js';
 export type CharTransform = {hide?: boolean; s?: number; rot?: number; dx?: number; dy?: number; a?: number};
 export type PieceTransform = {dx: number; dy: number; rot: number; s: number; st: number; sdir: number; a: number};
@@ -38,6 +39,9 @@ export function applyMotion(item: FrameItem, cut: PreparedCut, state: FrameState
   // Enter measures BEFORE breathe, as mainDraw does; glyphs are then re-laid out.
   if (state.applyEnter && cut.enter?.id === 'pop') motion.chars = item.glyphs.map(g => popChar(seedFor(cut.enter!), g.i, item.glyphs.length, state.pIn));
   if (state.applyEnter && cut.enter?.id === 'slideLeft') motion.chars = item.glyphs.map(g => slideLeftChar(g.i, item.glyphs.length, state.pIn, item.size));
+  if (state.applyEnter && cut.enter?.id === 'spin') motion.chars = item.glyphs.map(g => spinChar(seedFor(cut.enter!), g.i, item.glyphs.length, state.pIn));
+  if (state.applyEnter && cut.enter?.id === 'fadeStagger') motion.chars = item.glyphs.map(g => fadeStaggerChar(g.i, item.glyphs.length, state.pIn, item.size));
+  if (state.applyEnter && cut.enter?.id === 'waveIn') motion.chars = item.glyphs.map(g => waveInChar(g.i, item.glyphs.length, state.pIn, item.size));
   if (state.applyEnter && cut.enter?.id === 'wipe') {
     const width = Math.max(1, ...item.text.split('\n').map((_, li) => item.glyphs.filter(g => g.li === li).reduce((s, g, i, line) => s + g.w + (i < line.length - 1 ? item.track * item.size : 0), 0))) * item.sx;
     const height = item.text.split('\n').length * item.lead * item.size - (item.lead * item.size - item.size);

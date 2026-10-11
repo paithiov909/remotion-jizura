@@ -31,6 +31,9 @@
 | `checkerStrip` | value | 対応groupの検証済み文字/decor宣言factory | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
 | `mixed` | value | 対応groupの検証済み文字/decor宣言factory | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
 | `slideLeft` | value | 対応groupの検証済み文字/decor宣言factory | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
+| `spin` | value | 明示指定の入場factory | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
+| `fadeStagger` | value | 明示指定の入場factory | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
+| `waveIn` | value | 明示指定の入場factory | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
 | `shrink` | value | 対応groupの検証済み文字/decor宣言factory | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
 | `jitter` | value | 対応groupの検証済み文字/decor宣言factory | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
 | `brackets` | value | 対応groupの検証済み文字/decor宣言factory | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
@@ -39,7 +42,7 @@
 | `defineDecorEffect` | value | layer/draw定義→caller factory | [REFERENCE-CUSTOM](REFERENCE-CUSTOM.md) |
 | `resolveScene` | value | font不要のprepared snapshot | [REFERENCE-CUSTOM](REFERENCE-CUSTOM.md) |
 | `sliceGlitch` | value | 画像の水平帯加工EffectDescriptor factory | [REFERENCE-IMAGE](REFERENCE-IMAGE.md) |
-| `getEffectCatalog` | value | freeze済み13利用情報の取得 | [REFERENCE-CATALOG](REFERENCE-CATALOG.md) |
+| `getEffectCatalog` | value | freeze済み16利用情報の取得 | [REFERENCE-CATALOG](REFERENCE-CATALOG.md) |
 | `searchEffects` | value | query AND/source順検索 | [REFERENCE-CATALOG](REFERENCE-CATALOG.md) |
 | `Seed` | type | uint32整数、0有効 | [REFERENCE-SCENE](REFERENCE-SCENE.md) |
 | `Color` | type | #RGB/#RRGGBB色 | [REFERENCE-SCENE](REFERENCE-SCENE.md) |
@@ -55,6 +58,9 @@
 | `BracketsParams` | type | pad/stroke/accent | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
 | `MixedEffect` | type | Mixedの対応group/id宣言 | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
 | `SlideLeftEffect` | type | SlideLeftの対応group/id宣言 | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
+| `SpinEffect` | type | 対応enter IDの宣言 | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
+| `FadeStaggerEffect` | type | 対応enter IDの宣言 | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
+| `WaveInEffect` | type | 対応enter IDの宣言 | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
 | `ShrinkEffect` | type | Shrinkの対応group/id宣言 | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
 | `JitterEffect` | type | Jitterの対応group/id宣言 | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
 | `BracketsEffect` | type | Bracketsの対応group/id宣言 | [REFERENCE-EFFECTS](REFERENCE-EFFECTS.md) |
@@ -103,4 +109,4 @@
 | `EffectInspection` | type | group/id/seed/itemSeed/params/explicitParams/layer/独自metadata | [REFERENCE-CUSTOM](REFERENCE-CUSTOM.md) |
 | `SliceGlitchParams` | type | 画像入力。Remotion共通disabledは別option | [REFERENCE-IMAGE](REFERENCE-IMAGE.md) |
 
-合計：値23、型61、重複なし84 export。型の正確なgeneric/union/readonlyは公開d.tsとsourceを使う。
+合計：値26、型64、重複なし90 export。型の正確なgeneric/union/readonlyは公開d.tsとsourceを使う。

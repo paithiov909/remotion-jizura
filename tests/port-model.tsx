@@ -2,7 +2,7 @@ import React from 'react';
 import {CanvasImage, HtmlInCanvas, staticFile, useCurrentFrame} from 'remotion';
 import {blur} from '@remotion/effects/blur';
 import {JizuraScene, JizuraCut, center, pop, wipe, drift, breathe, kasumi, checkerStrip, sliceGlitch, mixed, slideLeft, shrink, jitter, brackets,
-  type JizuraCutProps, type JizuraSceneProps} from 'remotion-jizura';
+  spin, fadeStagger, waveIn, type JizuraCutProps, type JizuraSceneProps} from 'remotion-jizura';
 import {offsetLines, glyphWave, boxRule} from '../examples/custom/effects.tsx';
 import {imageSource} from '../examples/image-effects/ImageEffects.tsx';
 import {getPortCase, sceneDuration, type PortCase} from './port-cases.ts';
@@ -17,6 +17,11 @@ export function portInputs(spec: PortCase, edit = false, fontSrc = '/NotoSansJP.
     layout: center({seed: spec.seed, params: {sx: 1, track: 0.08, ox: 0, oy: 0, sub: false, under: false, accent: false,
       ...spec.layout, ...(edit ? {ox: spec.layout?.ox === 0.12 ? -0.12 : 0.12} : {})}}), enter: null, exit: null, hold: null, decor: []};
   const p = spec.preset;
+  const enterFactories = {spin, fadeStagger, waveIn};
+  if (p in enterFactories) cut.enter = enterFactories[p as keyof typeof enterFactories]({seed: spec.seed});
+  if (spec.motionBreathe) cut.hold = breathe({seed: spec.seed});
+  if (spec.motionShrink) cut.exit = shrink({seed: spec.seed});
+  if (spec.motionMixed) cut.layout = mixed({seed: spec.seed, params: {mode: 'line', rotAmp: 6, smallK: 0.5, accentIdx: 2, ...spec.mixed, ...(edit ? {mode: 'stair', rotAmp: 0} : {})}});
   if (p === 'pop' || p === 'combined') cut.enter = pop({seed: spec.seed});
   if (p === 'wipe') cut.enter = wipe({seed: spec.seed});
   if (p === 'drift' || p === 'combined') cut.exit = drift({seed: spec.seed});

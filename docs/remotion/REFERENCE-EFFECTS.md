@@ -1,7 +1,7 @@
 # 組み込みeffectとseed
 
 [API入口](API.md)。全factoryはroot entryからimportする。
-12個の文字/decor factoryは`factory({seed?, params?})`で検証済みreadonly宣言を返す。
+15個の文字/decor factoryは`factory({seed?, params?})`で検証済みreadonly宣言を返す。
 `EffectOptions<P>`はseedと部分params、`EffectDeclaration<G,I,P>`はgroup/id/seed/params。
 `NoParams`は空parameter型。対応する入力型は`LayoutInput/EnterInput/ExitInput/HoldInput/DecorInput`。
 独自宣言の扱いは[custom reference](REFERENCE-CUSTOM.md)。
@@ -13,6 +13,9 @@
 | pop | enter / PopEffect | NoParams、文字別に拡大入場 |
 | wipe | enter / WipeEffect | NoParams、clip入場 |
 | slideLeft | enter / SlideLeftEffect | NoParams、左から入場 |
+| spin | enter / SpinEffect | NoParams、seed方向の逐字回転・拡大入場 |
+| fadeStagger | enter / FadeStaggerEffect | NoParams、逐字alphaと小さな上昇 |
+| waveIn | enter / WaveInEffect | NoParams、alpha前線と減衰する上下波・回転 |
 | drift | exit / DriftEffect | NoParams、glyph成分・polygon断片の退出 |
 | shrink | exit / ShrinkEffect | NoParams、item中心へ縮小退出 |
 | breathe | hold / BreatheEffect | NoParams、サイズ・字間の呼吸 |
@@ -28,8 +31,11 @@
 | グループ | 省略/undefined | 無効化 | 明示指定 |
 | --- | --- | --- | --- |
 | layout | center | 不可 | center/mixed文字列または宣言、独自layout |
-| enter | pop、wipeの登録順から等確率選択 | nullで即時表示 | pop/wipe/slideLeftまたは対応宣言、独自enter |
-| exit | drift | nullでendで消去 | drift/shrinkまたは対応宣言、独自exit |
+| enter | pop、wipeの登録順から等確率選択 | nullで即時表示 | pop/wipe/slideLeft/spin/fadeStagger/waveInまたは対応宣言、独自enter |
+| exit | spin | enter / SpinEffect | NoParams、seed方向の逐字回転・拡大入場 |
+| fadeStagger | enter / FadeStaggerEffect | NoParams、逐字alphaと小さな上昇 |
+| waveIn | enter / WaveInEffect | NoParams、alpha前線と減衰する上下波・回転 |
+| drift | nullでendで消去 | drift/shrinkまたは対応宣言、独自exit |
 | hold | breathe | nullで静止 | breathe/jitterまたは対応宣言、独自hold |
 | decor | 1個選択：kasumi、checkerStripの順で等確率 | 空配列 `[]` | kasumi/checkerStrip/brackets/独自decorの配列（最大16個） |
 | treat/bg/cam/fx/trans | 無効 | null | 受理しない |
@@ -53,7 +59,7 @@ ID文字列は `{group, id}` と等価。seed/paramsはそのグループのplan
 | center.track | 有限 0..1 em。補完は旧range(0.02,0.14) |
 | center.sub/under/accent | boolean。旧chance(0.45/0.3/0.18) |
 | center.ox/oy | 有限 -0.25..0.25、W/H比。補完は旧range(-0.05,0.05)/(-0.06,0.06) |
-| pop/wipe/drift/breathe | 空paramsのみ。運動の数式内の定数は公開parameterにしない |
+| pop/wipe/slideLeft/spin/fadeStagger/waveIn/drift/shrink/breathe | 空paramsのみ。運動の数式内の定数は公開parameterにしない |
 | decor.n | 整数1..3、旧rng.int(1,3) |
 | decor.right/low/accent/corner/big | boolean。旧chance(0.5/0.5/0.4/0.5/0.4) |
 | decor.mode | count/index、旧rng.pickの同順 |
@@ -64,7 +70,7 @@ seedはparams内ではなくfactory option。旧font役割の抽選や比較adap
 
 ## 明示指定の追加params
 
-mixed/slideLeft/shrink/jitter/bracketsは明示指定専用で、自動候補には入らない。
+mixed/slideLeft/spin/fadeStagger/waveIn/shrink/jitter/bracketsは明示指定専用で、自動候補には入らない。
 全boundsはinclusive（共有decor.rのみ上限exclusive）。未知key・null・型違い・非有限数・範囲外はE_EFFECT。
 
 | parameter | 既定・入力範囲 | 意味 |
@@ -96,6 +102,15 @@ mixedは空白/明示改行を取り除き、元のemphasis indexを保ったま
 各行の基準sizeは幅86%/高さ40%（2行は30%）とfontSizeの上限から決まる。
 
 slideLeftはitem内のglyphへstaggerするので、mixedでは1文字itemが同時に入場する。
+spinは0.4の逐字遅延とoutExpoで、seed符号の200度回転・scale0.15から1・alphaを開く。
+fadeStaggerは0.62の逐字遅延、inOutSine alpha、元sizeの7%から上昇する。
+waveInはalpha前線に続き、元sizeの66%の上下波と13度回転を入場終端へ減衰する。
+3件ともparamsは空。spaceを含むitemのglyph番号を改行後も継続し、全glyph数を遅延に使う。
+codePointIndexは改行を含む元本文の強調位置で、glyph番号とは別。
+mixedは1文字itemごとにindex0と親itemのeffect seedを使い、同時入場する。
+入場はbreatheによるsize/字間の再計測前に評価し、hold・exitと変位/回転/alphaを合成する。
+旧plannerの入場時間抽選は使わずCutの入場frame数へ適応する。
+
 shrinkは現在の各item中心へ収縮する。mixed全体を中央へ寄せる運動ではない。
 jitterは量子化後の秒に対する24Hz stepを使い、amount0で無効。
 bracketsは当該frameの論理boxを使い、nullなら中央の幅35〜65%/高さ40〜60%をfallbackとする。

@@ -7,7 +7,7 @@ const close = (actual, expected, label) => check(Math.abs(actual - expected) < 1
 export function batchGates(plan, work, motions) {
   if (!work.cut) return [];
   const effects = [work.cut.prepared.layout, work.cut.prepared.enter, work.cut.prepared.exit, work.cut.prepared.hold, ...work.cut.prepared.decor];
-  if (!effects.some(e => ['mixed','slideLeft','shrink','jitter','brackets'].includes(e?.id))) return [];
+  if (!effects.some(e => ['mixed','slideLeft','spin','fadeStagger','waveIn','shrink','jitter','brackets'].includes(e?.id))) return [];
   const cut = work.cut.prepared, staticItems = work.cut.geometry.items, state = work.state;
   const J = referenceRuntime(cut.font), passed = [];
   close(state.step, Math.floor(state.evaluationSeconds * 24 + 1e-6), 'jitter step from quantized seconds');
@@ -57,12 +57,21 @@ export function batchGates(plan, work, motions) {
     }
     for (const g of base.glyphs) {
       const observed = chars[g.i] ?? {};
-      let dx = 0, dy = 0, rotation = 0, alpha = 1, hidden = false;
+      let dx = 0, dy = 0, rotation = 0, alpha = 1, scale = 1, hidden = false;
       if (state.applyEnter && cut.enter?.id === 'slideLeft') {
         const d = base.glyphs.length > 1 ? g.i / (base.glyphs.length - 1) * 0.5 : 0, q = Math.min(1, Math.max(0, (state.pIn - d) / 0.5));
         hidden = q <= 0;
         if (q > 0 && q < 1) {dx -= 0.85 * base.size * (1 - q) ** 5; alpha *= Math.min(1, q * 1.6) ** 1.6;}
         check(!!observed.hide === hidden, 'slide hide'); passed.push('slide stagger/outQuint/alpha');
+      }
+      if (state.applyEnter && ['spin','fadeStagger','waveIn'].includes(cut.enter?.id)) {
+        const old = {size: base.size, seed: J.h(cut.enter.seed, (base.index ?? 0) + 1, 7), charFns: []};
+        J.ENTER[cut.enter.id].apply({}, old, state.pIn);
+        const expected = old.charFns[0](g.i, g, base.glyphs.length) ?? {};
+        dx += expected.dx ?? 0; dy += expected.dy ?? 0; rotation += expected.rot ?? 0;
+        alpha *= expected.a ?? 1; scale *= expected.s ?? 1; hidden = !!expected.hide;
+        check(!!observed.hide === hidden, 'enter original hide/index');
+        passed.push(`${cut.enter.id} independent original glyph/seed/size/stagger`);
       }
       if (state.applyHold && cut.hold?.id === 'jitter') {
         const amplitude = base.size * 0.025 * state.holdAmount * cut.hold.params.amount;
@@ -77,7 +86,7 @@ export function batchGates(plan, work, motions) {
       // Only these cases use pop; its formula has its own prior reference gate.
       if (cut.enter?.id !== 'pop') {
         close(observed.dx ?? 0, dx, 'glyph dx'); close(observed.dy ?? 0, dy, 'glyph dy');
-        close(observed.rot ?? 0, rotation, 'glyph rotation'); close(observed.a ?? 1, alpha, 'glyph alpha');
+        close(observed.rot ?? 0, rotation, 'glyph rotation'); close(observed.a ?? 1, alpha, 'glyph alpha'); close(observed.s ?? 1, scale, 'glyph scale');
       }
     }
   });
