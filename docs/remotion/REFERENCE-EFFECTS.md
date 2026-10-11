@@ -29,16 +29,13 @@
 
 ## effect選択・parameter・seed
 
-### 指定の意味
+### グループごとの指定方法
 
 | グループ | 省略/undefined | 無効化 | 明示指定 |
 | --- | --- | --- | --- |
 | layout | center | 不可 | center/mixed文字列または宣言、独自layout |
 | enter | pop、wipeの登録順から等確率選択 | nullで即時表示 | pop/wipe/slideLeft/spin/fadeStagger/waveInまたは対応宣言、独自enter |
-| exit | spin | enter / SpinEffect | NoParams、seed方向の逐字回転・拡大入場 |
-| fadeStagger | enter / FadeStaggerEffect | NoParams、逐字alphaと小さな上昇 |
-| waveIn | enter / WaveInEffect | NoParams、alpha前線と減衰する上下波・回転 |
-| drift | nullでendで消去 | drift/shrinkまたは対応宣言、独自exit |
+| exit | drift | nullでendで消去 | drift/shrinkまたは対応宣言、独自exit |
 | hold | breathe | nullで静止 | breathe/jitter/wave/orbitSmall/dangleまたは対応宣言、独自hold |
 | decor | 1個選択：kasumi、checkerStripの順で等確率 | 空配列 `[]` | kasumi/checkerStrip/brackets/独自decorの配列（最大16個） |
 | treat/bg/cam/fx/trans | 無効 | null | 受理しない |
