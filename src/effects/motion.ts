@@ -2,6 +2,7 @@ import {itemSeed} from '../core/random.js';
 import type {PreparedCut} from '../core/scene-plan.js';
 import type {FrameState} from '../core/frame.js';
 import type {FrameItem} from '../canvas/frame.js';
+import {waveChar, orbitSmallChar, dangleChar} from './motion-hold.js';
 import {spinChar, fadeStaggerChar, waveInChar} from './motion-enter.js';
 import {E, clamp, lerp, rs, r, TAU, DEG} from './math.js';
 export type CharTransform = {hide?: boolean; s?: number; rot?: number; dx?: number; dy?: number; a?: number};
@@ -56,6 +57,12 @@ export function applyMotion(item: FrameItem, cut: PreparedCut, state: FrameState
     item.track = (item.track || 0) + 0.03 * Math.sin(state.evaluationSeconds! * TAU * 0.6) * state.holdAmount;
   }
   if (state.applyHold && cut.hold?.id === 'jitter') item.glyphs.forEach((g, i) => combine(jitterChar(seedFor(cut.hold!), state.step, g.i, item.size, state.holdAmount, cut.hold!.params.amount as number), i));
+  if (state.applyHold && cut.hold && ['wave', 'orbitSmall', 'dangle'].includes(cut.hold.id)) {
+    const k = state.holdAmount * (cut.hold.params.amount as number), seconds = state.evaluationSeconds!;
+    item.glyphs.forEach((g, i) => combine(cut.hold!.id === 'wave' ? waveChar(g.i, item.size, seconds, k)
+      : cut.hold!.id === 'orbitSmall' ? orbitSmallChar(seedFor(cut.hold!), g.i, item.size, seconds, k)
+      : dangleChar(seedFor(cut.hold!), g.i, item.size, item.sy, seconds, k), i));
+  }
   if (state.applyExit && cut.exit?.id === 'shrink') {
     const e = E.inCubic(state.pOut);
     item.size *= 1 - e * 0.96; item.track -= e * 0.2;

@@ -1,7 +1,7 @@
 # 組み込みeffectとseed
 
 [API入口](API.md)。全factoryはroot entryからimportする。
-15個の文字/decor factoryは`factory({seed?, params?})`で検証済みreadonly宣言を返す。
+18個の文字/decor factoryは`factory({seed?, params?})`で検証済みreadonly宣言を返す。
 `EffectOptions<P>`はseedと部分params、`EffectDeclaration<G,I,P>`はgroup/id/seed/params。
 `NoParams`は空parameter型。対応する入力型は`LayoutInput/EnterInput/ExitInput/HoldInput/DecorInput`。
 独自宣言の扱いは[custom reference](REFERENCE-CUSTOM.md)。
@@ -20,6 +20,9 @@
 | shrink | exit / ShrinkEffect | NoParams、item中心へ縮小退出 |
 | breathe | hold / BreatheEffect | NoParams、サイズ・字間の呼吸 |
 | jitter | hold / JitterEffect | JitterParams、24Hzの微小変位/回転 |
+| wave | hold / WaveEffect | WaveParams、上下波とglyph回転 |
+| orbitSmall | hold / OrbitSmallEffect | OrbitSmallParams、seed方向の円軌道 |
+| dangle | hold / DangleEffect | DangleParams、上端pivotの振り子 |
 | kasumi | decor / KasumiEffect | DecorParams、背面の帯 |
 | checkerStrip | decor / CheckerStripEffect | DecorParams、前面のchecker帯 |
 | brackets | decor / BracketsEffect | BracketsParams、前面の括弧 |
@@ -36,7 +39,7 @@
 | fadeStagger | enter / FadeStaggerEffect | NoParams、逐字alphaと小さな上昇 |
 | waveIn | enter / WaveInEffect | NoParams、alpha前線と減衰する上下波・回転 |
 | drift | nullでendで消去 | drift/shrinkまたは対応宣言、独自exit |
-| hold | breathe | nullで静止 | breathe/jitterまたは対応宣言、独自hold |
+| hold | breathe | nullで静止 | breathe/jitter/wave/orbitSmall/dangleまたは対応宣言、独自hold |
 | decor | 1個選択：kasumi、checkerStripの順で等確率 | 空配列 `[]` | kasumi/checkerStrip/brackets/独自decorの配列（最大16個） |
 | treat/bg/cam/fx/trans | 無効 | null | 受理しない |
 
@@ -70,7 +73,7 @@ seedはparams内ではなくfactory option。旧font役割の抽選や比較adap
 
 ## 明示指定の追加params
 
-mixed/slideLeft/spin/fadeStagger/waveIn/shrink/jitter/bracketsは明示指定専用で、自動候補には入らない。
+mixed/slideLeft/spin/fadeStagger/waveIn/shrink/jitter/wave/orbitSmall/dangle/bracketsは明示指定専用で、自動候補には入らない。
 全boundsはinclusive（共有decor.rのみ上限exclusive）。未知key・null・型違い・非有限数・範囲外はE_EFFECT。
 
 | parameter | 既定・入力範囲 | 意味 |
@@ -80,6 +83,7 @@ mixed/slideLeft/spin/fadeStagger/waveIn/shrink/jitter/bracketsは明示指定専
 | mixed.smallK | seeded 0.42..0.6、入力0.25..1 | かな等の基準比率にseed値0..0.14を加え、小さいかなはさらに0.8倍 |
 | mixed.accentIdx | seeded整数0..20、入力整数0..9999 | 空白除去後のindexを文字数で剰余。漢字は対象外、本文強調を優先 |
 | jitter.amount | 1、0..4 | 微小変位倍率。0で無効 |
+| wave/orbitSmall/dangle.amount | 1、0..2 | holdAmountとの積を強度に使う。0は無変化。時間・seed位相は変えない |
 | brackets.pad | 18、0..64px | 基本余白に現在box高さの12%を加える |
 | brackets.stroke | 2.2、0.5..12px | 線幅 |
 | brackets.accent | false、boolean | falseは本文色、trueはaccent色 |
@@ -113,6 +117,18 @@ mixedは1文字itemごとにindex0と親itemのeffect seedを使い、同時入�
 
 shrinkは現在の各item中心へ収縮する。mixed全体を中央へ寄せる運動ではない。
 jitterは量子化後の秒に対する24Hz stepを使い、amount0で無効。
+waveはCut-local秒×7+i×0.75radで上下size7%・回転5度を動かす。
+orbitSmallは周期1.7秒・半径size5%、親item seedのbitで方向を決め、i×0.9radの位相を加える。
+dangleはseedごとの0.5〜0.78Hzと2.7倍高調波で上端をpivotに振る。
+hh=item.size×item.sy/2からdx/dyを算出するため、既存custom layoutのsyも反映する。
+3件ともholdAmount×amountを振幅/半径/角度に掛け、時間位相へは掛けない。
+orbitSmall/dangleはその積0.01未満で無変化。breatheはNoParamsで、jitterは別のamount範囲（0..4）を持つ。
+mixedではindex0と親item seedで評価し、item回転とglyph回転を合成する。
+enter→hold→exit順なので、dangleはexit収縮前のitem.sizeをpivot計算へ使う。
+水平組の論理上端へ適応し、旧vertical/ghost/audio/planner互換は保証しない。
+caller例example.glyphWaveは別IDで、design px振幅・cycles/sec・seed位相を使い回転はない。
+組み込みwaveはsize比・固定7rad/s・glyph位相0.75・hold強度・回転を使う。
+
 bracketsは当該frameの論理boxを使い、nullなら中央の幅35〜65%/高さ40〜60%をfallbackとする。
 論理boxは回転/clip/fragmentの厳密な可視境界ではない。大きいpad/strokeや縦長/offsetは端でclipされうる。
 kasumi/checkerStripも前frameのbox履歴を使わず現在box、なければ静止boxを参照する。

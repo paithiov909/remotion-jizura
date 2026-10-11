@@ -7,7 +7,7 @@ import path from 'node:path';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, selectComposition, renderStill} from '@remotion/renderer';
 import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
-const ids = ['spin','fadeStagger','waveIn'];
+const ids = ['spin','fadeStagger','waveIn','wave','orbitSmall','dangle'];
 const args = process.argv.slice(2), selector = args.find(a=>a.startsWith('--effect='));
 for(const arg of args) if(arg!=='--list'&&!arg.startsWith('--effect=')) throw new Error(`Unknown option ${arg}`);
 if(!args.length||args.includes('--list')) {console.log('Focused external tarball PNGs: --effect=ID[,ID]\n'+ids.join('\n'));process.exit(0);}

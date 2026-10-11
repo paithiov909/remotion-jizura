@@ -81,6 +81,7 @@ node tests/image-effects-consumer.mjs --case=image
 node tests/batch-consumer.mjs --case=slideLeft
 # 明示追加motionのtarball描画。過去stage reportには依存しない。
 node tests/motion-consumer.mjs --effect=spin,fadeStagger,waveIn
+node tests/motion-consumer.mjs --effect=wave,orbitSmall,dangle
 ```
 
 motion-consumerは対象ごとに5枚の外部tarball PNGをfresh workspace PNGへraw一致で照合する。

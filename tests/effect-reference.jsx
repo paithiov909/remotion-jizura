@@ -7,6 +7,8 @@ import installAnimation from '../legacy/jizura/effects/core/animation.ts';
 import installLayouts from '../legacy/jizura/effects/core/layouts.ts';
 import installCoreDecor from '../legacy/jizura/effects/core/decor.ts';
 import installEnter from '../legacy/jizura/effects/packs/enter.ts';
+import installExit from '../legacy/jizura/effects/packs/exit.ts';
+import installExitB from '../legacy/jizura/effects/packs/exitB.ts';
 import installDecor from '../legacy/jizura/effects/packs/decor.ts';
 import installDecorB from '../legacy/jizura/effects/packs/decorB.ts';
 import {h, sid} from '../src/core/random.ts';
@@ -18,7 +20,7 @@ export function referenceRuntime(font) {
   const groups = {layout: 'LAYOUTS', enter: 'ENTER', exit: 'EXIT', hold: 'HOLD', decor: 'DECOR'};
   const J = {registerBaseline(group, id, def) {(this[groups[group]] ??= {})[id] = def;},
     registerBaselineAll(group, defs) {for (const [id, def] of Object.entries(defs)) this.registerBaseline(group, id, def);}};
-  installUtil(J); installFonts(J); installText(J); installAnimation(J); installLayouts(J); installCoreDecor(J); installEnter(J); installDecor(J); installDecorB(J);
+  installUtil(J); installFonts(J); installText(J); installAnimation(J); installLayouts(J); installCoreDecor(J); installEnter(J); installExit(J); installExitB(J); installDecor(J); installDecorB(J);
   J.FONTS.fixture = {family: '"Noto Sans JP"', weight: font.weight, fb: 'sans-serif'};
   J.fontCSS = (_, px) => fontCSS(font, px);
   const get = J.glyphs.get.bind(J.glyphs);
@@ -72,9 +74,9 @@ export function drawReference(canvas, plan, frame) {
       return {...c, color: cut.emphasis.some(e => index >= e.start && index < e.end) ? cut.style.emphasisColor : it.color};
     }});
   };
-  for (const [group, id, effect] of [['ENTER', 'pop', cut.enter], ['ENTER', 'wipe', cut.enter], ['HOLD', 'breathe', cut.hold], ['EXIT', 'drift', cut.exit], ['ENTER', 'spin', cut.enter], ['ENTER', 'fadeStagger', cut.enter], ['ENTER', 'waveIn', cut.enter], ['ENTER', 'slideL', cut.enter], ['EXIT', 'shrink', cut.exit], ['HOLD', 'jitter', cut.hold]]) {
+  for (const [group, id, effect] of [['ENTER', 'pop', cut.enter], ['ENTER', 'wipe', cut.enter], ['HOLD', 'breathe', cut.hold], ['EXIT', 'drift', cut.exit], ['ENTER', 'spin', cut.enter], ['ENTER', 'fadeStagger', cut.enter], ['ENTER', 'waveIn', cut.enter], ['ENTER', 'slideL', cut.enter], ['EXIT', 'shrink', cut.exit], ['HOLD', 'jitter', cut.hold], ['HOLD', 'wave', cut.hold], ['HOLD', 'orbitSmall', cut.hold], ['HOLD', 'dangle', cut.hold]]) {
     const old = J[group][id].apply;
-    J[group][id].apply = (env, it, ...args) => {it.seed = effect ? h(effect.seed, (it.mi ?? 0) + 1, 7) : 0; return old(env, it, ...args);};
+    J[group][id].apply = (env, it, ...args) => {it.seed = effect ? h(effect.seed, (it.mi ?? 0) + 1, 7) : 0; return old(['orbitSmall','dangle'].includes(id) ? {...env, fx: {...env.fx, motion: 0.7}} : env, it, ...(['wave','orbitSmall','dangle'].includes(id) ? [(args[0] ?? 0) * (effect?.params.amount ?? 1), ...args.slice(1)] : args));};
   }
   const referenceCut = {text: cut.text, lineText: cut.lineText, params: {...cut.layout.params, font: 'fixture', fontBig: 'fixture', fontSmall: 'fixture'}, seed: cut.seed,
     dur: state.durationSeconds, inDur: state.enterSeconds, outDur: state.exitSeconds,

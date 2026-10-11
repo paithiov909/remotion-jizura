@@ -1,6 +1,6 @@
 import type {
   CenterParams, DecorParams, EffectOptions, NoParams, CenterEffect, PopEffect,
-  SpinEffect, FadeStaggerEffect, WaveInEffect, WipeEffect, DriftEffect, BreatheEffect, KasumiEffect, CheckerStripEffect,
+  WaveParams, OrbitSmallParams, DangleParams, WaveEffect, OrbitSmallEffect, DangleEffect, SpinEffect, FadeStaggerEffect, WaveInEffect, WipeEffect, DriftEffect, BreatheEffect, KasumiEffect, CheckerStripEffect,
   MixedParams, MixedEffect, SlideLeftEffect, ShrinkEffect, JitterParams, JitterEffect, BracketsParams, BracketsEffect,
 } from '../types.js';
 import {batchSchemas} from './batch-schema.js';
@@ -20,7 +20,7 @@ export type ResolvedEffect = Readonly<{
 // Candidate order/weights remain the API v1 equal-probability selection.
 export const CANDIDATES = freeze({layout: ['center'], enter: ['pop', 'wipe'], exit: ['drift'], hold: ['breathe'], decor: ['kasumi', 'checkerStrip']});
 // Accepted IDs are separate from the unchanged automatic candidate list.
-export const SUPPORTED = freeze({layout: ['center', 'mixed'], enter: ['pop', 'wipe', 'slideLeft', 'spin', 'fadeStagger', 'waveIn'], exit: ['drift', 'shrink'], hold: ['breathe', 'jitter'], decor: ['kasumi', 'checkerStrip', 'brackets']});
+export const SUPPORTED = freeze({layout: ['center', 'mixed'], enter: ['pop', 'wipe', 'slideLeft', 'spin', 'fadeStagger', 'waveIn'], exit: ['drift', 'shrink'], hold: ['breathe', 'jitter', 'wave', 'orbitSmall', 'dangle'], decor: ['kasumi', 'checkerStrip', 'brackets']});
 function params(value: unknown, group: Group, path: string, id: string): Record<string, ParamValue> | undefined {
   if (value === undefined) return undefined;
   const schema = batchSchemas[id];
@@ -78,10 +78,13 @@ export function brackets(o?: EffectOptions<BracketsParams>): BracketsEffect {ret
 export function spin(o?: EffectOptions<NoParams>): SpinEffect {return factory('enter', 'spin', o) as SpinEffect;}
 export function fadeStagger(o?: EffectOptions<NoParams>): FadeStaggerEffect {return factory('enter', 'fadeStagger', o) as FadeStaggerEffect;}
 export function waveIn(o?: EffectOptions<NoParams>): WaveInEffect {return factory('enter', 'waveIn', o) as WaveInEffect;}
+export function wave(o?: EffectOptions<WaveParams>): WaveEffect {return factory('hold', 'wave', o) as WaveEffect;}
+export function orbitSmall(o?: EffectOptions<OrbitSmallParams>): OrbitSmallEffect {return factory('hold', 'orbitSmall', o) as OrbitSmallEffect;}
+export function dangle(o?: EffectOptions<DangleParams>): DangleEffect {return factory('hold', 'dangle', o) as DangleEffect;}
 function generatedParams(group: Group, effect: number, id: string): Record<string, ParamValue> {
   const r = rng(parameterSeed(effect));
   if (id === 'mixed') {r.pick([0]); r.pick([0]); return {mode: r.pick(['line', 'stair', 'line', 'wave']), rotAmp: r.range(2, 10), smallK: r.range(0.42, 0.6), accentIdx: r.int(0, 20)};}
-  if (id === 'jitter') return {amount: 1};
+  if (['jitter', 'wave', 'orbitSmall', 'dangle'].includes(id)) return {amount: 1};
   if (id === 'brackets') return {pad: 18, stroke: 2.2, accent: false};
   if (group === 'layout') {
     r.chance(0.7); r.pick([0]); // old center font role choice, now one resolved face

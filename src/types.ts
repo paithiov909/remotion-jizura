@@ -38,6 +38,12 @@ export type CenterParams = {
 };
 export type MixedParams = {mode: 'line' | 'stair' | 'wave'; rotAmp: number; smallK: number; accentIdx: number};
 export type JitterParams = {amount: number};
+export type WaveParams = {amount: number};
+export type OrbitSmallParams = {amount: number};
+export type DangleParams = {amount: number};
+export type WaveEffect = EffectDeclaration<'hold', 'wave', WaveParams>;
+export type OrbitSmallEffect = EffectDeclaration<'hold', 'orbitSmall', OrbitSmallParams>;
+export type DangleEffect = EffectDeclaration<'hold', 'dangle', DangleParams>;
 export type BracketsParams = {pad: number; stroke: number; accent: boolean};
 export type MixedEffect = EffectDeclaration<'layout', 'mixed', MixedParams>;
 export type SlideLeftEffect = EffectDeclaration<'enter', 'slideLeft', NoParams>;
@@ -63,7 +69,7 @@ export type CheckerStripEffect = EffectDeclaration<"decor", "checkerStrip", Deco
 export type LayoutInput = CustomEffect<"layout"> | "center" | "mixed" | CenterEffect | MixedEffect;
 export type EnterInput = CustomEffect<"enter"> | "pop" | "wipe" | "slideLeft" | PopEffect | WipeEffect | SlideLeftEffect | "spin" | "fadeStagger" | "waveIn" | SpinEffect | FadeStaggerEffect | WaveInEffect | null;
 export type ExitInput = CustomEffect<"exit"> | "drift" | "shrink" | DriftEffect | ShrinkEffect | null;
-export type HoldInput = CustomEffect<"hold"> | "breathe" | "jitter" | BreatheEffect | JitterEffect | null;
+export type HoldInput = CustomEffect<"hold"> | "breathe" | "jitter" | BreatheEffect | JitterEffect | "wave" | "orbitSmall" | "dangle" | WaveEffect | OrbitSmallEffect | DangleEffect | null;
 export type DecorInput = CustomEffect<"decor"> | "kasumi" | "checkerStrip" | "brackets" | KasumiEffect | CheckerStripEffect | BracketsEffect;
 export type EffectOptions<P> = Readonly<{seed?: Seed; params?: Readonly<Partial<P>>}>;
 

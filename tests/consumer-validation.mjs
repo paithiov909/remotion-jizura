@@ -89,10 +89,10 @@ execFileSync(path.join(consumer, 'node_modules/.bin/tsc'), ['-p', 'tsconfig.json
 await writeFile(path.join(consumer, 'public-import.mjs'), `import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import * as api from 'remotion-jizura';
-assert.deepEqual(Object.keys(api).sort(), ['JizuraScene','JizuraCut','JizuraError','defineLayoutEffect','defineMotionEffect','defineDecorEffect','resolveScene', 'sliceGlitch', 'getEffectCatalog', 'searchEffects','parseLines','center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','jitter','brackets','spin','fadeStagger','waveIn'].sort());
+assert.deepEqual(Object.keys(api).sort(), ['JizuraScene','JizuraCut','JizuraError','defineLayoutEffect','defineMotionEffect','defineDecorEffect','resolveScene', 'sliceGlitch', 'getEffectCatalog', 'searchEffects','parseLines','center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','jitter','brackets','spin','fadeStagger','waveIn','wave','orbitSmall','dangle'].sort());
 await assert.rejects(import('remotion-jizura/dist/core/scene-plan.js'), e=>e.code==='ERR_PACKAGE_PATH_NOT_EXPORTED');
 const catalog=api.getEffectCatalog();
-assert.equal(catalog.length,16); assert.equal(catalog.filter(e=>e.autoSelect).length,7);
+assert.equal(catalog.length,19); assert.equal(catalog.filter(e=>e.autoSelect).length,7);
 assert.ok(api.searchEffects({group:'hold',id:'breathe',origin:'builtin'}).some(e=>e.id==='breathe'));
 assert.equal(catalog.find(e=>e.group==='image').id,'io.jizura.sliceGlitch');
 for(const entry of catalog) for(const field of ['tags','moods','movements','uses','suitability','visual']) assert.equal(field in entry,false);

@@ -76,6 +76,9 @@ for (const [group, id, name, description, constraints] of [
   ['enter', 'waveIn', '波立ち / waveIn', 'alphaの前線に続いて文字の上下移動と回転が減衰する。', ['mixedはindex0の波を同時評価。item回転にglyph回転を加える。']],
   ['exit', 'shrink', '収縮 / shrink', 'item中心へsizeと文字間隔を縮め、inCubicで消える。', ['mixedでは各item中心へ収縮する。全体を中央へ集約しない。trackは退場中に負になる。']],
   ['hold', 'jitter', 'ジッター / jitter', '24Hzのstepとseedで文字を小さく揺らす。', ['変位0.2px未満は無効。motionFpsでstepの評価を量子化できる。amountは変位倍率。']],
+  ['hold', 'wave', 'ウェーブ / wave', '文字の上下変位と回転を保持中の連続波で動かす。', ['7rad/s、振幅size7%・回転5度×hold量×amount。mixedは各itemのindex0。']],
+  ['hold', 'orbitSmall', '小さな円運動 / orbitSmall', 'seed方向で文字を小さな円軌道へ動かす。', ['周期1.7秒、半径size5%×hold量×amount。強度0.01未満は無変化。']],
+  ['hold', 'dangle', 'ぶら下がり / dangle', '文字ごとのseed位相で上端をpivotに小さく振る。', ['水平組の論理上端をpivotにする。item.sizeとsyを使用。強度0.01未満は無変化。']],
   ['decor', 'brackets', '枠マーク / brackets', '現在の文字boxの4隅へ0.35秒で枠を開き、退出で閉じる。', ['front layer。null boxでは中央fallback。大きいpad/strokeや縦長で端へ触れることがある。']],
 ] as const) {
   const schema = batchSchemas[id] ?? {};
@@ -84,7 +87,7 @@ for (const [group, id, name, description, constraints] of [
     default: id === 'mixed' ? seeded : {kind: 'fixed' as const, value: field.default}, usage: 'effective' as const}])) as Record<string, CatalogParameter>;
   const entry = builtin(group, id, name, description, constraints, parameters);
   entries.push({...entry, autoSelect: false,
-    provenance: {description: 'source', sources: [group === 'layout' ? 'src/canvas/mixed.ts' : group === 'decor' ? 'src/effects/decor.ts' : 'src/effects/motion.ts'], evidence: ['spin','fadeStagger','waveIn'].includes(id) ? ['docs/remotion/REFERENCE-EFFECTS.md'] : ['docs/remotion/13-first-effect-batch.md']}});
+    provenance: {description: 'source', sources: [group === 'layout' ? 'src/canvas/mixed.ts' : group === 'decor' ? 'src/effects/decor.ts' : 'src/effects/motion.ts'], evidence: ['spin','fadeStagger','waveIn','wave','orbitSmall','dangle'].includes(id) ? ['docs/remotion/REFERENCE-EFFECTS.md'] : ['docs/remotion/13-first-effect-batch.md']}});
 }
 const catalog = freeze(entries);
 /** Package implementations only; caller examples are supplied explicitly to searchEffects. */
