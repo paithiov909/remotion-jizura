@@ -26,6 +26,7 @@ const formula = {center:'center ', pop:'pop formulas', drift:'drift formulas|fra
 for (const id of selected) {
   console.log(`Individual Node target: ${id}`);
   run(['catalog-individual'],null,id);
+  if (['mixed', 'kasumi', 'brackets'].includes(id)) run(['pilot-definitions'],null,id);
   if (formula[id]) run([['mixed','slideLeft','shrink','jitter'].includes(id)?'batch-individual':'effects-individual'],formula[id],id);
   if (id === 'sliceGlitch') run(['image-effects-individual'],null,id);
 }

@@ -1,0 +1,968 @@
+{
+  "commit": "6a956a9ef50ab19c6a5471af62ce698578cd0873",
+  "config": {
+    "width": 640,
+    "height": 360,
+    "fps": 24
+  },
+  "cases": [
+    {
+      "id": "mixed",
+      "options": {
+        "seed": 0
+      },
+      "expected": {
+        "group": "layout",
+        "id": "mixed",
+        "seed": 0,
+        "itemSeed": 3289823063,
+        "params": {
+          "mode": "line",
+          "rotAmp": 7.570531710982323,
+          "smallK": 0.4207209044834599,
+          "accentIdx": 14
+        },
+        "explicitParams": []
+      }
+    },
+    {
+      "id": "mixed",
+      "options": {
+        "seed": 0,
+        "params": {
+          "rotAmp": 0,
+          "accentIdx": 0
+        }
+      },
+      "expected": {
+        "group": "layout",
+        "id": "mixed",
+        "seed": 0,
+        "itemSeed": 3289823063,
+        "params": {
+          "mode": "line",
+          "rotAmp": 0,
+          "smallK": 0.4207209044834599,
+          "accentIdx": 0
+        },
+        "explicitParams": [
+          "rotAmp",
+          "accentIdx"
+        ]
+      }
+    },
+    {
+      "id": "mixed",
+      "options": {
+        "seed": 1234
+      },
+      "expected": {
+        "group": "layout",
+        "id": "mixed",
+        "seed": 1234,
+        "itemSeed": 962051657,
+        "params": {
+          "mode": "line",
+          "rotAmp": 5.498884238302708,
+          "smallK": 0.46558542690239846,
+          "accentIdx": 2
+        },
+        "explicitParams": []
+      }
+    },
+    {
+      "id": "mixed",
+      "options": {
+        "seed": 1234,
+        "params": {
+          "rotAmp": 0,
+          "accentIdx": 0
+        }
+      },
+      "expected": {
+        "group": "layout",
+        "id": "mixed",
+        "seed": 1234,
+        "itemSeed": 962051657,
+        "params": {
+          "mode": "line",
+          "rotAmp": 0,
+          "smallK": 0.46558542690239846,
+          "accentIdx": 0
+        },
+        "explicitParams": [
+          "rotAmp",
+          "accentIdx"
+        ]
+      }
+    },
+    {
+      "id": "mixed",
+      "options": {
+        "seed": 4294967295
+      },
+      "expected": {
+        "group": "layout",
+        "id": "mixed",
+        "seed": 4294967295,
+        "itemSeed": 470225609,
+        "params": {
+          "mode": "wave",
+          "rotAmp": 4.1936660669744015,
+          "smallK": 0.4516338569903746,
+          "accentIdx": 20
+        },
+        "explicitParams": []
+      }
+    },
+    {
+      "id": "mixed",
+      "options": {
+        "seed": 4294967295,
+        "params": {
+          "rotAmp": 0,
+          "accentIdx": 0
+        }
+      },
+      "expected": {
+        "group": "layout",
+        "id": "mixed",
+        "seed": 4294967295,
+        "itemSeed": 470225609,
+        "params": {
+          "mode": "wave",
+          "rotAmp": 0,
+          "smallK": 0.4516338569903746,
+          "accentIdx": 0
+        },
+        "explicitParams": [
+          "rotAmp",
+          "accentIdx"
+        ]
+      }
+    },
+    {
+      "id": "kasumi",
+      "options": {
+        "seed": 0
+      },
+      "expected": {
+        "group": "decor",
+        "id": "kasumi",
+        "seed": 0,
+        "itemSeed": 3289823063,
+        "params": {
+          "n": 3,
+          "right": true,
+          "low": false,
+          "accent": true,
+          "corner": false,
+          "big": true,
+          "mode": "count",
+          "from": 5,
+          "to": 95,
+          "v": 2,
+          "r": 0.004367902176454663
+        },
+        "explicitParams": [],
+        "layer": "back"
+      }
+    },
+    {
+      "id": "kasumi",
+      "options": {
+        "seed": 0,
+        "params": {
+          "n": 2,
+          "right": false,
+          "r": 0,
+          "low": false
+        }
+      },
+      "expected": {
+        "group": "decor",
+        "id": "kasumi",
+        "seed": 0,
+        "itemSeed": 3289823063,
+        "params": {
+          "n": 2,
+          "right": false,
+          "low": false,
+          "accent": true,
+          "corner": false,
+          "big": true,
+          "mode": "count",
+          "from": 5,
+          "to": 95,
+          "v": 2,
+          "r": 0
+        },
+        "explicitParams": [
+          "n",
+          "right",
+          "r",
+          "low"
+        ],
+        "layer": "back"
+      }
+    },
+    {
+      "id": "kasumi",
+      "options": {
+        "seed": 1234
+      },
+      "expected": {
+        "group": "decor",
+        "id": "kasumi",
+        "seed": 1234,
+        "itemSeed": 962051657,
+        "params": {
+          "n": 1,
+          "right": true,
+          "low": true,
+          "accent": true,
+          "corner": true,
+          "big": false,
+          "mode": "index",
+          "from": 12,
+          "to": 994,
+          "v": 1,
+          "r": 0.8899172919336706
+        },
+        "explicitParams": [],
+        "layer": "back"
+      }
+    },
+    {
+      "id": "kasumi",
+      "options": {
+        "seed": 1234,
+        "params": {
+          "n": 2,
+          "right": false,
+          "r": 0,
+          "low": false
+        }
+      },
+      "expected": {
+        "group": "decor",
+        "id": "kasumi",
+        "seed": 1234,
+        "itemSeed": 962051657,
+        "params": {
+          "n": 2,
+          "right": false,
+          "low": false,
+          "accent": true,
+          "corner": true,
+          "big": false,
+          "mode": "index",
+          "from": 12,
+          "to": 994,
+          "v": 1,
+          "r": 0
+        },
+        "explicitParams": [
+          "n",
+          "right",
+          "r",
+          "low"
+        ],
+        "layer": "back"
+      }
+    },
+    {
+      "id": "kasumi",
+      "options": {
+        "seed": 4294967295
+      },
+      "expected": {
+        "group": "decor",
+        "id": "kasumi",
+        "seed": 4294967295,
+        "itemSeed": 470225609,
+        "params": {
+          "n": 2,
+          "right": false,
+          "low": true,
+          "accent": true,
+          "corner": false,
+          "big": false,
+          "mode": "count",
+          "from": 17,
+          "to": 405,
+          "v": 5,
+          "r": 0.34139986452646554
+        },
+        "explicitParams": [],
+        "layer": "back"
+      }
+    },
+    {
+      "id": "kasumi",
+      "options": {
+        "seed": 4294967295,
+        "params": {
+          "n": 2,
+          "right": false,
+          "r": 0,
+          "low": false
+        }
+      },
+      "expected": {
+        "group": "decor",
+        "id": "kasumi",
+        "seed": 4294967295,
+        "itemSeed": 470225609,
+        "params": {
+          "n": 2,
+          "right": false,
+          "low": false,
+          "accent": true,
+          "corner": false,
+          "big": false,
+          "mode": "count",
+          "from": 17,
+          "to": 405,
+          "v": 5,
+          "r": 0
+        },
+        "explicitParams": [
+          "n",
+          "right",
+          "r",
+          "low"
+        ],
+        "layer": "back"
+      }
+    },
+    {
+      "id": "brackets",
+      "options": {
+        "seed": 0
+      },
+      "expected": {
+        "group": "decor",
+        "id": "brackets",
+        "seed": 0,
+        "itemSeed": 3289823063,
+        "params": {
+          "pad": 18,
+          "stroke": 2.2,
+          "accent": false
+        },
+        "explicitParams": [],
+        "layer": "front"
+      }
+    },
+    {
+      "id": "brackets",
+      "options": {
+        "seed": 0,
+        "params": {
+          "pad": 0,
+          "accent": false
+        }
+      },
+      "expected": {
+        "group": "decor",
+        "id": "brackets",
+        "seed": 0,
+        "itemSeed": 3289823063,
+        "params": {
+          "pad": 0,
+          "stroke": 2.2,
+          "accent": false
+        },
+        "explicitParams": [
+          "pad",
+          "accent"
+        ],
+        "layer": "front"
+      }
+    },
+    {
+      "id": "brackets",
+      "options": {
+        "seed": 1234
+      },
+      "expected": {
+        "group": "decor",
+        "id": "brackets",
+        "seed": 1234,
+        "itemSeed": 962051657,
+        "params": {
+          "pad": 18,
+          "stroke": 2.2,
+          "accent": false
+        },
+        "explicitParams": [],
+        "layer": "front"
+      }
+    },
+    {
+      "id": "brackets",
+      "options": {
+        "seed": 1234,
+        "params": {
+          "pad": 0,
+          "accent": false
+        }
+      },
+      "expected": {
+        "group": "decor",
+        "id": "brackets",
+        "seed": 1234,
+        "itemSeed": 962051657,
+        "params": {
+          "pad": 0,
+          "stroke": 2.2,
+          "accent": false
+        },
+        "explicitParams": [
+          "pad",
+          "accent"
+        ],
+        "layer": "front"
+      }
+    },
+    {
+      "id": "brackets",
+      "options": {
+        "seed": 4294967295
+      },
+      "expected": {
+        "group": "decor",
+        "id": "brackets",
+        "seed": 4294967295,
+        "itemSeed": 470225609,
+        "params": {
+          "pad": 18,
+          "stroke": 2.2,
+          "accent": false
+        },
+        "explicitParams": [],
+        "layer": "front"
+      }
+    },
+    {
+      "id": "brackets",
+      "options": {
+        "seed": 4294967295,
+        "params": {
+          "pad": 0,
+          "accent": false
+        }
+      },
+      "expected": {
+        "group": "decor",
+        "id": "brackets",
+        "seed": 4294967295,
+        "itemSeed": 470225609,
+        "params": {
+          "pad": 0,
+          "stroke": 2.2,
+          "accent": false
+        },
+        "explicitParams": [
+          "pad",
+          "accent"
+        ],
+        "layer": "front"
+      }
+    }
+  ],
+  "derived": [
+    {
+      "seed": 0,
+      "layout": {
+        "group": "layout",
+        "id": "mixed",
+        "seed": 1254202858,
+        "itemSeed": 354757399,
+        "params": {
+          "mode": "stair",
+          "rotAmp": 5.876235760748386,
+          "smallK": 0.4724102646159008,
+          "accentIdx": 2
+        },
+        "explicitParams": []
+      },
+      "enter": {
+        "group": "enter",
+        "id": "pop",
+        "seed": 3865128683,
+        "itemSeed": 391367222,
+        "params": {},
+        "explicitParams": []
+      },
+      "exit": {
+        "group": "exit",
+        "id": "drift",
+        "seed": 1186000734,
+        "itemSeed": 2243163196,
+        "params": {},
+        "explicitParams": []
+      },
+      "hold": {
+        "group": "hold",
+        "id": "breathe",
+        "seed": 2982319226,
+        "itemSeed": 333257175,
+        "params": {},
+        "explicitParams": []
+      },
+      "decor": [
+        {
+          "group": "decor",
+          "id": "kasumi",
+          "seed": 1507019616,
+          "itemSeed": 4138804903,
+          "params": {
+            "n": 3,
+            "right": true,
+            "low": false,
+            "accent": false,
+            "corner": true,
+            "big": false,
+            "mode": "index",
+            "from": 10,
+            "to": 249,
+            "v": 3,
+            "r": 0.0011080096010118723
+          },
+          "explicitParams": [],
+          "layer": "back"
+        },
+        {
+          "group": "decor",
+          "id": "brackets",
+          "seed": 3186678966,
+          "itemSeed": 234780243,
+          "params": {
+            "pad": 18,
+            "stroke": 2.2,
+            "accent": false
+          },
+          "explicitParams": [],
+          "layer": "front"
+        },
+        {
+          "group": "decor",
+          "id": "kasumi",
+          "seed": 533235799,
+          "itemSeed": 76918615,
+          "params": {
+            "n": 3,
+            "right": true,
+            "low": false,
+            "accent": false,
+            "corner": true,
+            "big": false,
+            "mode": "count",
+            "from": 17,
+            "to": 716,
+            "v": 4,
+            "r": 0.2919485056772828
+          },
+          "explicitParams": [],
+          "layer": "back"
+        }
+      ]
+    },
+    {
+      "seed": 1234,
+      "layout": {
+        "group": "layout",
+        "id": "mixed",
+        "seed": 1497226219,
+        "itemSeed": 3279607941,
+        "params": {
+          "mode": "wave",
+          "rotAmp": 5.690394410863519,
+          "smallK": 0.5394866680819541,
+          "accentIdx": 13
+        },
+        "explicitParams": []
+      },
+      "enter": {
+        "group": "enter",
+        "id": "pop",
+        "seed": 1523900398,
+        "itemSeed": 2211392336,
+        "params": {},
+        "explicitParams": []
+      },
+      "exit": {
+        "group": "exit",
+        "id": "drift",
+        "seed": 3996415155,
+        "itemSeed": 2961913779,
+        "params": {},
+        "explicitParams": []
+      },
+      "hold": {
+        "group": "hold",
+        "id": "breathe",
+        "seed": 1678871016,
+        "itemSeed": 2124351746,
+        "params": {},
+        "explicitParams": []
+      },
+      "decor": [
+        {
+          "group": "decor",
+          "id": "kasumi",
+          "seed": 2693795951,
+          "itemSeed": 867360936,
+          "params": {
+            "n": 1,
+            "right": true,
+            "low": true,
+            "accent": false,
+            "corner": true,
+            "big": true,
+            "mode": "count",
+            "from": 2,
+            "to": 896,
+            "v": 4,
+            "r": 0.501230385620147
+          },
+          "explicitParams": [],
+          "layer": "back"
+        },
+        {
+          "group": "decor",
+          "id": "brackets",
+          "seed": 2018453072,
+          "itemSeed": 2596163425,
+          "params": {
+            "pad": 18,
+            "stroke": 2.2,
+            "accent": false
+          },
+          "explicitParams": [],
+          "layer": "front"
+        },
+        {
+          "group": "decor",
+          "id": "kasumi",
+          "seed": 1587717516,
+          "itemSeed": 4136133319,
+          "params": {
+            "n": 2,
+            "right": true,
+            "low": true,
+            "accent": false,
+            "corner": false,
+            "big": false,
+            "mode": "count",
+            "from": 5,
+            "to": 639,
+            "v": 4,
+            "r": 0.06478405697271228
+          },
+          "explicitParams": [],
+          "layer": "back"
+        }
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "layout": {
+        "group": "layout",
+        "id": "mixed",
+        "seed": 115250879,
+        "itemSeed": 3196620521,
+        "params": {
+          "mode": "line",
+          "rotAmp": 5.314240038394928,
+          "smallK": 0.5016788232559338,
+          "accentIdx": 6
+        },
+        "explicitParams": []
+      },
+      "enter": {
+        "group": "enter",
+        "id": "pop",
+        "seed": 1357798838,
+        "itemSeed": 910301976,
+        "params": {},
+        "explicitParams": []
+      },
+      "exit": {
+        "group": "exit",
+        "id": "drift",
+        "seed": 1520826759,
+        "itemSeed": 2229037901,
+        "params": {},
+        "explicitParams": []
+      },
+      "hold": {
+        "group": "hold",
+        "id": "breathe",
+        "seed": 94900466,
+        "itemSeed": 3461100036,
+        "params": {},
+        "explicitParams": []
+      },
+      "decor": [
+        {
+          "group": "decor",
+          "id": "kasumi",
+          "seed": 1390767036,
+          "itemSeed": 2769193150,
+          "params": {
+            "n": 1,
+            "right": false,
+            "low": false,
+            "accent": false,
+            "corner": false,
+            "big": false,
+            "mode": "index",
+            "from": 7,
+            "to": 338,
+            "v": 0,
+            "r": 0.7800362163688987
+          },
+          "explicitParams": [],
+          "layer": "back"
+        },
+        {
+          "group": "decor",
+          "id": "brackets",
+          "seed": 1359294849,
+          "itemSeed": 269885088,
+          "params": {
+            "pad": 18,
+            "stroke": 2.2,
+            "accent": false
+          },
+          "explicitParams": [],
+          "layer": "front"
+        },
+        {
+          "group": "decor",
+          "id": "kasumi",
+          "seed": 2275991412,
+          "itemSeed": 4114754976,
+          "params": {
+            "n": 3,
+            "right": true,
+            "low": true,
+            "accent": false,
+            "corner": false,
+            "big": true,
+            "mode": "count",
+            "from": 20,
+            "to": 980,
+            "v": 3,
+            "r": 0.9449840013403445
+          },
+          "explicitParams": [],
+          "layer": "back"
+        }
+      ]
+    }
+  ],
+  "automatic": [
+    {
+      "seed": 0,
+      "layout": {
+        "group": "layout",
+        "id": "center",
+        "seed": 51710846,
+        "itemSeed": 292463304,
+        "params": {
+          "sx": 1.25,
+          "track": 0.10157179075293243,
+          "sub": true,
+          "under": false,
+          "accent": true,
+          "ox": -0.01128767724148929,
+          "oy": 0.05275575729086995
+        },
+        "explicitParams": []
+      },
+      "enter": {
+        "group": "enter",
+        "id": "pop",
+        "seed": 3865128683,
+        "itemSeed": 391367222,
+        "params": {},
+        "explicitParams": []
+      },
+      "exit": {
+        "group": "exit",
+        "id": "drift",
+        "seed": 1186000734,
+        "itemSeed": 2243163196,
+        "params": {},
+        "explicitParams": []
+      },
+      "hold": {
+        "group": "hold",
+        "id": "breathe",
+        "seed": 2982319226,
+        "itemSeed": 333257175,
+        "params": {},
+        "explicitParams": []
+      },
+      "decor": [
+        {
+          "group": "decor",
+          "id": "checkerStrip",
+          "seed": 2941171546,
+          "itemSeed": 743483089,
+          "params": {
+            "n": 2,
+            "right": true,
+            "low": true,
+            "accent": false,
+            "corner": false,
+            "big": false,
+            "mode": "index",
+            "from": 7,
+            "to": 756,
+            "v": 4,
+            "r": 0.6248969668522477
+          },
+          "explicitParams": [],
+          "layer": "front"
+        }
+      ]
+    },
+    {
+      "seed": 1234,
+      "layout": {
+        "group": "layout",
+        "id": "center",
+        "seed": 3271521552,
+        "itemSeed": 3864176194,
+        "params": {
+          "sx": 1,
+          "track": 0.054787250123918066,
+          "sub": true,
+          "under": false,
+          "accent": false,
+          "ox": -0.001121752336621283,
+          "oy": 0.015200028615072372
+        },
+        "explicitParams": []
+      },
+      "enter": {
+        "group": "enter",
+        "id": "pop",
+        "seed": 1523900398,
+        "itemSeed": 2211392336,
+        "params": {},
+        "explicitParams": []
+      },
+      "exit": {
+        "group": "exit",
+        "id": "drift",
+        "seed": 3996415155,
+        "itemSeed": 2961913779,
+        "params": {},
+        "explicitParams": []
+      },
+      "hold": {
+        "group": "hold",
+        "id": "breathe",
+        "seed": 1678871016,
+        "itemSeed": 2124351746,
+        "params": {},
+        "explicitParams": []
+      },
+      "decor": [
+        {
+          "group": "decor",
+          "id": "checkerStrip",
+          "seed": 386198785,
+          "itemSeed": 1929815949,
+          "params": {
+            "n": 1,
+            "right": true,
+            "low": false,
+            "accent": false,
+            "corner": false,
+            "big": false,
+            "mode": "count",
+            "from": 1,
+            "to": 476,
+            "v": 5,
+            "r": 0.4693770871963352
+          },
+          "explicitParams": [],
+          "layer": "front"
+        }
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "layout": {
+        "group": "layout",
+        "id": "center",
+        "seed": 3576907860,
+        "itemSeed": 342844425,
+        "params": {
+          "sx": 1,
+          "track": 0.08325659225694836,
+          "sub": false,
+          "under": false,
+          "accent": false,
+          "ox": 0.00970337628386915,
+          "oy": 0.02280558932572603
+        },
+        "explicitParams": []
+      },
+      "enter": {
+        "group": "enter",
+        "id": "pop",
+        "seed": 1357798838,
+        "itemSeed": 910301976,
+        "params": {},
+        "explicitParams": []
+      },
+      "exit": {
+        "group": "exit",
+        "id": "drift",
+        "seed": 1520826759,
+        "itemSeed": 2229037901,
+        "params": {},
+        "explicitParams": []
+      },
+      "hold": {
+        "group": "hold",
+        "id": "breathe",
+        "seed": 94900466,
+        "itemSeed": 3461100036,
+        "params": {},
+        "explicitParams": []
+      },
+      "decor": [
+        {
+          "group": "decor",
+          "id": "kasumi",
+          "seed": 1390767036,
+          "itemSeed": 2769193150,
+          "params": {
+            "n": 1,
+            "right": false,
+            "low": false,
+            "accent": false,
+            "corner": false,
+            "big": false,
+            "mode": "index",
+            "from": 7,
+            "to": 338,
+            "v": 0,
+            "r": 0.7800362163688987
+          },
+          "explicitParams": [],
+          "layer": "back"
+        }
+      ]
+    }
+  ]
+}

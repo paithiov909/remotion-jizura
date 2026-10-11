@@ -2,6 +2,7 @@
 import type {Box} from '../canvas/geometry.js';
 import type {ResolvedStyle} from '../core/style.js';
 import {E, clamp, r, contrast, lum, lerp} from './math.js';
+import {BRACKETS, KASUMI} from './decor-definitions.js';
 type Point = [number, number];
 export type DecorBag = {seed: number; n: number; v: number; right: boolean; low: boolean; accent: boolean; pad?: number; stroke?: number};
 export type DecorEnv = {W: number; H: number; sc: ResolvedStyle['palette']; ctx: CanvasRenderingContext2D; lt: number; ltb: number; pOut: number; pass: 'main'};
@@ -90,7 +91,7 @@ export function drawKasumi(env: DecorEnv, bb: Box, P: DecorBag) {
   if (env.pass !== 'main' || env.lt < 0) return;
   const { W, H, sc, ctx } = env, u = U(env);
   const o = outE(env); if (o <= 0.003) return;
-  const n = 2 + ((P.n | 0) % 2), hb = clamp(Math.min(W, H) * 0.046, 28 * u, 58 * u);
+  const n = KASUMI.baseBands + ((P.n | 0) % KASUMI.bandModulo), hb = clamp(Math.min(W, H) * 0.046, 28 * u, 58 * u);
   const fill = sc.dim, line = ACC(env), dk = dark(env);
   const fa = (dk ? 0.9 : 0.75) * o;
   for (let k = 0; k < n; k++) {
@@ -117,8 +118,8 @@ export function drawKasumi(env: DecorEnv, bb: Box, P: DecorBag) {
 // No frame-history cache or static-geometry fallback is used by this effect.
 export function bracketGeometry(env: Pick<DecorEnv, 'W' | 'H' | 'lt' | 'pOut'>, box: Box | null, padBase: number) {
   const bb = box ?? {x0: env.W * 0.35, x1: env.W * 0.65, y0: env.H * 0.4, y1: env.H * 0.6};
-  const e = E.outExpo(clamp(env.lt / 0.35)) * (1 - E.inCubic(env.pOut));
-  const pad = padBase + (bb.y1 - bb.y0) * 0.12;
+  const e = E.outExpo(clamp(env.lt / BRACKETS.openSeconds)) * (1 - E.inCubic(env.pOut));
+  const pad = padBase + (bb.y1 - bb.y0) * BRACKETS.heightPadding;
   const x0 = bb.x0 - pad, x1 = bb.x1 + pad, y0 = bb.y0 - pad, y1 = bb.y1 + pad;
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, L = Math.min(x1 - x0, y1 - y0) * 0.16 + 8;
   const X0 = lerp(cx, x0, e), X1 = lerp(cx, x1, e), Y0 = lerp(cy, y0, e), Y1 = lerp(cy, y1, e);

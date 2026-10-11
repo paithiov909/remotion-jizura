@@ -4,6 +4,9 @@ import type {
   MixedParams, MixedEffect, SlideLeftEffect, ShrinkEffect, JitterParams, JitterEffect, BracketsParams, BracketsEffect,
 } from '../types.js';
 import {batchSchemas} from './batch-schema.js';
+import {mixedDefinition} from '../canvas/mixed-definition.js';
+import {bracketsDefinition, kasumiDefinition} from './decor-definitions.js';
+import {resolveBuiltinParams, validateBuiltinParams, type BuiltinDefinition} from './definition.js';
 import {customRuntime, attachCustom, customParams} from './custom.js';
 import {fail, freeze, keys, record, seed} from '../core/validation.js';
 import {effectSeed, itemSeed, parameterSeed, rng, selectionSeed} from '../core/random.js';
@@ -21,8 +24,13 @@ export type ResolvedEffect = Readonly<{
 export const CANDIDATES = freeze({layout: ['center'], enter: ['pop', 'wipe'], exit: ['drift'], hold: ['breathe'], decor: ['kasumi', 'checkerStrip']});
 // Accepted IDs are separate from the unchanged automatic candidate list.
 export const SUPPORTED = freeze({layout: ['center', 'mixed'], enter: ['pop', 'wipe', 'slideLeft', 'spin', 'fadeStagger', 'waveIn'], exit: ['drift', 'shrink'], hold: ['breathe', 'jitter', 'wave', 'orbitSmall', 'dangle'], decor: ['kasumi', 'checkerStrip', 'brackets']});
+function pilotDefinition(group: Group, id: string): BuiltinDefinition | undefined {
+  return [mixedDefinition, kasumiDefinition, bracketsDefinition].find(definition => definition.group === group && definition.id === id);
+}
 function params(value: unknown, group: Group, path: string, id: string): Record<string, ParamValue> | undefined {
   if (value === undefined) return undefined;
+  const definition = pilotDefinition(group, id);
+  if (definition) return validateBuiltinParams(value, definition, path);
   const schema = batchSchemas[id];
   if (schema) return customParams(value, schema, path);
   const v = record(value, path, 'E_EFFECT');
@@ -83,9 +91,7 @@ export function orbitSmall(o?: EffectOptions<OrbitSmallParams>): OrbitSmallEffec
 export function dangle(o?: EffectOptions<DangleParams>): DangleEffect {return factory('hold', 'dangle', o) as DangleEffect;}
 function generatedParams(group: Group, effect: number, id: string): Record<string, ParamValue> {
   const r = rng(parameterSeed(effect));
-  if (id === 'mixed') {r.pick([0]); r.pick([0]); return {mode: r.pick(['line', 'stair', 'line', 'wave']), rotAmp: r.range(2, 10), smallK: r.range(0.42, 0.6), accentIdx: r.int(0, 20)};}
   if (['jitter', 'wave', 'orbitSmall', 'dangle'].includes(id)) return {amount: 1};
-  if (id === 'brackets') return {pad: 18, stroke: 2.2, accent: false};
   if (group === 'layout') {
     r.chance(0.7); r.pick([0]); // old center font role choice, now one resolved face
     return {sx: r.pick([1, 1, 1, 1.25, 1.45, 0.78]), track: r.range(0.02, 0.14),
@@ -104,10 +110,13 @@ export function resolveEffect(value: unknown, group: Group, cut: number, path: s
   const declaration = validateDeclaration(value === undefined ? rng(selectionSeed(cut, group)).pick(CANDIDATES[group]) : value, group, path);
   const s = declaration.seed ?? effectSeed(cut, group, declaration.id, slot);
   const custom = customRuntime(declaration);
+  const definition = pilotDefinition(group, declaration.id);
   const effect = freeze({group, id: declaration.id, seed: s, itemSeed: itemSeed(s, 0),
     ...(custom ? {customKey: custom.key} : {}),
-    params: custom ? customParams(declaration.params, custom.metadata.schema, `${path}.params`, true) : {...generatedParams(group, s, declaration.id), ...declaration.params}, explicitParams: Object.keys(declaration.params ?? {}),
-    ...(group === 'decor' ? {layer: custom?.metadata.layer ?? (declaration.id === 'kasumi' ? 'back' as const : 'front' as const)} : {})});
+    params: custom ? customParams(declaration.params, custom.metadata.schema, `${path}.params`, true)
+      : definition ? resolveBuiltinParams(definition, s, declaration.params) : {...generatedParams(group, s, declaration.id), ...declaration.params},
+    explicitParams: Object.keys(declaration.params ?? {}),
+    ...(group === 'decor' ? {layer: custom?.metadata.layer ?? definition?.layer ?? 'front' as const} : {})});
   if (custom) attachCustom(effect, custom);
   return effect;
 }

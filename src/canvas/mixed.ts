@@ -4,11 +4,12 @@ import {isKanji, isKata, isLatin, isPunct, isSmallKana} from '../core/scripts.js
 import {r, rs} from '../effects/math.js';
 import {itemBox} from './center.js';
 import type {Advance, CutGeometry, StaticItem} from './geometry.js';
+import {MIXED} from './mixed-definition.js';
 export function measureMixedCut(cut: PreparedCut, scene: PreparedScene, advance: Advance): CutGeometry {
   const p = cut.layout.params, chars = [...cut.text].map((ch, index) => ({ch, index})).filter(c => !/\s/.test(c.ch));
-  const rows = chars.length > 9 ? 2 : 1, perRow = Math.ceil(chars.length / rows), items: StaticItem[] = [];
+  const rows = chars.length > MIXED.oneRowLimit ? 2 : 1, perRow = Math.ceil(chars.length / rows), items: StaticItem[] = [];
   const metrics = chars.map(({ch, index}, i) => {
-    let k = isKanji(ch) ? 1 : isKata(ch) ? 0.88 : isLatin(ch) ? 0.8 : isPunct(ch) ? 0.42 : (p.smallK as number) + r(cut.seed, i, 3) * 0.14;
+    let k = isKanji(ch) ? 1 : isKata(ch) ? 0.88 : isLatin(ch) ? 0.8 : isPunct(ch) ? 0.42 : (p.smallK as number) + r(cut.seed, i, 3) * MIXED.smallVariation;
     if (isSmallKana(ch)) k *= 0.8;
     return {ch, index, k, w: advance(cut.font, ch) * k * 0.96};
   });
