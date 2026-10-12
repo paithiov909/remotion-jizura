@@ -1,0 +1,1070 @@
+{
+  "ui/home": {
+    "text": "概要",
+    "sourceHash": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100"
+  },
+  "ui/catalog": {
+    "text": "モーション",
+    "sourceHash": "897c4b2f4326a2198ad11420adb570f057cc167b200dc982266d44d68669641a"
+  },
+  "ui/github": {
+    "text": "GitHub",
+    "sourceHash": "f911e414cf6bdfc595532ab166b5ba0f63d73c021452fcdacbda363dda6ad8fb"
+  },
+  "ui/docs": {
+    "text": "API資料",
+    "sourceHash": "484ee9bb6e51e328b73f0db584c797bccfccf6c93a3b1157ec160f5d5950ff0d"
+  },
+  "ui/eyebrow": {
+    "text": "REMOTIONのための歌詞モーション",
+    "sourceHash": "3744bee54f0c8a7292120e48f17f9222d4734a76a46745ba20f7b36d66e8e657"
+  },
+  "ui/headline": {
+    "text": "文字に、動きのある景色を。",
+    "sourceHash": "77d3dca02f84ec503c61923e82a78ed07f6ce0cb171a032e4799c20f53abe5aa"
+  },
+  "ui/intro": {
+    "text": "短い言葉を、再現できるモーションへ。remotion-jizura は、歌詞の配置・入場・保持・退場・装飾を Remotion の Canvas に描くパッケージです。",
+    "sourceHash": "d35489eb0548855f438794b9b2f615d9eb8bb292a3005d659735a0bd03ddc50d"
+  },
+  "ui/browse": {
+    "text": "モーションを探す",
+    "sourceHash": "218f7d378151424878f64ff5ea9c370f2886fdbdb72101d8986823b63926bbae"
+  },
+  "ui/start": {
+    "text": "小さなSceneから始める",
+    "sourceHash": "816886a5ed3e93d206e63befbae15c8f93802755315a45b46d37f57428a3e91f"
+  },
+  "ui/alpha": {
+    "text": "現在はalpha版です。npmではまだ公開していません。利用方法と対応バージョンはリポジトリのREADMEをご覧ください。",
+    "sourceHash": "fe4daec926721208e3d912db3b2712a3146d310044ebff9f587ebc141ca683ef"
+  },
+  "ui/sceneTitle": {
+    "text": "ひとつのScene、いくつかのCut。",
+    "sourceHash": "27fb2c6232a1003b50f037b955690a96b96b28fe7781e83e80a68e859d873aa7"
+  },
+  "ui/sceneBody": {
+    "text": "JizuraScene が時間・フォント・描画をまとめ、JizuraCut が言葉と表現を受け持ちます。固定した入力とseedから、同じ環境で同じフレームを再現します。",
+    "sourceHash": "6cad5125f8f65ad33ffb99957270088c10915cc7e2e08f9f3c7565dd6b61566c"
+  },
+  "ui/sceneLabel": {
+    "text": "時間と描画の器",
+    "sourceHash": "34c017d7562df67d2ab6fbf2e165e59b761087e34452313a0e1c272742abf1e7"
+  },
+  "ui/sceneDetail": {
+    "text": "Scene全体の長さ、フォント、配色を設定します。",
+    "sourceHash": "b9a3b542fdec8ad0e60533eb03a9fd1e889fa8003522d52d1e4071928018da46"
+  },
+  "ui/cutLabel": {
+    "text": "言葉と表現の単位",
+    "sourceHash": "e4cc2dec7b39d7e8ac99bd9980ce9a15a50d893136730fd2227d48ea2d0bd31a"
+  },
+  "ui/cutDetail": {
+    "text": "本文、タイミング、配置、モーション、装飾を選びます。",
+    "sourceHash": "6928f7837a8c3aef8606018bf2a581569f6440c017e76b908ee50381cb8bc7f8"
+  },
+  "ui/categories": {
+    "text": "表現の入り口",
+    "sourceHash": "297c8058a717988ca5cf23bd84a30aee45991d8f76c977562a9b3d831b5bdd8c"
+  },
+  "ui/categoriesBody": {
+    "text": "配置から画像処理まで。カテゴリを選んで、それぞれの動きとコードを確認できます。",
+    "sourceHash": "4ad476f6af31c738d035392aeb98a711138b98aa8dbde60e41476b3f15daa097"
+  },
+  "ui/catalogIntro": {
+    "text": "名前やIDから探す。カードは静止画です。詳細ページで再生を押すと、ひとつのデモが動きます。",
+    "sourceHash": "45892e842f356ed819ba6b17b1923fa56a559304b73fc5d38f4f2707beaa6fd3"
+  },
+  "ui/search": {
+    "text": "名前・ID・説明を検索",
+    "sourceHash": "26fcca5f498c9705159f9c2b6ead1fda03abcdd2532e9bd51492e349382af725"
+  },
+  "ui/searchButton": {
+    "text": "検索",
+    "sourceHash": "49c266baaaa70981ea188fa714d5c40cf13830d786a861c9943ae0d26a7f3fe9"
+  },
+  "ui/group": {
+    "text": "カテゴリ",
+    "sourceHash": "292c06f0045a45d044be282b132b7055ae224e18e02b523a451d8ea96fadfd24"
+  },
+  "ui/origin": {
+    "text": "実装元",
+    "sourceHash": "1cff7713912f5d538506c1ba82db75b7caabcd0ee2dc4abee6bbd4db5878233e"
+  },
+  "ui/all": {
+    "text": "すべて",
+    "sourceHash": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2"
+  },
+  "ui/reset": {
+    "text": "条件をクリア",
+    "sourceHash": "7179ea0035fca783ec62b7185659b68c75f2a7c12b909306a57183dc9b3fa44b"
+  },
+  "ui/count": {
+    "text": "件",
+    "sourceHash": "c099142bc3186ded72786ba27e9ea6d2da240fb9fd3fe79b479ecf8e734b2850"
+  },
+  "ui/none": {
+    "text": "一致するモーションがありません。検索語や条件を変えてください。",
+    "sourceHash": "16a3494341d102343a7c889ba30d81d921a83c6408f79fe2dd6c805c0bc985c6"
+  },
+  "ui/previous": {
+    "text": "前へ",
+    "sourceHash": "a57b08a480b822a0a572b993391c292ede593bf8000b406675b180bbb16260fa"
+  },
+  "ui/next": {
+    "text": "次へ",
+    "sourceHash": "1ff57a29d7c9d11bdf61c1b80f2b289b44c1ea844824d4b94a0d52b6ba5fc858"
+  },
+  "ui/play": {
+    "text": "デモを再生",
+    "sourceHash": "7d265bb561d1b74a81eecf5d6b76ff34d135c84c10d96dc3979919a0ea1ee20e"
+  },
+  "ui/loading": {
+    "text": "デモを読み込んでいます…",
+    "sourceHash": "ce02fb1c82068e35df85a0fa7d170da51c4d5349fe104978ddb031e50365290c"
+  },
+  "ui/error": {
+    "text": "デモを読み込めませんでした。",
+    "sourceHash": "e4727e9e2cb64cff8e6ab83d91862a44a18d9fe4b6e38568887217e2f1f6d86a"
+  },
+  "ui/retry": {
+    "text": "再試行",
+    "sourceHash": "d8b8392e2c542950ca64867168e4ef87d4ad606882d5898f826b51c6d553988f"
+  },
+  "ui/reload": {
+    "text": "ページを再読み込み",
+    "sourceHash": "437d0d63bfbd97326878414b17d443b5cf971bb426262793732682a828c0a442"
+  },
+  "ui/poster": {
+    "text": "デモの静止ポスター",
+    "sourceHash": "b85b099ace6adcb527e8d5e852c3456ec78097601d312ce96ccf32c709e55237"
+  },
+  "ui/video": {
+    "text": "生成済み動画",
+    "sourceHash": "a0acb612cf0de83b9d390109b3f24b7381d353faf9a84abbf04abdbd74ac3351"
+  },
+  "ui/player": {
+    "text": "固定内容のPlayer",
+    "sourceHash": "f9550c8ae503108fd77d5cca98bd70ec363f22dc8886536f370e344620a3ac6c"
+  },
+  "ui/fixed": {
+    "text": "640 × 360 · 24 fps · 4秒 · 固定seed",
+    "sourceHash": "588f147d31fe15a3af42c418cdc6a6f32951e292ac18dd955d8b06d90a584699"
+  },
+  "ui/code": {
+    "text": "このデモのコード",
+    "sourceHash": "e22f3f3478dc9b4008474393c2c56453607cf9bca88e236da0a3d672b0024738"
+  },
+  "ui/copy": {
+    "text": "コードをコピー",
+    "sourceHash": "49a0053f3b0d5045a4ef3edfe5c39be60a7ea272cc22b7c33d646624346ccd4d"
+  },
+  "ui/copied": {
+    "text": "コピーしました",
+    "sourceHash": "8d525e5f158b9afe05f3122af363ac67763bdc4e1395b46597b320c289766ce3"
+  },
+  "ui/copyError": {
+    "text": "コピーできませんでした。コードを選択してコピーしてください。",
+    "sourceHash": "f61680f2c2aa0329c1bc8804a268ce84ee62b1d6762f9c907c0de5384ac940f3"
+  },
+  "ui/conditions": {
+    "text": "利用条件",
+    "sourceHash": "c3455e7313b17383a3eec6237d4878202915670ffa14caa06ecdc44c7efed06e"
+  },
+  "ui/constraints": {
+    "text": "表現の制約",
+    "sourceHash": "69b1b67de5ef98bea519f7c33bf6a1acc7b8d3693331dfd93488dffd794b6844"
+  },
+  "ui/params": {
+    "text": "調整値",
+    "sourceHash": "e68b36b17cbd990802f57741cb75cf3a73fa66a61999b0cd70e3cf7d26cfb25f"
+  },
+  "ui/noParams": {
+    "text": "このeffectに調整parameterはありません。時間はCutで設定します。",
+    "sourceHash": "4d15f49770b35a5fbee6675d9595d89d136d39f48bf68ffcc99dfb46c68133d9"
+  },
+  "ui/parameter": {
+    "text": "parameter",
+    "sourceHash": "dd066ec1bf1d4485d3597f93a32c2f64b88ccdb6c555428ac4af3d17bf691cc2"
+  },
+  "ui/range": {
+    "text": "型・範囲",
+    "sourceHash": "12ca97aaa3016fad153925a36004c04ebda74929c8df26ab1a4195a2e334679d"
+  },
+  "ui/default": {
+    "text": "既定値",
+    "sourceHash": "21b111cbfe6e8fca2d181c43f53ad548b22e38aca955b9824706a504b0a07a2d"
+  },
+  "ui/usage": {
+    "text": "用途",
+    "sourceHash": "8d59829c1e15afe1a7fae93e8e5e32d8511bec5fd598a09f4fea6033b31e8a66"
+  },
+  "ui/input": {
+    "text": "デモの固定入力",
+    "sourceHash": "c3bc277d6058b945a75ed82a90d3d00d2bb26333701d7464cc141374ed564263"
+  },
+  "ui/seeded": {
+    "text": "seedから補完",
+    "sourceHash": "0bdff5f34767bffa6ecf43f27a3375c79d4280d1053108a1ced88b03b05a0f5b"
+  },
+  "ui/effective": {
+    "text": "描画に使用",
+    "sourceHash": "82ba0035899d5b66acc1442f469871f84cc55892038dd22d30736919f8567b67"
+  },
+  "ui/ignored": {
+    "text": "受理するが未使用",
+    "sourceHash": "ff9234a70273cf5834ba648c038a6d9fd3b7ba51e239dee4dfd10b64bb902914"
+  },
+  "ui/editor": {
+    "text": "editor範囲",
+    "sourceHash": "a8a95f3c08c32b09a6debb8780cf0676ce737f2623210f848ac4077419162caa"
+  },
+  "ui/required": {
+    "text": "必須",
+    "sourceHash": "4850b174b713d88cfc63de107830d5388929020e78abc91fc19bba7a6821625f"
+  },
+  "ui/source": {
+    "text": "実装元のコード",
+    "sourceHash": "39aa63c29eabe4609548b41cdbd31b69aad880f587b895905ed395d5408e99fe"
+  },
+  "ui/rights": {
+    "text": "権利とライセンス",
+    "sourceHash": "b4f91064c26684239748d01aade1ae572dda4e9fdce3b7e0fa938a1b3bb8254a"
+  },
+  "ui/back": {
+    "text": "カテゴリへ戻る",
+    "sourceHash": "749594f4b2cc47039037b496367574be69b27d2f477387ce7b319952114e0ac7"
+  },
+  "ui/single": {
+    "text": "対象effect単独の例",
+    "sourceHash": "af3e0f6534ad53bd61c0983e4ab741abd4ed45f95e3858d55c4df1b20d6994a5"
+  },
+  "ui/footer": {
+    "text": "短い言葉から、動きのある表現へ。",
+    "sourceHash": "7f983020c22e50f4e65b809d4151238f8cf63749142514a78980e810a3d7c705"
+  },
+  "ui/notice": {
+    "text": "デモに使用するNoto Sans JPはOFLです。",
+    "sourceHash": "98fa53fbec2b2acfadfd8ac6f72a8c9c0ab15818d5b1831ff7c196c0add68f79"
+  },
+  "ui/resultPages": {
+    "text": "検索結果のページ",
+    "sourceHash": "d6ee7b9515368b159d22f4c4fc61029671e38652f38e4caab58124e058e3067d"
+  },
+  "ui/skip": {
+    "text": "本文へ",
+    "sourceHash": "ac576a66d4563e600314a2ce6e731725e9826fd88baf2399e05f60bfb177dbc0"
+  },
+  "ui/navigation": {
+    "text": "メインナビゲーション",
+    "sourceHash": "eb355944b92d10582856f8aea34b3e319ba465b8aa4c294973cf53f665399a2c"
+  },
+  "ui/popAlt": {
+    "text": "逐字ポップのデモを見る",
+    "sourceHash": "a8e77f9ac1d9f59d65fed62e44974dc4eb39a78926e81efbbc112111cd83bbd1"
+  },
+  "ui/pause": {
+    "text": "停止",
+    "sourceHash": "858e4ba7a29fd38b630ed73a79e2738333b3fc6778fafa90252f5556c1262fdc"
+  },
+  "ui/resume": {
+    "text": "再生",
+    "sourceHash": "436e61016e26fcb773b9725745cbbf0afe7f001ea26041a814a7712c2925c442"
+  },
+  "ui/position": {
+    "text": "再生位置",
+    "sourceHash": "c12ff673ae9836ca0f4624dfc9911fff24dac0a1db10cfd46b137cafedb5c3f7"
+  },
+  "ui/replay": {
+    "text": "最初から",
+    "sourceHash": "c8dae6371b33b8d67fdbd138fd28e89eefbd7af6b764f282b0872812b06a150c"
+  },
+  "ui/siteTitle": {
+    "text": "Remotionのための歌詞モーション",
+    "sourceHash": "d0bbee88aab775cca60e92b6158695c6d7b0c36c46c785db051f4632f7fce260"
+  },
+  "ui/siteDescription": {
+    "text": "RemotionのCanvasへ歌詞モーションを描くパッケージ。表現と固定デモ、コードを確認できます。",
+    "sourceHash": "47e2a5ac17d982b5b08eba01c202cb748bddff0b59876ab8d338bcf82a1a220d"
+  },
+  "ui/demoNote": {
+    "text": "このデモについて",
+    "sourceHash": "360859b3770346f0c18f9b5516c3e76687c4c5f927d88eefdb6c132e7011e756"
+  },
+  "ui/inputBounds": {
+    "text": "入力範囲",
+    "sourceHash": "b2a84cd4ec237928962611c60d835e56c5ad49a35761ab50010eb4f440c07d68"
+  },
+  "ui/unit": {
+    "text": "単位",
+    "sourceHash": "4e545960f1bffc134026127ef92963e136ec84b24bb2a6103c0731a64843a40b"
+  },
+  "ui/thirdParty": {
+    "text": "第三者の権利表記",
+    "sourceHash": "8fadbc8de2733658492151afbef233902d6d43de12eea937b8773d938bcbc8e3"
+  },
+  "ui/backend": {
+    "text": "描画方式",
+    "sourceHash": "2fb4019a35e427e8d595c79fe996407a01031a9e00ed0a7d174bfb1a0e455b90"
+  },
+  "ui/autoSelect": {
+    "text": "自動選択",
+    "sourceHash": "158b975ea315d2c7958edc51f32bbd8a29ad613ea102f73bf3757892af2cc31b"
+  },
+  "ui/catalogEyebrow": {
+    "text": "モーションカタログ",
+    "sourceHash": "fb7f3c3cdabb7eb7c172df7aff2b5809b21e23ccc7eaf46b7b2af2bb7737539b"
+  },
+  "ui/sceneEyebrow": {
+    "text": "SCENE と CUT",
+    "sourceHash": "0de16ad1f1100293cada74513f483163e240f3353596c1506db911ccc7cf5829"
+  },
+  "ui/japanese": {
+    "text": "日本語",
+    "sourceHash": "be4ee906d3efecfc34a94a6cd378633a67f7f35d5abbc3f498715ac5dcbee54f"
+  },
+  "ui/english": {
+    "text": "英語",
+    "sourceHash": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06"
+  },
+  "origins/builtin": {
+    "text": "パッケージ · 文字／装飾",
+    "sourceHash": "37c82744de1b46a11405c8a0f717b18b0d41350dfc279dee63195d1b97bc5eb5"
+  },
+  "origins/native-image": {
+    "text": "パッケージ · 画像",
+    "sourceHash": "b98ab3c0dd74b1f43c74e21ef0c7ba393e69e1d112bb0ad04a640af7e7d85544"
+  },
+  "origins/caller-example": {
+    "text": "利用側の独自定義",
+    "sourceHash": "e94ad3908e0a0af38ab35a0de14f7409cbc8c8bbd6910434bb137d4a87f01601"
+  },
+  "origins/standard-image": {
+    "text": "Remotion標準",
+    "sourceHash": "87b7721bfbda099e7c46c25051c236d403d2dcf42bc702df97da592b8f46c0f3"
+  },
+  "groups/layout": {
+    "text": "配置",
+    "sourceHash": "a511909161e1b84fb81b52028fc2ce79525a96b40ccda823caa4a66ee64772b5"
+  },
+  "groups/enter": {
+    "text": "入場",
+    "sourceHash": "de7b4d0c393ab67e40aad5cb2f491dcbf38e04744750e30f2ce991b12896ab8c"
+  },
+  "groups/hold": {
+    "text": "保持",
+    "sourceHash": "8e685d5409b3a543b1cadcc35b095d64847867539c12b21a36d55991ca0cdce1"
+  },
+  "groups/exit": {
+    "text": "退場",
+    "sourceHash": "d17d84a604994b722db37b35860b1ac7e8d9e43e725d0eb50702a9f7228a2999"
+  },
+  "groups/decor": {
+    "text": "装飾",
+    "sourceHash": "7b39a9fd07f83d6127600489a7b469120f77aafd95db4365443c98721c458416"
+  },
+  "groups/image": {
+    "text": "画像",
+    "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125"
+  },
+  "demos/rights": {
+    "text": "サイト用のオリジナル文言。コードとデモはMIT、フォントはOFL。",
+    "sourceHash": "cfc4ed4d83eabd61a8646b6a37f55f1f32f49107a0f0e9bb98f04e10398ecb94"
+  },
+  "effects/layout/center/name": {
+    "text": "中央配置",
+    "sourceHash": "f0c0f540c0e3f5b809c76abb9816320fdc46a75218a4f3c3ca25852d0b271ad3"
+  },
+  "effects/layout/center/description": {
+    "text": "歌詞の行を計測して Canvas の中央に収めます。明示的な改行を保ちながら長い行を分割します。",
+    "sourceHash": "421942421986f52a1fdc9574038d92e8245ff5952d2a35272b415f3d3132c8c0"
+  },
+  "effects/layout/center/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/layout/center/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/layout/center/constraints/0": {
+    "text": "行の目安は縦長の Canvas で5文字、それ以外で11文字です。ラテン文字の本文は単語の境界で分割します。",
+    "sourceHash": "41df1e9d9159f6ae9c215e3a2b9e4c2dd5f71d0dd48c1b25a06fbaf90035d46a"
+  },
+  "effects/layout/center/constraints/1": {
+    "text": "文字の収め方には sx と Style.fontSize の上限が反映されます。明示した params.track、Style.track、seed から生成した track の順に優先します。",
+    "sourceHash": "9c809db912029a68622b7adc2d50e928185b19372f299a883514b65440162db4"
+  },
+  "effects/layout/center/constraints/2": {
+    "text": "字幕、下線、アクセント色はこの配置の機能です。字幕は lineText と text が異なる場合だけ表示します。",
+    "sourceHash": "2e4edd48a61c853f3508248a74002eae4697daa72b3af4f019c728f4e5882a0b"
+  },
+  "effects/layout/center/constraints/3": {
+    "text": "motion が null でも、省略した parameter は seed から補完します。固定の配置には parameter を明示してください。縦書きには対応していません。",
+    "sourceHash": "99d9381aa3dab5206204defe3080ba20b80955d5f831fbd15fc7818bbad54a04"
+  },
+  "effects/layout/center/parameters/sx/description": {
+    "text": "文字の横方向の倍率。",
+    "sourceHash": "e2a7e25a7fdaa3a7c5a81bcb281f4177194225306fb4e86ba69814a9835e6763"
+  },
+  "effects/layout/center/parameters/track/description": {
+    "text": "文字サイズに対する文字間隔。",
+    "sourceHash": "e262f7322d1930ec1932b6b267c2b61f7952583c634b1612e1a30e8e7d13e0c5"
+  },
+  "effects/layout/center/parameters/ox/description": {
+    "text": "Canvas の中央からの横方向の移動量。",
+    "sourceHash": "f5c80d9ed172824fde01cdb66b9a68c27fc66e6d4101f46d68908e186a63cbcf"
+  },
+  "effects/layout/center/parameters/oy/description": {
+    "text": "Canvas の中央からの縦方向の移動量。",
+    "sourceHash": "046f6587c3ba43732b17d835f5a38e175647a1e157518e86a8998065c4440619"
+  },
+  "effects/layout/center/parameters/sub/description": {
+    "text": "lineText と text が異なる場合に、元の行を字幕として表示します。",
+    "sourceHash": "13fed73a4527710e8e65251e4ee7978fa81b499f64bb5f968bdc1a086635f407"
+  },
+  "effects/layout/center/parameters/under/description": {
+    "text": "本文の下に下線を描きます。",
+    "sourceHash": "4c0b342ac872996fed78096724365adc28821d7f8b84c83dfe7c7a3173d39d8d"
+  },
+  "effects/layout/center/parameters/accent/description": {
+    "text": "本文にアクセント色を使います。明示した強調指定を優先します。",
+    "sourceHash": "0838d0ddd072d5bd417a7d4a063dc8c50c70c6edd0f414878d4cbc318d5c1cac"
+  },
+  "demos/layout/center/note": {
+    "text": "このデモでは字幕と下線を無効にしています。",
+    "sourceHash": "f23f625dff186827e391f25e02c6de9058edd6563201ed395fe233e54657a5c0"
+  },
+  "effects/layout/mixed/name": {
+    "text": "大小ミックス",
+    "sourceHash": "50ef854082e9b6bf70cacb8507d7975e91e9c8e39be4822c636fee13a2f98daa"
+  },
+  "effects/layout/mixed/description": {
+    "text": "文字種ごとに文字の大きさを変え、seed による回転を加えて1行または2行に配置します。",
+    "sourceHash": "995d0d6077508969e97e3678c8d2c7a8f8cd5fdacad050d5ba058a1e77f26a7b"
+  },
+  "effects/layout/mixed/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/layout/mixed/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/layout/mixed/constraints/0": {
+    "text": "フォントは1つです。空白と改行を除去します。10文字以上は2行にします。縦書きには対応していません。",
+    "sourceHash": "b590424d66399dc01aef6c8d2dc6ad7b81bb0c2610a5521dc35f3cb8c7810f2a"
+  },
+  "effects/layout/mixed/constraints/1": {
+    "text": "各コードポイントを1つの item にします。空白を除去しても元の強調位置を保ちます。長い本文も2行のままです。",
+    "sourceHash": "11b274ee51ed88b218b84438f04a63fa060c979a50e18099bbd6f1240050fe6d"
+  },
+  "effects/layout/mixed/constraints/2": {
+    "text": "Style.fontSize が各文字の大きさの上限です。center の字幕、下線、位置調整は適用しません。",
+    "sourceHash": "48765df8e1cf4a6e424805b100f29f279417d8c24a9e55969168ad1f5c755471"
+  },
+  "effects/layout/mixed/constraints/3": {
+    "text": "論理 box に回転は含みません。Style.track と Style.lead は配置に影響しません。",
+    "sourceHash": "890bff3003c61a438ab11384894fe8c5ff615e7ef28ddc3ca54c95fded34152d"
+  },
+  "effects/layout/mixed/parameters/mode/description": {
+    "text": "行内での縦方向の配置パターン。",
+    "sourceHash": "dffd6bf59cf59294b483a9e5f98dc5fea436fcaec92b4aa91b457e54ea2ed603"
+  },
+  "effects/layout/mixed/parameters/rotAmp/description": {
+    "text": "回転角の上限。各文字の角度は seed で決まります。",
+    "sourceHash": "b4ee61b2bb3e572df0f43c74802fff41e99fe240d55147b386c28814a47be0ea"
+  },
+  "effects/layout/mixed/parameters/smallK/description": {
+    "text": "ひらがななど、他の分類に当てはまらない文字種の基本サイズ比。seed により最大0.14を加えます。漢字、カナ、ASCII英数字、句読点は文字種ごとの比率を使います。",
+    "sourceHash": "28ece5f91d5f64632655718d12cce04a14559d38c1a4db9f8249c4574cbcb675"
+  },
+  "effects/layout/mixed/parameters/accentIdx/description": {
+    "text": "空白除去後の文字位置を文字数で割った余り。漢字には使いません。明示した強調指定を優先します。",
+    "sourceHash": "3c1180740519d979a08155c5042e7c7761c88169a49065fde38196b6078ba476"
+  },
+  "effects/enter/pop/name": {
+    "text": "逐字ポップ",
+    "sourceHash": "a74585a1d669aa9a373aba5314a5ff2112836d5269b30b7c7d18b4b12482fc23"
+  },
+  "effects/enter/pop/description": {
+    "text": "文字ごとに遅延させ、拡大時の行き過ぎと seed による小さな回転で表示します。",
+    "sourceHash": "65fe91e6cdf3eb9d5b60e004c0d53c480e30b9c3ead6c2733f842a263d6f0424"
+  },
+  "effects/enter/pop/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/enter/pop/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/enter/pop/constraints/0": {
+    "text": "速さは Cut の入場時間で設定します。強度や速さを調整する公開 parameter はありません。",
+    "sourceHash": "7be9a9290ca474164e0986c753b2112ba8abca12016799456fd90d236b1f6868"
+  },
+  "effects/enter/pop/constraints/1": {
+    "text": "文字位置は空白を含み、各 item 内の行をまたいで続きます。mixed の各 item は1文字なので、全 item が同時に入場します。",
+    "sourceHash": "8bfdec8ec94f76d9d7a9bd65285ddb3a35e4bb948272c21d0cf488aee43325b8"
+  },
+  "effects/enter/pop/constraints/2": {
+    "text": "入場 motion は保持・退場 motion より先に実行します。縦書きと旧実装の audio、ghost、planner の動作には対応していません。",
+    "sourceHash": "c2cec60d6925757ffc42c6014f29b2d0e5a0f2c9740ff7600e45460fb5c99ab7"
+  },
+  "effects/enter/wipe/name": {
+    "text": "ワイプ",
+    "sourceHash": "8ac4bb7c985c24a17f621ea6f47001eef6beddd66c5d08d883f4b065251347d7"
+  },
+  "effects/enter/wipe/description": {
+    "text": "横方向のクリップと動く帯で本文を表示します。方向は seed で決まります。",
+    "sourceHash": "905011eb0262b6284e9e8918a409b61b8a4d694831c1b72c8925ec61bf5038bf"
+  },
+  "effects/enter/wipe/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/enter/wipe/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/enter/wipe/constraints/0": {
+    "text": "動く帯もこの effect の一部です。速さは Cut の入場時間で設定します。公開 parameter はありません。",
+    "sourceHash": "fdf7d1ca12d8f113565a5e3a3f51fa917494c64cd29d506fd374f67705be803a"
+  },
+  "effects/enter/slideLeft/name": {
+    "text": "左からスライド",
+    "sourceHash": "a9b4dbcfdb36b004db6aa91efaa68ce6452d57c5c23bf4da8f00e8246afc2f82"
+  },
+  "effects/enter/slideLeft/description": {
+    "text": "文字ごとに遅延させて左から滑り込ませ、透明度を上げます。",
+    "sourceHash": "6301b660fb81e7452ec4cb1e0de6bdbbbc522ee0edb88ecf1af9846e64cb95bc"
+  },
+  "effects/enter/slideLeft/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/enter/slideLeft/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/enter/slideLeft/constraints/0": {
+    "text": "遅延は入場の進行度の0.5にわたります。移動には outQuint の補間を使います。",
+    "sourceHash": "edbc8067c19989ca01381e8f2fd2a083e98a32eb54ccef101db589974a0c5b42"
+  },
+  "effects/enter/slideLeft/constraints/1": {
+    "text": "速さは Cut の入場時間で設定します。強度や速さを調整する公開 parameter はありません。",
+    "sourceHash": "7be9a9290ca474164e0986c753b2112ba8abca12016799456fd90d236b1f6868"
+  },
+  "effects/enter/slideLeft/constraints/2": {
+    "text": "文字位置は空白を含み、各 item 内の行をまたいで続きます。mixed の各 item は1文字なので、全 item が同時に入場します。",
+    "sourceHash": "8bfdec8ec94f76d9d7a9bd65285ddb3a35e4bb948272c21d0cf488aee43325b8"
+  },
+  "effects/enter/slideLeft/constraints/3": {
+    "text": "入場 motion は保持・退場 motion より先に実行します。縦書きと旧実装の audio、ghost、planner の動作には対応していません。",
+    "sourceHash": "c2cec60d6925757ffc42c6014f29b2d0e5a0f2c9740ff7600e45460fb5c99ab7"
+  },
+  "effects/hold/breathe/name": {
+    "text": "呼吸",
+    "sourceHash": "016c5b5d645350318cd32a514c9be7a0f655c2aaa7f632add1e0823dc0d57aef"
+  },
+  "effects/hold/breathe/description": {
+    "text": "保持中に文字サイズと間隔を連続的な周期で変化させます。",
+    "sourceHash": "48cc25caa30e87b571bafcb9e9b94447ad82992eee703e750158de58313d171e"
+  },
+  "effects/hold/breathe/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/hold/breathe/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/hold/breathe/constraints/0": {
+    "text": "サイズの振幅は3.5%、周波数は毎秒0.9周期です。文字間隔は0.03 emの振幅で毎秒0.6周期の変化をします。",
+    "sourceHash": "004e865be2c5979be7af0cc7e3c63f148cd06369391660d2225d104da91db59a"
+  },
+  "effects/hold/breathe/constraints/1": {
+    "text": "保持の強さが両方の変化量に掛かります。振幅や速さを調整する公開 parameter はありません。入場 motion は変化前の本文を計測します。",
+    "sourceHash": "1c5cb856d6cb98de15657abc34b97a9ef717cb9f4887963d21610b2ea474208b"
+  },
+  "effects/hold/jitter/name": {
+    "text": "ジッター",
+    "sourceHash": "41df48dd490765e0515f7fe72c76d8261807e03c52b89f8a87ebbebdd1872962"
+  },
+  "effects/hold/jitter/description": {
+    "text": "seed と毎秒24段階の変化で文字を小刻みに動かします。",
+    "sourceHash": "86d581fd0f25601f95ce44b9732cc6d814a1e1dc12ff4e9c435b2a0f4a1efc3e"
+  },
+  "effects/hold/jitter/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/hold/jitter/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/hold/jitter/constraints/0": {
+    "text": "移動量は文字サイズの2.5%に保持の強さと amount を掛けた値です。0.2 px未満では移動を止めます。",
+    "sourceHash": "18e9178cdedbf63c379503918e581e0870bb8f2fe897d55155d80a2c2b057c7b"
+  },
+  "effects/hold/jitter/constraints/1": {
+    "text": "motionFps は段階の計算前に評価時刻を量子化します。段階の頻度はフレームの時計に基づきます。",
+    "sourceHash": "d995db6da41cc41eab9716fbca4471c7d742cf539400f0cd04807eddb5951992"
+  },
+  "effects/hold/jitter/parameters/amount/description": {
+    "text": "移動量の倍率。0で移動を無効にします。回転は保持の強さに4度を掛けた値で、この倍率は使いません。",
+    "sourceHash": "a34b0b7f8a98876ec3e80d23c7134492b6f459500b4f465513698a70e1f8d958"
+  },
+  "effects/exit/drift/name": {
+    "text": "破片ドリフト",
+    "sourceHash": "0c805d5bf3eb1a8bdde1fef0d131c4a12e8dad58d96ea70bfd941aeb09f3c077"
+  },
+  "effects/exit/drift/description": {
+    "text": "文字を小さな破片に分け、seed で決まる方向へ散らして消します。",
+    "sourceHash": "cb235c1a4d9412db5ee0f9ec5bd39790ebae86e627d73980900b0c05180f61c1"
+  },
+  "effects/exit/drift/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/exit/drift/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/exit/drift/constraints/0": {
+    "text": "速さは Cut の退場時間で設定します。公開 parameter はありません。",
+    "sourceHash": "a3b309a185f8bcbcf01c05a9e0503eeca147bb5619ef2a38ffaea90d3416e12b"
+  },
+  "effects/exit/drift/constraints/1": {
+    "text": "描画時に破片をキャッシュします。論理 box は破片の正確な表示境界ではありません。",
+    "sourceHash": "215ae7044d3e17ac1fe534926aa63983aebfb13da51c245ec4758ab47180cacf"
+  },
+  "effects/exit/shrink/name": {
+    "text": "収縮",
+    "sourceHash": "b8d766fd1acdab62ed29812f6e1a089fe3d79210561d125661ba13b447ff91c6"
+  },
+  "effects/exit/shrink/description": {
+    "text": "各 item の中央へ向けてサイズと間隔を縮め、inCubic の補間で消します。",
+    "sourceHash": "3cf86a7bbf1fd4a55266025b56fcbbfbe57594528d1f28e7e0b1a16bc10396c7"
+  },
+  "effects/exit/shrink/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/exit/shrink/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/exit/shrink/constraints/0": {
+    "text": "mixed の各 item はそれぞれの中央へ縮みます。Canvas の中央には集まりません。退場中に文字間隔が負になります。",
+    "sourceHash": "fbec9b4e6d06d9c53889dd4e04cc48e89240e4a813bb5b7232afcf1965293d83"
+  },
+  "effects/exit/shrink/constraints/1": {
+    "text": "速さは Cut の退場時間で設定します。公開 parameter はありません。",
+    "sourceHash": "a3b309a185f8bcbcf01c05a9e0503eeca147bb5619ef2a38ffaea90d3416e12b"
+  },
+  "effects/decor/kasumi/name": {
+    "text": "霞",
+    "sourceHash": "7724e287f68a8d9d7dae130525d8b20b64ad616a96c1e3e63fa16ed49148b150"
+  },
+  "effects/decor/kasumi/description": {
+    "text": "文字の背面に角の丸い帯を開き、ゆっくり漂わせます。",
+    "sourceHash": "113afd3eed94391614e19a40151dd8eebf79afac466bdbfa5d92ab30c965ef41"
+  },
+  "effects/decor/kasumi/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/decor/kasumi/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/decor/kasumi/constraints/0": {
+    "text": "固定の配色では暗く見えることがあります。透明度とコントラストは他の effect と色に依存します。",
+    "sourceHash": "2d14f9c3b0f11b8852dd7f98ec8bb64c3c759ba4792c264aabc2df701249868f"
+  },
+  "effects/decor/kasumi/parameters/n/description": {
+    "text": "帯の本数は 2 + (n % 2) です。",
+    "sourceHash": "d5204d69cf1419a535b20c2fa51286a5d1d6447e8a3d3af6f1fd1f59391b15f3"
+  },
+  "effects/decor/kasumi/parameters/v/description": {
+    "text": "共通の種類指定。kasumi は受理しますが描画には使いません。",
+    "sourceHash": "52b61a982a62d9e61407925a2240a645eb9d5986a66dedc2dfd7bc51556bf378"
+  },
+  "effects/decor/kasumi/parameters/right/description": {
+    "text": "各帯の移動方向を反転します。",
+    "sourceHash": "bb1466b79c115e9d50127c8e701e95f9ddad0b36b06c74ec320f88238c3f6a72"
+  },
+  "effects/decor/kasumi/parameters/low/description": {
+    "text": "共通の縦位置指定。kasumi は受理しますが描画には使いません。",
+    "sourceHash": "5a739a2fb195b96ca2e06adf1626760afd7c19e1e5f9e155450b1b0d07622e4f"
+  },
+  "effects/decor/kasumi/parameters/accent/description": {
+    "text": "共通のアクセント色指定。kasumi は受理しますが描画には使いません。",
+    "sourceHash": "11b56f991d4e7a8780209e1a4b21b54f4caf820291718b3a59b09a480cd0c527"
+  },
+  "effects/decor/kasumi/parameters/corner/description": {
+    "text": "共通の角指定。kasumi は受理しますが描画には使いません。",
+    "sourceHash": "e2104afd43e7c4c65bb70f24842936c204534023804735e862f59c82a30afec6"
+  },
+  "effects/decor/kasumi/parameters/big/description": {
+    "text": "共通の大きさ指定。kasumi は受理しますが描画には使いません。",
+    "sourceHash": "1e3a2f611f272b708bbab3572a928aba27b9e52b9ea6b6cf845f124611112edf"
+  },
+  "effects/decor/kasumi/parameters/mode/description": {
+    "text": "共通の選択モード。kasumi は受理しますが描画には使いません。",
+    "sourceHash": "5ae73abbe696db7072636510488eec992d6983627547da328f9a7ddb1e22fe73"
+  },
+  "effects/decor/kasumi/parameters/from/description": {
+    "text": "共通の開始指定。kasumi は受理しますが描画には使いません。",
+    "sourceHash": "9da79dabe465e47d6251e2ce14eb5dfb4a8983599fe771750f51a9695aa41759"
+  },
+  "effects/decor/kasumi/parameters/to/description": {
+    "text": "共通の終了指定。kasumi は受理しますが描画には使いません。",
+    "sourceHash": "6f119de6da8e26a2e4cc1b4e599adf255c689db170b5e9b80afd24bf8ff21e36"
+  },
+  "effects/decor/kasumi/parameters/r/description": {
+    "text": "共通の乱数比率。kasumi は受理しますが描画には使いません。",
+    "sourceHash": "c1be0e237134be2a8a77d96c767635da76e415edde3d9ad03deb4f0cd72b2bda"
+  },
+  "effects/decor/checkerStrip/name": {
+    "text": "チェッカー帯",
+    "sourceHash": "ec3e2bc29e1c6897b81c63359984d5a385d7c9f315dda0a63948bc5fc8c3ab83"
+  },
+  "effects/decor/checkerStrip/description": {
+    "text": "空間がある場合、現在の文字 box の外側の角にチェッカー帯を流します。",
+    "sourceHash": "70fb9c5d428158207400df47d271c914e082d63ad978ae7c49aca99523e17ce5"
+  },
+  "effects/decor/checkerStrip/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/decor/checkerStrip/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/decor/checkerStrip/constraints/0": {
+    "text": "すべての角が重なる場合、重なりが最も小さい角を使い、透明度に0.35を掛けます。",
+    "sourceHash": "ce36752b25383eb8ba37115bfdc2660af7cfe68a3334b2a57abb985af81e7e79"
+  },
+  "effects/decor/checkerStrip/constraints/1": {
+    "text": "帯が Canvas の端に触れたり、本文に重なったりすることがあります。論理 box は回転、クリップ、破片の正確な境界を含みません。",
+    "sourceHash": "2077c6ed1a09c278d1b0932ec8eac44a91636ca79f2b38d11fd1c3d5486d048a"
+  },
+  "effects/decor/checkerStrip/constraints/2": {
+    "text": "現在の文字 box を使い、null の場合は静的な box を使います。box の履歴は保持しません。",
+    "sourceHash": "21e76a15208c018946e3b778cef4a6cc00bea8e7052793743821c984b11b204d"
+  },
+  "effects/decor/checkerStrip/parameters/n/description": {
+    "text": "継承した本数指定。checkerStrip は受理しますが描画には使いません。",
+    "sourceHash": "4a854833ff59c89311c21b44917190f4ebc1917fe766fd2edd70a563c0929e1c"
+  },
+  "effects/decor/checkerStrip/parameters/v/description": {
+    "text": "パターンは v % 3 です。0、1、2はそれぞれ2行、3行、1行を使います。1は先細りになり、2は端に線を加えます。",
+    "sourceHash": "cc2b5ecfd08f1e90f3a273b42fd95ab38947f0acef15c72d4f9065bca72d90ac"
+  },
+  "effects/decor/checkerStrip/parameters/right/description": {
+    "text": "右側の角を優先し、移動方向を反転します。文字 box と重なる場合は他の角を試します。",
+    "sourceHash": "82ba896423ef0c79e0882fa74adb4c08db8d81fb47f990605cf0418f83dd0e0a"
+  },
+  "effects/decor/checkerStrip/parameters/low/description": {
+    "text": "下側の角を優先します。文字 box と重なる場合は他の角を試します。",
+    "sourceHash": "b312b33a2de49e081df29ee1c0de679524abdf6f1bbfd38934fd6512148168ab"
+  },
+  "effects/decor/checkerStrip/parameters/accent/description": {
+    "text": "アクセント色を使います。false の場合は本文色を使います。コントラストに応じた代替色は使いません。",
+    "sourceHash": "106e231bcc5838ea79806831ec37d6d324b244f8d704fb792cb1faf8d94c41b8"
+  },
+  "effects/decor/checkerStrip/parameters/corner/description": {
+    "text": "共通の角指定。checkerStrip は継承した値を受理しますが描画には使いません。",
+    "sourceHash": "43e231b0aa63f81e33b676a8fe07ac1403f14cc9f854b40ad0b65b7fc04bb68a"
+  },
+  "effects/decor/checkerStrip/parameters/big/description": {
+    "text": "共通の大きさ指定。checkerStrip は継承した値を受理しますが描画には使いません。",
+    "sourceHash": "0ffdfa6db2924de62b51f2e3c7b38cb68f583df9fbb5bf3640978afe401d2224"
+  },
+  "effects/decor/checkerStrip/parameters/mode/description": {
+    "text": "共通の選択モード。checkerStrip は継承した値を受理しますが描画には使いません。",
+    "sourceHash": "e8d46b0beae3b535b75ad6093ab37a639094280db1ea4aecd1d565597ef72212"
+  },
+  "effects/decor/checkerStrip/parameters/from/description": {
+    "text": "共通の開始指定。checkerStrip は継承した値を受理しますが描画には使いません。",
+    "sourceHash": "3ef7497b056b3404f95fd1ce759332cda802628d98e36e343f9cb374f5c3fca6"
+  },
+  "effects/decor/checkerStrip/parameters/to/description": {
+    "text": "共通の終了指定。checkerStrip は継承した値を受理しますが描画には使いません。",
+    "sourceHash": "11972bce1e1a456da3142dbbe311f81559128eb4fd77b072df4af65e9dd0d117"
+  },
+  "effects/decor/checkerStrip/parameters/r/description": {
+    "text": "共通の乱数比率。checkerStrip は継承した値を受理しますが描画には使いません。",
+    "sourceHash": "826a38216288d0764cca190eb625612c75c94307eed47c41a448cf43d6a4c5ad"
+  },
+  "effects/decor/brackets/name": {
+    "text": "枠マーク",
+    "sourceHash": "8355b87f8ef99ffaf1fea499a2eea0e87a05929d7c696e6d1f14c3cf29291a01"
+  },
+  "effects/decor/brackets/description": {
+    "text": "現在の文字 box の四隅に0.35秒で枠を開きます。退場中に閉じます。",
+    "sourceHash": "37d75fbb8030b6f8730b71a9cdef6b2683cff176490b66d0b3fddbdeb3c4cc2b"
+  },
+  "effects/decor/brackets/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/decor/brackets/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/decor/brackets/constraints/0": {
+    "text": "前面の layer に描きます。box が null の場合、Canvas の幅の0.35〜0.65、高さの0.4〜0.6の範囲を使います。",
+    "sourceHash": "c20b7343cc1545238f6c5a4cf9356277c1c38ec8c29b24b79a2b35dea8c8ccaf"
+  },
+  "effects/decor/brackets/constraints/1": {
+    "text": "論理 box は回転、クリップ、破片の移動後の正確な表示境界を含みません。",
+    "sourceHash": "8da21a51247bfe82b2b78d7c9682aaea235bf90eeb5ac8fdb77548bb0ec9f758"
+  },
+  "effects/decor/brackets/constraints/2": {
+    "text": "余白が大きい場合、線が太い場合、Canvas が縦長の場合は、枠が Canvas の端に達することがあります。",
+    "sourceHash": "8ab4bbc3ed98f9efa29f5368b1ffb687fba8819b4e47e50708513c2c535b78af"
+  },
+  "effects/decor/brackets/parameters/pad/description": {
+    "text": "基本の余白。現在の box の高さの12%を加えます。",
+    "sourceHash": "230763c24497c19e168d78a4997d78701c6aa1baa29c7dd6ad4855c201654fef"
+  },
+  "effects/decor/brackets/parameters/stroke/description": {
+    "text": "枠の線幅。",
+    "sourceHash": "f60550b91b84d8bda0369b524554640540bc37baadeafaafdcd1173153d736de"
+  },
+  "effects/decor/brackets/parameters/accent/description": {
+    "text": "アクセント色を使います。false の場合は本文色を使います。",
+    "sourceHash": "e9755202c2c0f25485d891a02accf58a98824888e62af8a7242b2a446d304ce6"
+  },
+  "effects/layout/example.offsetLines/name": {
+    "text": "上下オフセット",
+    "sourceHash": "c41124d06acf804febf696dcc086ce76d5d7b93202b81e8525907d1e28938ea2"
+  },
+  "effects/layout/example.offsetLines/description": {
+    "text": "計測した歌詞の行を Canvas 内で縦方向に移動します。",
+    "sourceHash": "1ef2e3258aa302c2b694f98ae7461f1c22c867b0ddcce4b97dde351ce8de8145"
+  },
+  "effects/layout/example.offsetLines/conditions/0": {
+    "text": "利用側で定義した factory の import",
+    "sourceHash": "428d8731edb88525020823bdccdbf11b1cd6919a3a9b870a88b11d53d1893394"
+  },
+  "effects/layout/example.offsetLines/conditions/1": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/layout/example.offsetLines/conditions/2": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/layout/example.offsetLines/constraints/0": {
+    "text": "この factory は利用側の定義です。パッケージの export ではありません。",
+    "sourceHash": "3fd5553ecd31c55fb8dfc232208d8019209561c16f962ca9d9138ccb4f048b58"
+  },
+  "effects/layout/example.offsetLines/constraints/1": {
+    "text": "本文全体を1つの item に置きます。center の行分割と字幕は使いません。",
+    "sourceHash": "bce8c0c6a7bd6f16763b2dd2681f8c29bcec1f8da126f56fcfc7dff4f2e06000"
+  },
+  "effects/layout/example.offsetLines/parameters/offset/description": {
+    "text": "中央からの縦方向の移動量。",
+    "sourceHash": "3bbd7e51344f2c9e0216713cd087609e58ba6fb1f968624bffca2ca010dea97b"
+  },
+  "effects/hold/example.glyphWave/name": {
+    "text": "文字の波",
+    "sourceHash": "6b80584eb968a5f920105336c9ad1ae43b88b4728212e4b859f4ad5a22c613b4"
+  },
+  "effects/hold/example.glyphWave/description": {
+    "text": "Cut の保持中に、seed に基づく正弦波で各文字を動かします。",
+    "sourceHash": "7d833dfe192768482757d97e1f136d9f04e98adcdd3cac6274bf87f2cc692445"
+  },
+  "effects/hold/example.glyphWave/conditions/0": {
+    "text": "利用側で定義した factory の import",
+    "sourceHash": "428d8731edb88525020823bdccdbf11b1cd6919a3a9b870a88b11d53d1893394"
+  },
+  "effects/hold/example.glyphWave/conditions/1": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/hold/example.glyphWave/conditions/2": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/hold/example.glyphWave/constraints/0": {
+    "text": "この factory は利用側の定義です。パッケージの export ではありません。",
+    "sourceHash": "3fd5553ecd31c55fb8dfc232208d8019209561c16f962ca9d9138ccb4f048b58"
+  },
+  "effects/hold/example.glyphWave/constraints/1": {
+    "text": "振幅は設計上のピクセル数です。大きな振幅は読みやすさを下げることがあります。文字は移動しますが回転しません。",
+    "sourceHash": "a77d3ee850e74d99f651d9f8d683b538ac3107ef6ebc66091f6d02dabea10f32"
+  },
+  "effects/hold/example.glyphWave/parameters/amplitude/description": {
+    "text": "文字の縦方向の最大移動量。",
+    "sourceHash": "1aa9c486dcae6c5c408eb75c5b9a1f7a33956e503f9b5e91de638db64219edbe"
+  },
+  "effects/hold/example.glyphWave/parameters/cycles/description": {
+    "text": "波の速さ。",
+    "sourceHash": "bb39b7f0f996227d49fca833b3891285a5e3218f1e88a9a87ee0d2ff7ea6226d"
+  },
+  "effects/decor/example.boxRule/name": {
+    "text": "下のアクセント線",
+    "sourceHash": "abb544bc0bffab04fcc163702f0919600ba6895336e13cc241c3f58d6c835caf"
+  },
+  "effects/decor/example.boxRule/description": {
+    "text": "現在の歌詞の境界に沿って短いアクセント線を描きます。",
+    "sourceHash": "5bb680891cb6739fd87337131ca39db07d99388f9663fdbb0d8f491c1a6321c1"
+  },
+  "effects/decor/example.boxRule/conditions/0": {
+    "text": "利用側で定義した factory の import",
+    "sourceHash": "428d8731edb88525020823bdccdbf11b1cd6919a3a9b870a88b11d53d1893394"
+  },
+  "effects/decor/example.boxRule/conditions/1": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/decor/example.boxRule/conditions/2": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/decor/example.boxRule/constraints/0": {
+    "text": "この factory は利用側の定義です。パッケージの export ではありません。",
+    "sourceHash": "3fd5553ecd31c55fb8dfc232208d8019209561c16f962ca9d9138ccb4f048b58"
+  },
+  "effects/decor/example.boxRule/constraints/1": {
+    "text": "現在の論理的な文字 box に追従します。回転やクリップ後の正確な表示境界ではありません。box が null の場合は描きません。",
+    "sourceHash": "52670100487e9999cbda1110a7d21261a8d9fcb1409b73b880dc99f62227105a"
+  },
+  "effects/decor/example.boxRule/parameters/thickness/description": {
+    "text": "線の太さ。",
+    "sourceHash": "6670306915c54611fcf9f18493a7d91af255158601b00542308f7234b58dc982"
+  },
+  "effects/decor/example.boxRule/parameters/accent/description": {
+    "text": "配色のアクセント色を使います。",
+    "sourceHash": "fc6246922bdcc599d74ee27168ae6db9ae9b00d811550c03ee403b2bb770d3e0"
+  },
+  "effects/image/io.jizura.sliceGlitch/name": {
+    "text": "画像スライス",
+    "sourceHash": "07131f4fb55cec58e81a0ab7809ba5209b82f67f3a6078844e052fb83b927017"
+  },
+  "effects/image/io.jizura.sliceGlitch/description": {
+    "text": "画像全体を水平帯に分けて横へずらします。透明度を保ち、ずれた端を反対側へ回り込ませます。",
+    "sourceHash": "f8b060ae88c5ff012976da10470dbcda5b2e27727dc1a97ff111248d7c2393f5"
+  },
+  "effects/image/io.jizura.sliceGlitch/conditions/0": {
+    "text": "Remotion の CanvasImage または HtmlInCanvas",
+    "sourceHash": "fd75e17a0fc2c235d60604ce25a22db4f3b86bd125740b1a9d17c230dd32b472"
+  },
+  "effects/image/io.jizura.sliceGlitch/conditions/1": {
+    "text": "HtmlInCanvas には対応する Chrome と HTML-in-Canvas フラグが必要です。",
+    "sourceHash": "64afba5822e341811b1da131577781141ca1a2616d07e95fc4256981cae467ec"
+  },
+  "effects/image/io.jizura.sliceGlitch/constraints/0": {
+    "text": "通常の DOM の canvas 要素には、Remotion の effect を直接適用できません。",
+    "sourceHash": "26bb6e17286f1e87b2a0b0c653c247954a1b857d59f1e7c85050704186759cb3"
+  },
+  "effects/image/io.jizura.sliceGlitch/constraints/1": {
+    "text": "利用側から frame、fps、seed を渡してください。この factory は hook を使わず、Cut の effect 宣言でもありません。",
+    "sourceHash": "0a5a60de2b597b4cf9a1b3af7c54eead0b2777ba5f35b225e4a313834c9dded0"
+  },
+  "effects/image/io.jizura.sliceGlitch/constraints/2": {
+    "text": "画像全体に作用します。文字の形状情報は使いません。",
+    "sourceHash": "885f2efb35e24c0280a09e2cc5d8ada792a0f29cafc67aa9745bacf028bfbe64"
+  },
+  "effects/image/io.jizura.sliceGlitch/parameters/disabled/description": {
+    "text": "無効化",
+    "sourceHash": "75081b593d15cf6e631971bc6768723f593b88b172477e40ae7d363e4829816d"
+  },
+  "effects/image/io.jizura.sliceGlitch/parameters/amount/description": {
+    "text": "横方向の移動量の倍率。0の場合は入力画像を保ちます。",
+    "sourceHash": "f146411568104542c6ce70fabd0df399a6e02430131594414f52d5b0172a1dac"
+  },
+  "effects/image/io.jizura.sliceGlitch/parameters/displacement/description": {
+    "text": "amount を掛ける前の横方向の最大移動量。対象画像の幅に対する比率です。",
+    "sourceHash": "9c6d96dc37998d5cdc670767ff4016a74a3f6124a2bf81d1177e15af53e45f0b"
+  },
+  "effects/image/io.jizura.sliceGlitch/parameters/bands/description": {
+    "text": "水平帯の本数。ピクセル境界が小数の場合は切り捨てます。",
+    "sourceHash": "f961ec912e4d8a9238d86128a3fb091ba6de97f0b7beb122427a3a5b10d59773"
+  },
+  "effects/image/io.jizura.sliceGlitch/parameters/seed/description": {
+    "text": "スライスのパターンに使う符号なし整数の seed。",
+    "sourceHash": "4cdb17bfc26b732da5ebaa73b1a1ef9d1b3b93b6412803f7a17193a93b9447fa"
+  },
+  "effects/image/io.jizura.sliceGlitch/parameters/frame/description": {
+    "text": "Cut 内の整数フレーム。アニメーションには明示的に渡してください。",
+    "sourceHash": "8a803602f934505a8b259781d7d8ef0f3936a2746b253b768a4a9f7df81f1a5c"
+  },
+  "effects/image/io.jizura.sliceGlitch/parameters/fps/description": {
+    "text": "Composition のフレームレート。正しい時刻を得るため frame とともに渡してください。",
+    "sourceHash": "055f3b562eb48e995d278dd9c77a1c0efd1410337dbd486108decf0f07cbeead"
+  },
+  "effects/image/io.jizura.sliceGlitch/parameters/rate/description": {
+    "text": "毎秒の異なるパターン数。0の場合は seed に基づく1つのパターンを保ちます。",
+    "sourceHash": "e0e14a1bc0ec4050ece1ba828c34dc502c6a00c00c12b7b02bd2c342ccb31726"
+  },
+  "demos/image/io.jizura.sliceGlitch/note": {
+    "text": "このデモは生成済み動画を再生します。再生に画像 effect の実行環境は不要です。",
+    "sourceHash": "f886d38e6b6922af2c7a51046414f9dd9510323738d3e0925b5a75a8d5047d25"
+  },
+  "effects/image/dev.remotion.effects.blur/name": {
+    "text": "標準ぼかし",
+    "sourceHash": "52dee982ba6b6c61fcdf721e6df48cb9b7311727288de67d87126903d69f9145"
+  },
+  "effects/image/dev.remotion.effects.blur/description": {
+    "text": "画像全体に Remotion のガウスぼかしを適用します。",
+    "sourceHash": "9e2aeaacf788219569f4368138d77e8d50169c14a75778ff6db5b46ca57402d7"
+  },
+  "effects/image/dev.remotion.effects.blur/conditions/0": {
+    "text": "@remotion/effects/blur の import",
+    "sourceHash": "e55034c1e6955f539f3fce689eb095363a723b1eab08ea4a85d4857e957fcab1"
+  },
+  "effects/image/dev.remotion.effects.blur/conditions/1": {
+    "text": "WebGL2",
+    "sourceHash": "e3c8419ff08fc2457347989d2d497b3f0f9ac4464fdf3e5557da46447886eb50"
+  },
+  "effects/image/dev.remotion.effects.blur/conditions/2": {
+    "text": "Remotion の CanvasImage または HtmlInCanvas",
+    "sourceHash": "fd75e17a0fc2c235d60604ce25a22db4f3b86bd125740b1a9d17c230dd32b472"
+  },
+  "effects/image/dev.remotion.effects.blur/conditions/3": {
+    "text": "HtmlInCanvas には対応する Chrome と HTML-in-Canvas フラグが必要です。",
+    "sourceHash": "64afba5822e341811b1da131577781141ca1a2616d07e95fc4256981cae467ec"
+  },
+  "effects/image/dev.remotion.effects.blur/constraints/0": {
+    "text": "この factory は @remotion/effects のものです。Cut の effect 宣言ではありません。",
+    "sourceHash": "cd50d39ca4a793d4f30c43b90f69f9e26b390d53dede12d9e28642613849d14e"
+  },
+  "effects/image/dev.remotion.effects.blur/constraints/1": {
+    "text": "radius は実行時に必須の有限数です。0〜100の範囲と既定値40は editor 用の目安です。",
+    "sourceHash": "904d26558c852cbf90974434819a948f7ae81ae609c8c1acf37d09f4388f30d3"
+  },
+  "effects/image/dev.remotion.effects.blur/constraints/2": {
+    "text": "editor の範囲は実行時の入力を制限しません。導入済みの factory は radius を検証しますが、省略可能な boolean フラグは検証しません。",
+    "sourceHash": "16ee8a7f7bf61b720544918e36bcfcfa1317d5a27ea4ac1bc4806716864964b3"
+  },
+  "effects/image/dev.remotion.effects.blur/constraints/3": {
+    "text": "固定の描画検証では swangle によるソフトウェア WebGL2 を使います。",
+    "sourceHash": "d8794d40d8b88f3d877f9c924bc06d0ccca00a45737d0f0d9ece63ab5b690c25"
+  },
+  "effects/image/dev.remotion.effects.blur/parameters/disabled/description": {
+    "text": "無効化",
+    "sourceHash": "75081b593d15cf6e631971bc6768723f593b88b172477e40ae7d363e4829816d"
+  },
+  "effects/image/dev.remotion.effects.blur/parameters/radius/description": {
+    "text": "ぼかしの半径。実行時に有限数を渡してください。0以下では入力を保ちます。",
+    "sourceHash": "e478f3aa574b67259d281f681bf54244b961aa06867356ece6dfbb7d48f1957f"
+  },
+  "effects/image/dev.remotion.effects.blur/parameters/horizontal/description": {
+    "text": "横方向のぼかしを適用します。",
+    "sourceHash": "a76c605ddcb0f8ed4338b245e4cecc7e6391c3ea729c714abaf510f20115067b"
+  },
+  "effects/image/dev.remotion.effects.blur/parameters/vertical/description": {
+    "text": "縦方向のぼかしを適用します。",
+    "sourceHash": "970be0c036283267671bf8eb779a9fe06b25cd4342734ef242a6efb472ce5a39"
+  },
+  "demos/image/dev.remotion.effects.blur/note": {
+    "text": "このデモは生成済み動画を再生します。ぼかしの半径は0〜12ピクセルで変化します。",
+    "sourceHash": "d384c6b0b90a869050284187f82521e5943301826ecc4fcbd2dca187989e9978"
+  }
+}

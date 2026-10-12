@@ -1,5 +1,6 @@
 import {Component, useEffect, useRef, useState, type ComponentType, type ReactNode} from 'react';
 import {Player, type PlayerRef} from '@remotion/player';
+import {copy} from './copy.ts';
 import type {Demo, Locale} from './types.ts';
 
 type Module = {Demo: ComponentType<{fontSrc?: string}>};
@@ -18,6 +19,7 @@ class Boundary extends Component<{onError: () => void; children: ReactNode}, {fa
 }
 function Failure({onError}: {onError: () => void}) {useEffect(onError, [onError]); return null;}
 export function LivePlayer({demo, base, locale, onError, onReplay}: {demo: Demo; base: string; locale: Locale; onError: () => void; onReplay: () => void}) {
+  const t = copy[locale];
   const ref = useRef<PlayerRef>(null);
   const [frame, setFrame] = useState(0), [playing, setPlaying] = useState(true);
   useEffect(() => {
@@ -34,11 +36,11 @@ export function LivePlayer({demo, base, locale, onError, onReplay}: {demo: Demo;
       durationInFrames={96} compositionWidth={640} compositionHeight={360} fps={24}
       autoPlay initiallyMuted loop errorFallback={() => <Failure onError={onError} />} style={{width: '100%'}} />
     <div className="player-controls">
-      <button onClick={() => playing ? ref.current?.pause() : ref.current?.play()}>{locale === 'ja' ? playing ? '停止' : '再生' : playing ? 'Pause' : 'Play'}</button>
-      <input aria-label={locale === 'ja' ? '再生位置' : 'Playback position'} type="range" min={0} max={95} value={frame}
+      <button onClick={() => playing ? ref.current?.pause() : ref.current?.play()}>{playing ? t.pause : t.resume}</button>
+      <input aria-label={t.position} type="range" min={0} max={95} value={frame}
         onChange={event => {ref.current?.pause(); ref.current?.seekTo(Number(event.target.value));}} />
       <span>{(frame / 24).toFixed(1)} / 4.0s</span>
-      <button onClick={onReplay}>{locale === 'ja' ? '最初から' : 'Replay'}</button>
+      <button onClick={onReplay}>{t.replay}</button>
     </div>
   </div></Boundary>;
 }

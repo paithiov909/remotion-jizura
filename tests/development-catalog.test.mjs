@@ -32,7 +32,6 @@ test('local examples and site use the same development facts and retain package 
   assert.deepEqual(data.exampleCatalog.map(({visual,...facts})=>facts),data.developmentCatalog.filter(e=>`${e.group}/${e.id}` in data.catalogPresentation));
   assert.deepEqual(data.exampleCatalog.map(e=>`${e.group}/${e.id}`),Object.keys(data.catalogPresentation));
   assert.deepEqual(data.demos.map(d=>d.key).sort(),Object.keys(data.catalogPresentation).sort());
-  assert.equal(data.demos.length,17);
   const ids = data.getEffectCatalog().map(e=>e.id);
   assert.deepEqual(data.developmentCatalog.slice(0,ids.length),data.getEffectCatalog());
   assert.deepEqual(data.developmentCatalog.slice(ids.length).map(e=>e.id),

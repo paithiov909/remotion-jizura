@@ -1,7 +1,8 @@
 import {useEffect, useState} from 'react';
-import {groups, groupNames, origins, parameterDescriptionsEn} from './manifest.mjs';
+import {groups, origins} from './manifest.mjs';
 import {search, pageNumber} from './search.mjs';
-import {copy, originLabels} from './copy.ts';
+import {copy, originLabels, groupNames} from './copy.ts';
+import {sourceHref} from './links.mjs';
 import {Preview} from './Preview.tsx';
 import type {Demo, Locale, Route, SiteData} from './types.ts';
 
@@ -45,7 +46,7 @@ function Catalog({data, route, base, onQueryChange}: {data: SiteData; route: Rou
   }
   function pagination(number: number) {const next = new URLSearchParams(query); next.set('page', String(number)); return `?${next}`;}
   return <>
-    <section className="page-heading"><p className="eyebrow">MOTION CATALOG</p><h1>{route.group ? category(locale, route.group) : t.catalog}</h1><p>{t.catalogIntro}</p></section>
+    <section className="page-heading"><p className="eyebrow">{t.catalogEyebrow}</p><h1>{route.group ? category(locale, route.group) : t.catalog}</h1><p>{t.catalogIntro}</p></section>
     {!route.group && <Categories locale={locale} base={base} />}
     <form className="filters" role="search" onSubmit={event => {event.preventDefault(); update('q', filters.q);}}>
       <label className="search-field">{t.search}<input type="search" name="q" value={filters.q} onChange={event => update('q', event.target.value)} /></label>
@@ -57,36 +58,34 @@ function Catalog({data, route, base, onQueryChange}: {data: SiteData; route: Rou
     </form>
     <p className="result-count" role="status">{results.length} {t.count}</p>
     {results.length ? <div className="motion-grid">{results.slice((page - 1) * 12, page * 12).map(demo => <Card key={demo.key} demo={demo} locale={locale} base={base} />)}</div> : <p className="empty-results">{t.none}</p>}
-    {results.length > 12 && <nav className="pagination" aria-label={locale === 'ja' ? '検索結果のページ' : 'Result pages'}>
+    {results.length > 12 && <nav className="pagination" aria-label={t.resultPages}>
       {page > 1 && <a href={pagination(page - 1)}>{t.previous}</a>}<span>{page} / {Math.ceil(results.length / 12)}</span>{page * 12 < results.length && <a href={pagination(page + 1)}>{t.next}</a>}
     </nav>}
   </>;
 }
 function Detail({demo, locale, base, revision}: {demo: Demo; locale: Locale; base: string; revision: string}) {
   const t = copy[locale];
-  const conditions = locale === 'ja' ? demo.metadata.conditions : demo.group === 'image'
-    ? ['Remotion CanvasImage or HtmlInCanvas.', ...(demo.metadata.backend === 'webgl2' ? ['WebGL2.'] : []), 'HtmlInCanvas requires compatible Chrome with the experimental HTML-in-Canvas flag. These requirements apply to your implementation, not to playing this video.']
-    : [...(demo.metadata.origin === 'caller-example' ? ['Define the factory in your application.'] : []), 'A Cut inside JizuraScene.', 'A loaded matching font and Canvas 2D.'];
   return <>
     <a className="back-link" href={`${base}${locale}/catalog/${demo.group}/`}>← {t.back}</a>
     <section className="page-heading detail-heading"><p className="eyebrow">{category(locale, demo.group)} / {demo.id}</p><h1>{demo.name[locale]}</h1><p>{demo.description[locale]}</p>
       <p className="detail-badges"><span>{originLabels[locale][demo.metadata.origin]}</span><span>{t.single}</span></p>
     </section>
     <Preview demo={demo} locale={locale} base={base} />
-    <div className="detail-columns"><section><h2>{t.conditions}</h2><ul>{conditions.map(condition => <li key={condition}>{condition}</li>)}</ul>
-      <h2>{t.constraints}</h2><ul>{(locale === 'ja' ? demo.metadata.constraints : [demo.notesEn]).map(note => <li key={note}>{note}</li>)}</ul>
-      <p className="backend-label">backend: {demo.metadata.backend} · autoSelect: {String(demo.metadata.autoSelect)}</p>
+    <div className="detail-columns"><section><h2>{t.conditions}</h2><ul>{demo.conditions[locale].map(condition => <li key={condition}>{condition}</li>)}</ul>
+      <h2>{t.constraints}</h2><ul>{demo.constraints[locale].map(note => <li key={note}>{note}</li>)}</ul>
+      <p className="backend-label">{t.backend}: {demo.metadata.backend} · {t.autoSelect}: {String(demo.metadata.autoSelect)}</p>
+      {demo.note && <><h2>{t.demoNote}</h2><p>{demo.note[locale]}</p></>}
     </section><section><h2>{t.input}</h2><pre className="input-values">{JSON.stringify(demo.input, null, 2)}</pre></section></div>
     <section className="detail-section"><h2>{t.code}</h2><Code code={demo.code} locale={locale} /></section>
     <section className="detail-section"><h2>{t.params}</h2>{Object.keys(demo.metadata.parameters).length ? <div className="table-scroll"><table>
       <thead><tr><th>{t.parameter}</th><th>{t.range}</th><th>{t.default}</th><th>{t.usage}</th></tr></thead>
       <tbody>{Object.entries(demo.metadata.parameters).map(([key, value]) => <tr key={key}>
-        <td><code>{key}</code><p>{locale === 'ja' ? value.description : (parameterDescriptionsEn as Record<string, string>)[key]}</p></td>
-        <td>{value.type}{value.type === 'number' ? ` · ${value.min} ${value.exclusiveMax ? '≤ x <' : '–'} ${value.max}${value.bounds === 'editor' ? ` (${t.editor})` : ''}` : value.type === 'enum' ? ` · ${value.values.join(' / ')}` : ''}{value.required ? ` · ${t.required}` : ''}</td>
+        <td><code>{key}</code><p>{value.description[locale]}</p></td>
+        <td>{value.type}{value.type === 'number' ? ` · ${value.min} ${value.exclusiveMax ? '≤ x <' : '–'} ${value.max} (${value.bounds === 'editor' ? t.editor : t.inputBounds})` : value.type === 'enum' ? ` · ${value.values.join(' / ')}` : ''}{value.required ? ` · ${t.required}` : ''}{value.unit ? ` · ${t.unit}: ${value.unit}` : ''}</td>
         <td>{value.default.kind === 'seeded' ? t.seeded : String(value.default.value)}</td><td>{value.usage === 'ignored' ? t.ignored : t.effective}</td>
       </tr>)}</tbody></table></div> : <p>{t.noParams}</p>}</section>
-    <section className="detail-section"><h2>{t.source}</h2><ul>{demo.metadata.provenance.sources.map(source => <li key={source}><a href={source.startsWith('https://') ? source : `${repo}/blob/${revision}/${source}`}>{source}</a></li>)}</ul>
-      <h2>{t.rights}</h2><p>{demo.rights[locale]}</p><p><a href={`${repo}/blob/main/LICENSE`}>MIT</a> · <a href={`${base}media/OFL.txt`}>Noto Sans JP / OFL</a> · <a href={`${repo}/blob/main/THIRD_PARTY_NOTICES.md`}>Third-party notices</a></p>
+    <section className="detail-section"><h2>{t.source}</h2><ul>{demo.metadata.provenance.sources.map(source => <li key={source}><a href={sourceHref(source, revision)}>{source}</a></li>)}</ul>
+      <h2>{t.rights}</h2><p>{demo.rights[locale]}</p><p><a href={`${repo}/blob/main/LICENSE`}>MIT</a> · <a href={`${base}media/OFL.txt`}>Noto Sans JP / OFL</a> · <a href={`${repo}/blob/main/THIRD_PARTY_NOTICES.md`}>{t.thirdParty}</a></p>
     </section>
   </>;
 }
@@ -100,13 +99,13 @@ export function App({data, route, base}: {data: SiteData; route: Route; base: st
   }, []);
   const demo = data.demos.find(item => item.key === route.key);
   return <>
-    <a className="skip-link" href="#main">{locale === 'ja' ? '本文へ' : 'Skip to content'}</a>
+    <a className="skip-link" href="#main">{t.skip}</a>
     <header className="site-header"><a className="brand" href={`${base}${locale}/`} aria-label="remotion-jizura"><span aria-hidden="true" className="brand-symbol">j.</span><span>remotion-jizura</span></a>
-      <nav aria-label={locale === 'ja' ? 'メインナビゲーション' : 'Main navigation'}>
+      <nav aria-label={t.navigation}>
         <a href={`${base}${locale}/`} aria-current={route.kind === 'home' ? 'page' : undefined}>{t.home}</a>
         <a href={`${base}${locale}/catalog/`} aria-current={route.kind !== 'home' ? 'page' : undefined}>{t.catalog}</a>
         <a href={`${repo}/blob/main/docs/remotion/API.md`}>{t.docs}</a>
-        <a data-locale-switch href={`${base}${route.path.replace(/^(ja|en)/, other)}${query}`} lang={other} hrefLang={other}>{other === 'ja' ? '日本語' : 'EN'}</a>
+        <a data-locale-switch href={`${base}${route.path.replace(/^(ja|en)/, other)}${query}`} lang={other} hrefLang={other}>{other === 'ja' ? copy.ja.japanese : copy.en.english}</a>
       </nav>
     </header>
     <main id="main" className="site-main">
@@ -114,9 +113,9 @@ export function App({data, route, base}: {data: SiteData; route: Route; base: st
         <section className="hero"><div><p className="eyebrow">{t.eyebrow}</p><h1>{t.headline}</h1><p className="hero-description">{t.intro}</p>
           <div className="hero-actions"><a className="primary-link" href={`${base}${locale}/catalog/`}>{t.browse} <span aria-hidden="true">↗</span></a><a href={`${repo}#install-the-local-alpha`}>{t.start} →</a></div>
           <p className="alpha-note"><span>v{data.version}</span>{t.alpha}</p></div>
-          <a className="hero-art" href={`${base}${locale}/catalog/enter/pop/`}><img src={base + data.demos.find(d => d.id === 'pop')!.poster} width={640} height={360} alt={locale === 'ja' ? '逐字ポップのデモを見る' : 'Explore the Pop demo'} /><span>01 / POP <span aria-hidden="true">↗</span></span></a>
+          <a className="hero-art" href={`${base}${locale}/catalog/enter/pop/`}><img src={base + data.demos.find(d => d.id === 'pop')!.poster} width={640} height={360} alt={t.popAlt} /><span>01 / POP <span aria-hidden="true">↗</span></span></a>
         </section>
-        <section className="scene-overview"><div><p className="eyebrow">SCENE & CUT</p><h2>{t.sceneTitle}</h2><p>{t.sceneBody}</p></div>
+        <section className="scene-overview"><div><p className="eyebrow">{t.sceneEyebrow}</p><h2>{t.sceneTitle}</h2><p>{t.sceneBody}</p></div>
           <div className="component-cards"><article><code>JizuraScene</code><h3>{t.sceneLabel}</h3><p>{t.sceneDetail}</p></article><article><code>JizuraCut</code><h3>{t.cutLabel}</h3><p>{t.cutDetail}</p></article></div>
         </section>
         <section className="category-section"><h2>{t.categories}</h2><p>{t.categoriesBody}</p><Categories locale={locale} base={base} /></section>

@@ -58,8 +58,10 @@
     "site:dev": "npm run build && node site/tools.mjs dev",
     "site:media": "npm run build && node site/tools.mjs media",
     "site:build": "npm run build && node site/tools.mjs build",
-    "site:check": "npm run build && tsc --project site/tsconfig.json && node site/tools.mjs check",
-    "site:test": "node site/test.mjs"
+    "site:check": "npm run build && tsc --project site/tsconfig.json && node site/tools.mjs check && node --test tests/site-i18n.test.mjs",
+    "site:test": "node site/test.mjs",
+    "site:i18n:extract": "npm run build && node site/tools.mjs i18n-extract",
+    "site:i18n:check": "npm run build && node site/tools.mjs i18n-check"
   },
   "repository": {
     "type": "git",

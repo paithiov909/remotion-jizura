@@ -1,10 +1,16 @@
-import type {CatalogEntry} from 'remotion-jizura';
+import type {CatalogEntry, CatalogParameter} from 'remotion-jizura';
 export type Locale = 'ja' | 'en';
 export type Route = {locale: Locale; kind: 'home' | 'catalog' | 'group' | 'detail'; path: string; group?: string; key?: string};
+type Localized = Record<Locale, string>;
+type LocalizedParameter<T = CatalogParameter> = T extends CatalogParameter ? Omit<T, 'description'> & {description: Localized} : never;
+type SiteMetadata = Omit<CatalogEntry, 'name' | 'description' | 'conditions' | 'constraints' | 'parameters'> & {
+  parameters: Record<string, LocalizedParameter>;
+};
 export type Demo = {
   key: string; group: string; id: string; mode: 'player' | 'video'; frame: number; example: 'single';
   name: Record<Locale, string>; description: Record<Locale, string>; rights: Record<Locale, string>;
   params: Record<string, unknown>; input: Record<string, unknown>; code: string; module: string;
-  poster: string; movie?: string; metadata: CatalogEntry; notesEn: string;
+  poster: string; movie?: string; metadata: SiteMetadata; note?: Localized;
+  conditions: Record<Locale, readonly string[]>; constraints: Record<Locale, readonly string[]>;
 };
 export type SiteData = {version: string; sourceRevision: string; sourceFingerprint: string; demos: Demo[]};

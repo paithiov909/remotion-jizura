@@ -17,7 +17,6 @@ The project does not pin these tools.
 Install Chrome, ffmpeg/ffprobe, and the runtime libraries that Remotion needs.
 Set `JIZURA_BROWSER` if Chrome uses another path.
 Read [Translation review](#translation-review) before site checks or builds.
-The accepted translation/listing implementation is a prerequisite for this workflow.
 
 ```sh
 npm ci
@@ -61,7 +60,8 @@ Listing does not mean publication to a public URL.
 The current listing contains 17 demos. Other package implementations remain unlisted.
 A package implementation needs no Japanese translation or media until it is selected for site listing.
 
-1. Add a stable `group/id` to `manifest.mjs`, with fixed inputs/parameters, representative frame, media mode, example intent, and rights.
+1. Add a stable `group/id` to `manifest.mjs`, with fixed inputs/parameters, representative frame, media mode, and example intent.
+   English rights and demo-specific notes belong in [messages.mjs](messages.mjs).
    Use `player` for ordinary browser execution and `video` for special requirements such as HtmlInCanvas.
    Current demos are single-effect examples.
 2. Read implementation facts from `getEffectCatalog()` through [metadata.ts](metadata.ts).
@@ -86,28 +86,27 @@ Technical package completion, listing, publication, and human viewing remain sep
 ## Translation review
 
 English sources own implementation facts, demo text, and site UI.
-Japanese translations belong in `site/locales/ja.json` after its accepted implementation.
+Japanese translations belong in [site/locales/ja.json](locales/ja.json).
 Effect/field keys identify messages. Each value is `{text, sourceHash}`.
 `sourceHash` is SHA-256 of the exact English text in UTF-8.
 Do not duplicate structural parameter data in translations.
 
-The [Japanese translation task](https://github.com/paithiov909/remotion-jizura/issues/49) delivers `site:i18n:extract` and `site:i18n:check`.
-These commands are not available in the current package scripts.
-Until that implementation is accepted, current manifest/copy text and `notesEn`/`parameterDescriptionsEn` remain transitional sources.
-Current site checks still contain fixed-count/all-implementation assertions. That task replaces them with manifest identity, source, and completeness checks.
-The procedures below require that accepted implementation. They do not claim current translation freshness or a passing site build.
+[messages.mjs](messages.mjs) owns English UI text and demo-specific notes.
+Effect specifications come from the shared definitions through the development adapter.
+Keys include the effect and field, such as `effects/hold/jitter/parameters/amount/description`.
+List messages use field/index keys, such as `effects/layout/center/conditions/0`.
 
-After those interfaces are available, review translations in this order:
+Review translations in this order:
 
 1. Edit the owning English source once, then run `npm run site:i18n:extract`.
-   The command writes current English messages and hashes to an ignored cache.
+   The command writes keys, English text, hashes, and translation status to `.cache/catalog-site/i18n-messages.json`.
+   It does not change translation text or hashes.
 2. Read each changed listed message and update its Japanese text in `site/locales/ja.json`.
    After review, record the matching sourceHash. Do not refresh hashes automatically when English changes.
 3. Run `npm run site:i18n:check` and `npm run site:check`.
    The translation check rejects missing, empty, or stale translations for listed demos and site UI.
    Production site builds also require current translations. Unlisted effects do not need translations.
 
-[Integrated acceptance](https://github.com/paithiov909/remotion-jizura/issues/50) exercises these commands after the translation implementation is accepted.
 Changing prose alone does not provide translation, runtime, media, browser, or publication evidence.
 
 <a id="出力と確認"></a>
@@ -126,7 +125,7 @@ Each media revision is HEAD at capture time. Fingerprints establish implementati
 Code, public links, and font URLs use the selected base path.
 They do not depend on `localhost` or `/catalog-media`.
 
-`site:check` is the lightweight type/listing/translation/parameter/code/source entry after the prerequisites above.
+`site:check` checks types, listing identities, translations, parameters, code, and sources without fonts or rendering.
 `site:test` inspects all HTML/links, Player/video, deferred requests, search/language, failures/retries, phone width, and keyboard behavior in Chrome.
 Its reports and screenshots use ignored `artifacts/remotion/catalog-site-tests/`.
 A media/font failure keeps the poster and permits retry.

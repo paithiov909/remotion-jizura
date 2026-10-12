@@ -4,24 +4,20 @@ import {createServer} from 'node:http';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import {openBrowser} from '@remotion/renderer';
-import {routes} from './manifest.mjs';
+import {demos, routes} from './manifest.mjs';
 import {search, pageNumber} from './search.mjs';
 import {output, fingerprint, selection, basePath, validateMedia} from './tools.mjs';
 
 const reportDir = path.join(output, '../catalog-site-tests');
 const built = JSON.parse(await readFile(path.join(output, 'build.json'), 'utf8'));
 const base = built.base;
-assert.equal(built.demos.length, 17);
-assert.equal(built.demos.filter(d => d.metadata.origin === 'builtin').length, 12);
-assert.equal(built.demos.filter(d => d.metadata.origin === 'native-image').length, 1);
-assert.equal(built.demos.filter(d => d.metadata.origin === 'caller-example').length, 3);
-assert.equal(built.demos.filter(d => d.metadata.origin === 'standard-image').length, 1);
+assert.deepEqual(built.demos.map(demo => demo.key), demos.map(demo => demo.key));
 assert.equal(search(built.demos, {q: 'ＰＯＰ'}).length, 1);
 assert.equal(search(built.demos, {q: '中央配置'}).length, 1);
 assert.equal(search(built.demos, {q: 'glyph wave', origin: 'caller-example'}).length, 1);
 assert.equal(search(built.demos, {group: 'enter', origin: 'builtin'}).length, 3);
 assert.equal(search(built.demos, {q: 'no-such-motion'}).length, 0);
-assert.equal(pageNumber('0', 17), 1); assert.equal(pageNumber('99', 17), 2); assert.equal(pageNumber('NaN', 17), 1);
+assert.equal(pageNumber('0', built.demos.length), 1); assert.equal(pageNumber('99', built.demos.length), Math.max(1, Math.ceil(built.demos.length / 12))); assert.equal(pageNumber('NaN', built.demos.length), 1);
 assert.throws(() => selection(['--key=unknown'])); assert.throws(() => selection([])); assert.throws(() => basePath('https://other/'));
 await assert.rejects(validateMedia({...built, sourceFingerprint: 'different-source'}), /stale media/);
 await assert.rejects(validateMedia({...built, demos: [{...built.demos[0], poster: 'media/nonexistent-test.png'}]}), /Missing media/);
@@ -107,8 +103,8 @@ try {
     assert.ok(resources.every(url => !/\.ttf|\.mp4|\/(?:player-|(?:layout|enter|hold|exit|decor|image)--)[^/]*\.js/.test(url)), `Premature demo load: ${resources}`);
   }
   await goto('ja/catalog/'); await initialNetwork();
-  assert.equal(await page.evaluate(() => document.querySelectorAll('.motion-card').length), 12);
-  await goto('ja/catalog/?page=2'); assert.equal(await page.evaluate(() => document.querySelectorAll('.motion-card').length), 5);
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.motion-card').length), Math.min(12, built.demos.length));
+  await goto('ja/catalog/?page=2'); assert.equal(await page.evaluate(() => document.querySelectorAll('.motion-card').length), Math.max(0, Math.min(12, built.demos.length - 12)));
   await goto('ja/catalog/?q=ＰＯＰ&group=enter&origin=builtin');
   assert.equal(await page.evaluate(() => document.querySelectorAll('.motion-card').length), 1);
   await page.evaluate(() => {
@@ -216,5 +212,5 @@ try {
   await page._client().send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39});
   await waitFor(() => document.querySelector('.player-controls input')?.value === '49', 'keyboard arrow seek');
   await writeFile(path.join(reportDir, `${base === '/' ? 'root' : 'subpath'}-result.json`), JSON.stringify(report, null, 2));
-  console.log(`Site: ${report.staticPages} pages, ${report.checkedLinks} links, 15 Players + 2 videos, deferred requests, search/i18n, failure/retry, mobile and keyboard; base=${base}.`);
+  console.log(`Site: ${report.staticPages} pages, ${report.checkedLinks} links, ${built.demos.filter(d => d.mode === 'player').length} Players + ${built.demos.filter(d => d.mode === 'video').length} videos, deferred requests, search/i18n, failure/retry, mobile and keyboard; base=${base}.`);
 } finally {if (browser) await browser.close({silent: true}); await new Promise(resolve => server.close(resolve));}
