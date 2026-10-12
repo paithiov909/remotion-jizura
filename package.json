@@ -47,7 +47,6 @@
     "still": "npm run build && remotion still examples/index.tsx EmptyScene artifacts/remotion/still.png",
     "render": "npm run build && remotion render examples/index.tsx EmptyScene artifacts/remotion/empty.mp4",
     "prepack": "npm run build",
-    "player": "npm run build && vite --config examples/player/vite.config.mjs",
     "check:legacy": "npm --prefix legacy/jizura run check",
     "spike:build": "npm --prefix legacy/jizura run spike:build",
     "spike:test": "npm --prefix legacy/jizura run spike:test",

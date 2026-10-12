@@ -79,7 +79,7 @@ npm run prepare:assets
 
 The expected font SHA-256 is `c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`.
 Keep OFL when redistributing the font. The package does not include or fetch it.
-Player, Studio, and font drawing harnesses use the same helper at startup.
+The site, Studio, and font drawing harnesses use the same asset helper.
 A harness is a program that runs controlled comparisons.
 
 Deleting `artifacts/` does not remove font inputs.
@@ -89,16 +89,15 @@ Routine checks, zero-drawing consumers, usage lists, and `--plan` do not fetch f
 Use [Porting](PORTING.md#comparison-types) for backend, capture, and tolerance conditions.
 
 ```sh
-npm run player -- --host 127.0.0.1 --port 3108
-# If Studio is needed, use a separate terminal:
 npm run studio -- --port=3107
 ```
 
-Player runs at `http://localhost:3108/`. Open `/?catalog` for the [local catalog](../../examples/catalog/README.md).
-The [caller](../../examples/custom/README.md), [image](../../examples/image-effects/README.md), and [batch](../../examples/batch/README.md) examples also use this server.
+Use the [site workflow](../../site/README.md) to browse the catalog locally.
+In Studio, select `LyricsDemo`, `ReviewWorkbench`, `CustomEffects`, `ImageEffects`, or `FirstEffectBatch`.
+The [caller](../../examples/custom/README.md), [image](../../examples/image-effects/README.md), and [batch](../../examples/batch/README.md) guides describe their inputs.
 The Studio entry is `examples/studio-entry.tsx`. The rendering entry is `examples/index.tsx`.
 [ReviewWorkbench](../../examples/review/README.md) supplies fixed drawing fixtures.
-Local media middleware and ignored movies do not provide a public catalog.
+The site workflow owns catalog assets. Fixed drawing exports remain local validation evidence.
 
 Studio, still, and render commands build first.
 Install the browser and runtime libraries that Remotion CLI needs.
@@ -153,7 +152,7 @@ Lossy MP4 differences do not establish PNG equality. Preserve existing fixtures 
 
 `artifacts/` holds reproducible work output. Do not use it for permanent test inputs.
 After inspection, bundles, previews, Player builds, and intermediate decoded frames can be deleted.
-Keep comparison inputs/results, catalog movies, and unresolved-problem images until the required comparisons finish.
+Keep comparison inputs/results, fixed drawing movies, and unresolved-problem images until the required comparisons finish.
 If an optional consumer or Studio check needs a deleted report, rerun its workspace drawing harness first.
 
 [GitHub Issues](https://github.com/paithiov909/remotion-jizura/issues) own scope, status, and handoff.

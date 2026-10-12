@@ -13,10 +13,7 @@ let data;
 try {
   const entry = path.join(directory,'entry.ts');
   await writeFile(entry, [
-    `export {developmentCatalog} from ${JSON.stringify(path.join(root,'examples/catalog/metadata.ts'))};`,
-    `export {exampleCatalog} from ${JSON.stringify(path.join(root,'examples/catalog/entries.tsx'))};`,
     `export {demos} from ${JSON.stringify(path.join(root,'site/manifest.mjs'))};`,
-    `export {catalogPresentation} from ${JSON.stringify(path.join(root,'examples/catalog/presentation.ts'))};`,
     `export {metadata} from ${JSON.stringify(path.join(root,'site/metadata.ts'))};`,
     `export {offsetLines, glyphWave, boxRule} from ${JSON.stringify(path.join(root,'examples/custom/effects.tsx'))};`,
     `export {getEffectCatalog} from ${JSON.stringify(path.join(root,'dist/index.js'))};`,
@@ -27,16 +24,17 @@ try {
 } finally {await rm(directory,{recursive:true,force:true});}
 const selected = (process.env.JIZURA_TEST_EFFECT || 'offsetLines,glyphWave,boxRule,blur').split(',');
 
-test('local examples and site use the same development facts and retain package exclusion', () => {
-  assert.equal(data.metadata,data.developmentCatalog);
-  assert.deepEqual(data.exampleCatalog.map(({visual,...facts})=>facts),data.developmentCatalog.filter(e=>`${e.group}/${e.id}` in data.catalogPresentation));
-  assert.deepEqual(data.exampleCatalog.map(e=>`${e.group}/${e.id}`),Object.keys(data.catalogPresentation));
-  assert.deepEqual(data.demos.map(d=>d.key).sort(),Object.keys(data.catalogPresentation).sort());
+test('site listings have unique metadata and keep caller/standard facts outside the package', () => {
+  const keys = data.metadata.map(e => `${e.group}/${e.id}`);
+  assert.equal(new Set(keys).size, keys.length);
+  const listed = data.demos.map(d => d.key);
+  assert.equal(new Set(listed).size, listed.length);
+  for (const key of listed) assert.ok(keys.includes(key), `Missing site facts: ${key}`);
   const ids = data.getEffectCatalog().map(e=>e.id);
-  assert.deepEqual(data.developmentCatalog.slice(0,ids.length),data.getEffectCatalog());
-  assert.deepEqual(data.developmentCatalog.slice(ids.length).map(e=>e.id),
+  assert.deepEqual(data.metadata.slice(0,ids.length),data.getEffectCatalog());
+  assert.deepEqual(data.metadata.slice(ids.length).map(e=>e.id),
     ['example.offsetLines','example.glyphWave','example.boxRule','dev.remotion.effects.blur']);
-  for (const e of data.developmentCatalog.slice(ids.length)) {
+  for (const e of data.metadata.slice(ids.length)) {
     assert.equal(ids.includes(e.id),false);
     assert.equal(/[\u3040-\u30ff\u3400-\u9fff]/u.test(JSON.stringify(e)),false);
     assert.equal('visual' in e,false);
@@ -45,7 +43,7 @@ test('local examples and site use the same development facts and retain package 
 });
 test('caller adapters retain factory meanings, accepted bounds, units and fixed defaults', () => {
   for (const id of ['offsetLines','glyphWave','boxRule'].filter(id=>selected.includes(id))) {
-    const factory=data[id], e=data.developmentCatalog.find(e=>e.id===factory.metadata.id);
+    const factory=data[id], e=data.metadata.find(e=>e.id===factory.metadata.id);
     assert.deepEqual(Object.keys(e.parameters),Object.keys(factory.metadata.schema));
     for (const [key,p] of Object.entries(e.parameters)) {
       const field=factory.metadata.schema[key];
@@ -57,7 +55,7 @@ test('caller adapters retain factory meanings, accepted bounds, units and fixed 
   }
 });
 if (selected.includes('blur')) test('blur reads installed editor facts while required runtime radius remains unbounded', () => {
-  const e=data.developmentCatalog.find(e=>e.id==='dev.remotion.effects.blur');
+  const e=data.metadata.find(e=>e.id==='dev.remotion.effects.blur');
   const descriptor=blur({radius:0}).definition;
   assert.deepEqual(Object.keys(e.parameters),Object.keys(descriptor.schema));
   for (const [key,p] of Object.entries(e.parameters)) {

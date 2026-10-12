@@ -65,8 +65,8 @@ A package implementation needs no Japanese translation or media until it is sele
    Use `player` for ordinary browser execution and `video` for special requirements such as HtmlInCanvas.
    Current demos are single-effect examples.
 2. Read implementation facts from `getEffectCatalog()` through [metadata.ts](metadata.ts).
-   Caller examples and standard blur come from the shared [development adapter](../examples/catalog/metadata.ts).
-   Change shared English facts at their owning definition, then inspect the derived catalog/site view.
+   Caller examples and standard blur come from the [site adapter](metadata.ts).
+   Change shared English facts at their owning definition, then inspect the derived site view.
    Keep URLs, media, and translations outside package metadata. Read dependency descriptors for image schemas.
 3. Use [source.mjs](source.mjs) to generate the executable demo and displayed code together.
    Reuse [caller factories](../examples/custom/effects.tsx) with the demo's fixed Scene inputs.
@@ -92,7 +92,7 @@ Effect/field keys identify messages. Each value is `{text, sourceHash}`.
 Do not duplicate structural parameter data in translations.
 
 [messages.mjs](messages.mjs) owns English UI text and demo-specific notes.
-Effect specifications come from the shared definitions through the development adapter.
+Effect specifications come from the shared definitions through the site adapter.
 Keys include the effect and field, such as `effects/hold/jitter/parameters/amount/description`.
 List messages use field/index keys, such as `effects/layout/center/conditions/0`.
 

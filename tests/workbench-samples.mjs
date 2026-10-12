@@ -1,5 +1,5 @@
 import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
-// Fixed drawing/media only. Replaces the retired stage08 editing UI checks.
+// Fixed workbench drawings and media exports.
 import assert from 'node:assert/strict';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, selectComposition, renderStill, renderMedia} from '@remotion/renderer';
@@ -41,6 +41,6 @@ try {
     }
     report.candidates.push({candidate, inputProps, frame, movie});
   }
-  await writeFile(path.join(out, 'catalog-samples-result.json'), JSON.stringify(report, null, 2) + '\n');
+  await writeFile(path.join(out, 'workbench-samples-result.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(`Fixed drawing samples: ${selected.join(', ')}; movies=${!args.includes('--stills-only')}`);
 } finally {await browser.close({silent: true});}

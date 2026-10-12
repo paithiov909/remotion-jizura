@@ -81,8 +81,8 @@ Center and mixed definitions live beside their canvas implementation.
    Record baseline acceptance separately. Mark technical completion and hand listing to its assigned Issue.
 
 Caller definitions use public `defineLayoutEffect`, `defineMotionEffect`, or `defineDecorEffect`.
-Their [factory metadata](../../examples/custom/effects.tsx) feeds the shared [development catalog adapter](../../examples/catalog/metadata.ts).
-The local catalog and site read that adapter. Keep caller examples and standard blur outside `getEffectCatalog()`.
+Their [factory metadata](../../examples/custom/effects.tsx) feeds the shared [site adapter](../../site/metadata.ts).
+The site reads that adapter. Keep caller examples and standard blur outside `getEffectCatalog()`.
 
 Native image factories use a separate descriptor boundary.
 The [sliceGlitch descriptor](../../src/effects/slice-glitch.ts) owns fixed defaults and accepted bounds.
@@ -92,7 +92,7 @@ Do not pass them as text/decor declarations or add Scene/Cut image props.
 Use the [Image reference](REFERENCE-IMAGE.md) for caller clocks, resource ownership, and browser requirements.
 
 Technical completion does not require a site listing, translation, media, publication, or a human reply.
-Inspect the resulting local catalog/site views only within their accepted listing and translation prerequisites.
+Inspect the resulting site views after their listing and translation prerequisites pass.
 Human viewing and later changes remain separate work.
 
 <a id="ケースの選び方"></a>
@@ -202,5 +202,6 @@ Brackets covers null/current boxes and pad/stroke endpoints.
 Old adapters run the original implementation independently.
 They adapt single fonts, per-line `Style.fontSize` caps, emphasis, and motion item seeds.
 Old brackets retains fixed pad 18 and stroke 2.2. Differences from new endpoint values are intentional.
-Use `batch-consumer.mjs --case=ID` and `catalog-browser.mjs --all` for public consumer and catalog checks.
+Use `batch-consumer.mjs --case=ID` for public consumer drawings.
+Use the [site checks](../../site/README.md#outputs-and-inspection) for catalog viewing.
 Record actual commands and results in the assigned Issue or pull request.

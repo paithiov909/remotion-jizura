@@ -40,6 +40,6 @@ test('the current scope includes the audit procedure but excludes historical and
   const files = await currentDocuments();
   assert.ok(files.includes('docs/remotion/effect-audits/README.md'));
   assert.ok(files.includes('site/README.md'));
-  assert.ok(files.includes('examples/catalog/README.md'));
+  assert.ok(files.includes('examples/review/README.md'));
   assert.ok(files.every(file => !file.startsWith('legacy/') && !file.startsWith('.agents/') && !file.includes('/results/')));
 });

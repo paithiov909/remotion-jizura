@@ -1,16 +1,15 @@
 # First effect batch
 
 `FirstEffectBatch.tsx` imports the mixed/slideLeft/shrink/jitter/brackets factories from the public package.
-Register `FirstEffectBatch` (640×360, 24fps, 60 frames) or open
-`/?batch&candidate=combined` with `npm run player -- --port=3108`.
-The catalog's five records also select this component. Studio registers
-`FirstEffectBatch` with literal candidate/amount/rotAmp default props.
+Run `npm run studio -- --port=3107` and select `FirstEffectBatch` (640×360, 24fps, 60 frames).
+Studio registers it with literal candidate/amount/rotAmp default props.
+Browse the [site catalog](../../site/README.md) for fixed effect demos.
 
 Candidates are `mixed`, `slideLeft`, `shrink`, `jitter`, `brackets`, and `combined`.
 They share explicit timing, seeds, font, and parameters. Mixed uses one glyph per item.
 With that layout, slideLeft enters all items together. Shrink contracts each item at its own center.
 The shrink-only example also uses breathe to expose the
-size/spacing interaction. The catalog's movie for shrink shows that combination.
+size/spacing interaction.
 `amount` adjusts jitter displacement. `rotAmp` adjusts mixed item rotation.
 
 The harness prepares the fixed font/OFL in `.cache/remotion/fonts` automatically.
@@ -20,7 +19,6 @@ The first run (or a deleted cache) needs network access. Run from the repository
 npm run check
 node tests/port-validation.mjs --case=mixed,slideLeft,shrink,jitter,brackets,batch --output=artifacts/remotion/stage13
 node tests/batch-consumer.mjs --all
-node tests/catalog-browser.mjs --all
 ```
 
 The consumer command packs/installs in `/tmp` and checks public types and deep-import rejection.
@@ -29,7 +27,7 @@ It creates `artifacts/remotion/stage13/{candidate}.mp4` plus filmstrips (60 fram
 concurrency 1). Use `--case=slideLeft` (or another listed candidate) to select one effect.
 Fixed scene rendering is a separate opt-in. Read [validation boundaries](../../docs/remotion/TESTING.md).
 It needs the root dependencies, local Chrome, ffmpeg/ffprobe and npm cache/registry
-access. No release is published. Catalog movie serving is development-only.
+access. No release is published. These movies are local drawing evidence.
 
 The port harness additionally covers 2/9/10/16 glyphs, long portrait input,
 newlines/spaces/emphasis, bounds, one-frame Cut, quantized jitter and serial/parallel

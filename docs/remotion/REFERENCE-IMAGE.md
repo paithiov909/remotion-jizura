@@ -82,5 +82,5 @@ export const GlitchedImage = () => {
 
 Import standard blur from `@remotion/effects@4.0.532`, separately from remotion-jizura.
 Read its installed descriptor for defaults and editor bounds.
-The [development adapter](../../examples/catalog/metadata.ts) distinguishes its required runtime input from editor hints.
+The [site adapter](../../site/metadata.ts) distinguishes its required runtime input from editor hints.
 Do not treat a dependency's editor defaults or ranges as slice input rules.

@@ -10,7 +10,7 @@ Definitions live outside React renders. No global registration is required.
 - `boxRule`: a palette-colored rule below the current logical glyph bounds.
 
 Use [factory.metadata](effects.tsx) for descriptions, tags, and scalar schemas.
-The shared [development adapter](../catalog/metadata.ts) derives local/site facts from this metadata.
+The [site adapter](../../site/metadata.ts) derives site facts from this metadata.
 Edit the English definition once, then inspect the resulting view.
 Caller examples stay outside `getEffectCatalog()` and are not package exports.
 Pass the factory's original declaration to its group. Custom declarations cannot

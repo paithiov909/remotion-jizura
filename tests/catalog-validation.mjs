@@ -1,4 +1,4 @@
-// Data gate shared by Node contracts and the real catalog UI check.
+// Package discovery metadata gate for Node contracts.
 export function validateCatalog(entries) {
   const fail = reason => {throw new Error(`Catalog: ${reason}`);};
   const ids = new Set();
@@ -37,16 +37,4 @@ export function validateCatalog(entries) {
     }
   }
   return ids.size;
-}
-
-// Local presentation gate, deliberately separate from package metadata.
-export function validateCatalogPresentation(entries) {
-  validateCatalog(entries);
-  for (const e of entries) {
-    if (!['review','custom','image-effects','batch'].includes(e.visual?.route) || !e.visual.candidate || !e.visual.composition ||
-      !Number.isSafeInteger(e.visual.frame) || e.visual.frame < 0 || !/^artifacts\/remotion\/stage(?:08|09|10|13)\/[\w-]+\.mp4$/.test(e.visual.video)) {
-      throw new Error(`Catalog presentation: ${e.group}/${e.id}`);
-    }
-  }
-  return entries.length;
 }

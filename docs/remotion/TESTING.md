@@ -136,15 +136,16 @@ Individual evidence uses stage09/10/13. A result file records only the most rece
 | `effect-browser.mjs` | `--all`: 283 fixed initial comparisons and real exports. `JIZURA_EFFECT_COMPARE_ONLY=1` also requires `--all` |
 | `custom-browser.mjs` | `--all`: caller definitions, 22 PNGs, fixed font, Chrome |
 | `image-effects-browser.mjs` | `--all`: native/standard blur, 45 PNGs, video, 1080p, software WebGL2 |
-| `catalog-browser.mjs` | `--case=group/id,...` for selected previews, or `--all`. Metadata/search plus selected previews and served movie bytes. Requires generated media. See [Catalog](REFERENCE-CATALOG.md) |
 | `image-effects-studio.mjs` | `--all`: running Studio, source save, separate bundle PNGs |
 | `canvas-browser.mjs` / `frame-browser.mjs` / `scene-browser.mjs` | Fixed shared renderer suites outside routine CI. Real fonts/Chrome/ffmpeg. Scene compares all 120 frames. Existing entries need no selector |
-| `studio-validation.mjs` / `retirement-browser.mjs` | Selected common example/route/registration checks outside routine CI. Studio requires a running instance |
+| `studio-validation.mjs` | Common Studio drawing checks outside routine CI. Requires a running Studio and `scene-browser.mjs` results |
+| `studio-registration.mjs` | Browser-evaluated example composition registration. Requires Chrome and the fixed font. No running Studio or drawings |
 | `stage14-diagnostic.mjs` | Selected candidate/size/frame diagnostics. See [Issue #11](https://github.com/paithiov909/remotion-jizura/issues/11) |
-| `catalog-samples.mjs` | Fixed catalog media capture, separate from individual validation |
+| `workbench-samples.mjs` | `--candidate=ID[,ID]` and optional `--stills-only`. Fixed workbench exports. Requires Chrome and the fixed font |
 
-Fixed effect/catalog suites print lists or usage without selectors.
-Assertions remain preserved. The port runner owns selected case validation.
+Fixed effect suites print lists or usage without selectors.
+The workbench sample command exports all nine candidates when no candidate is supplied.
+The port runner owns selected case validation. Use the [site checks](../../site/README.md#outputs-and-inspection) for catalog viewing.
 Completion does not require rerunning every effect, browser, and consumer suite.
 Duration depends on environment and selection. Record actual commands, seconds, results, and scope in the assigned Issue or pull request.
 

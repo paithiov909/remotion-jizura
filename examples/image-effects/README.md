@@ -5,17 +5,15 @@ standard WebGL2 `blur()` with Canvas2D `sliceGlitch()` in an ordinary `effects`
 array. Scene/Cut props stay unchanged. The same slice factory runs on
 `CanvasImage` using a caller-authored SVG, independent of lyrics and fonts.
 
-Use Chrome 149+ with `chrome://flags/#canvas-draw-element` enabled for Studio and
-Player. Remotion enables it for rendering. The browser harness uses
+Use Chrome 149+ with `chrome://flags/#canvas-draw-element` enabled for Studio. Remotion enables it for rendering. The browser harness uses
 `{gl: 'swangle'}` for software WebGL2 blur, and `pixelDensity={1}`. Keep one
 HtmlInCanvas wrapper: nesting is rejected by the pinned Remotion 4.0.532.
 
 ```sh
 npm run studio -- --port=3110 --no-open
-npm run player -- --port=3108
 ```
 
-Choose `ImageEffects` in Studio, or open `http://localhost:3108/?image-effects`.
+Choose `ImageEffects` in Studio. Browse the [site catalog](../../site/README.md) for fixed effect demos.
 The fixed font is required for lyrics/scene. `@remotion/effects@4.0.532` is an
 example dev dependency. A caller using standard blur installs it separately.
 The packed library imports only its existing peers, including `remotion`.
@@ -42,8 +40,7 @@ The caller owns this integration. `Cut.fx` does not provide image processing.
 Keep literal `effects={[blur(...), sliceGlitch(...)]}` arrays for native editing.
 Amount/seed/frame/fps/disabled are expressions here and Studio reports them as
 computed. Edit intensity through Composition `amount`, or change caller code.
-Player inputs,
-Studio source and saved JSON are not automatically synchronized.
+Studio props, source, and saved JSON are not automatically synchronized.
 
 ```sh
 npm run check

@@ -130,7 +130,7 @@ The caller supplies frame, fps, and seed. Read the [Image reference](REFERENCE-I
 
 `getEffectCatalog()` returns frozen discovery records. It does not register executable effects.
 Import each factory explicitly. Caller examples and standard Remotion blur stay outside the package catalog.
-Read the [Catalog reference](REFERENCE-CATALOG.md) for search and the local/site boundaries.
+Read the [Catalog reference](REFERENCE-CATALOG.md) for search and the package/site boundaries.
 
 <a id="errorsと制約"></a>
 
