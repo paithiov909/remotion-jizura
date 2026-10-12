@@ -19,6 +19,11 @@ class Boundary extends Component<{onError: () => void; children: ReactNode}, {fa
 }
 function Failure({onError}: {onError: () => void}) {useEffect(onError, [onError]); return null;}
 export function LivePlayer({demo, base, locale, onError, onReplay}: {demo: Demo; base: string; locale: Locale; onError: () => void; onReplay: () => void}) {
+  const component = loaded.get(demo.key)?.Demo;
+  if (!component) throw new Error(`Demo was not prepared: ${demo.key}`);
+  return <ScenePlayer component={component} base={base} locale={locale} onError={onError} onReplay={onReplay} />;
+}
+export function ScenePlayer({component, base, locale, onError, onReplay}: {component: ComponentType<{fontSrc?: string}>; base: string; locale: Locale; onError: () => void; onReplay: () => void}) {
   const t = copy[locale];
   const ref = useRef<PlayerRef>(null);
   const [frame, setFrame] = useState(0), [playing, setPlaying] = useState(true);
@@ -29,8 +34,6 @@ export function LivePlayer({demo, base, locale, onError, onReplay}: {demo: Demo;
     player.addEventListener('frameupdate', tick); player.addEventListener('play', play); player.addEventListener('pause', pause);
     return () => {player.removeEventListener('frameupdate', tick); player.removeEventListener('play', play); player.removeEventListener('pause', pause);};
   }, []);
-  const component = loaded.get(demo.key)?.Demo;
-  if (!component) throw new Error(`Demo was not prepared: ${demo.key}`);
   return <Boundary onError={onError}><div className="live-demo" data-live-demo>
     <Player ref={ref} component={component} inputProps={{fontSrc: `${base}media/NotoSansJP.ttf`}}
       durationInFrames={96} compositionWidth={640} compositionHeight={360} fps={24}

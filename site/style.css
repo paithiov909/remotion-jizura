@@ -160,6 +160,10 @@ img {
   font-family:monospace;
   margin-bottom:5px
 }
+.hero-description a,.alpha-note a {
+  text-decoration:underline;
+  text-underline-offset:3px
+}
 .hero-art {
   border-radius:12px;
   overflow:hidden;
@@ -175,12 +179,44 @@ img {
   letter-spacing:.12em
 }
 .scene-overview {
+  scroll-margin-top:24px;
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
   padding:60px 0;
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:64px
+}
+.home-example {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:start;
+  gap:28px
+}
+.home-example>* {
+  min-width:0
+}
+.scene-placeholder {
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-direction:column;
+  gap:8px;
+  padding-top:24px;
+  color:#a4e0cf
+}
+.home-example .preview-overlay {
+  justify-content:flex-end;
+  padding-bottom:24px
+}
+.scene-placeholder code {
+  font-size:clamp(1.2rem,2.5vw,1.8rem)
+}
+.scene-placeholder span {
+  font: .8rem monospace;
+  color:#f0f4ef
 }
 .scene-overview p {
   max-width:500px
@@ -475,6 +511,24 @@ img {
   line-height:1.7;
   font-size:.76rem
 }
+.token.comment,.token.prolog,.token.doctype,.token.cdata {
+  color:#a6b9bf
+}
+.token.punctuation,.token.operator {
+  color:#d6e2e5
+}
+.token.tag,.token.keyword,.token.boolean {
+  color:#d3b7f4
+}
+.token.string,.token.attr-value {
+  color:#a4e0cf
+}
+.token.function,.token.class-name,.token.attr-name {
+  color:#f2bf83
+}
+.token.number,.token.constant {
+  color:#f3a7ad
+}
 .table-scroll {
   overflow-x:auto
 }
@@ -526,6 +580,9 @@ td p {
   transform:none
 }
 @media(max-width:950px) {
+  .home-example {
+    grid-template-columns:minmax(0,1fr)
+  }
   .site-header,.site-main,.site-footer {
     padding-left:28px;
     padding-right:28px

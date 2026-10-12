@@ -87,10 +87,10 @@ try {
   const page = await browser.newPage({context: () => null, logLevel: 'error', indent: false, pageIndex: 0, onBrowserLog: null, onLog: () => {}});
   await page.setViewport({width: 1280, height: 1000, deviceScaleFactor: 1});
   report.browsers.chrome = await page.evaluate(() => navigator.userAgent);
-  async function waitFor(predicate, label, timeout = 20000) {
+  async function waitFor(predicate, label, timeout = 20000, ...args) {
     const until = Date.now() + timeout;
     while (true) {
-      try {if (await page.evaluate(predicate)) return;} catch (error) {if (!/Execution context was destroyed|Cannot find context/.test(error.message)) throw error;}
+      try {if (await page.evaluate(predicate, ...args)) return;} catch (error) {if (!/Execution context was destroyed|Cannot find context/.test(error.message)) throw error;}
       if (Date.now() > until) {
         const shot = await page._client().send('Page.captureScreenshot', {format: 'png'});
         await writeFile(path.join(reportDir, 'failure.png'), Buffer.from(shot.value.data, 'base64'));
@@ -107,6 +107,56 @@ try {
     await new Promise(resolve => setTimeout(resolve, 250));
     const resources = await page.evaluate(() => performance.getEntriesByType('resource').map(item => item.name));
     assert.ok(resources.every(url => !/\.ttf|\.mp4|\/(?:player-|(?:layout|enter|hold|exit|decor|image)--)[^/]*\.js/.test(url)), `Premature demo load: ${resources}`);
+  }
+  const homeCode = await readFile(new URL('./HomeScene.tsx', import.meta.url), 'utf8');
+  for (const locale of ['ja', 'en']) {
+    await goto(`${locale}/`); await initialNetwork();
+    const home = await page.evaluate(() => ({
+      header: [...document.querySelectorAll('.site-header nav a')].map(link => link.textContent),
+      eyebrows: [...document.querySelectorAll('.hero .eyebrow, .scene-overview .eyebrow')].map(item => item.textContent),
+      remotion: document.querySelector('.hero-description a').href,
+      eyebrowLink: !!document.querySelector('.hero .eyebrow a'),
+      readme: document.querySelector('.alpha-note a').href,
+      start: document.querySelector('.hero-actions > a:last-child').getAttribute('href'),
+      section: !!document.querySelector('#scene-and-cut'),
+      code: document.querySelector('.home-example code.language-tsx').textContent,
+      colored: document.querySelectorAll('.home-example .token').length,
+      oldPhrase: document.documentElement.innerHTML.includes('歌詞モーション'),
+      categoryText: document.querySelector('.category-section > p').textContent,
+    }));
+    assert.deepEqual(home.header, ['Overview', 'Motions', 'API reference', locale === 'ja' ? 'English' : 'Japanese']);
+    assert.deepEqual(home.eyebrows, ['LYRIC MOTION FOR REMOTION', 'SCENE & CUT']);
+    assert.equal(home.remotion, 'https://www.remotion.dev/');
+    assert.equal(home.eyebrowLink, false);
+    assert.equal(home.readme, 'https://github.com/paithiov909/remotion-jizura/blob/main/README.md');
+    assert.equal(home.start, '#scene-and-cut'); assert.ok(home.section);
+    assert.equal(home.code, homeCode); assert.ok(home.colored > 20); assert.equal(home.oldPhrase, false);
+    assert.ok(!home.categoryText.includes('From layout to image processing.') && !home.categoryText.includes('配置から画像処理まで。'));
+    await page.evaluate(() => document.querySelector('.home-example .play-button').click());
+    await waitFor(() => !!document.querySelector('.home-example canvas[data-jizura-ready=true]'), 'home Player');
+    await page.evaluate(() => document.querySelector('.home-example .player-controls button').click());
+    const cutImages = [];
+    for (const frame of [24, 72]) {
+      await page.evaluate(frame => {
+        const input = document.querySelector('.home-example .player-controls input');
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, String(frame));
+        input.dispatchEvent(new Event('input', {bubbles: true}));
+      }, frame);
+      await waitFor(frame => document.querySelector('.home-example .player-controls input')?.value === String(frame), `home Cut frame ${frame}`, 20000, frame);
+      cutImages.push(await page.evaluate(() => {
+        const canvas = document.querySelector('.home-example canvas');
+        const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+        let changed = 0;
+        for (let i = 0; i < pixels.length; i += 4)
+          if (pixels[i] !== pixels[0] || pixels[i + 1] !== pixels[1] || pixels[i + 2] !== pixels[2]) changed++;
+        return {changed, image: canvas.toDataURL()};
+      }));
+    }
+    assert.ok(cutImages.every(cut => cut.changed > 100), 'Both home Cuts must draw visible content');
+    assert.notEqual(cutImages[0].image, cutImages[1].image, 'Home Cuts must draw different content');
+    await page.evaluate(() => document.querySelectorAll('.home-example .player-controls button')[1].click());
+    await waitFor(() => Number(document.querySelector('.home-example .player-controls input')?.value) > 0, 'home replay');
+    report.previews.push({locale, key: 'home/two-cuts', mode: 'player', initialLoadDeferred: true, playbackAndSeek: true});
   }
   await goto('ja/catalog/'); await initialNetwork();
   assert.equal(await page.evaluate(() => document.querySelectorAll('.motion-card').length), Math.min(12, built.demos.length));
@@ -231,7 +281,10 @@ try {
     await goto(route);
     await page.evaluate(() => window.scrollTo(0, 0));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `Mobile overflow: ${route}`);
-    const shot = await page._client().send('Page.captureScreenshot', {format: 'png'});
+    const shot = await page._client().send('Page.captureScreenshot', {format: 'png', ...(route === 'ja/' ? {
+      captureBeyondViewport: true,
+      clip: {x: 0, y: 0, width: 390, height: await page.evaluate(() => document.documentElement.scrollHeight), scale: 1},
+    } : {})});
     await writeFile(path.join(reportDir, `${base === '/' ? 'root' : 'subpath'}-${route.replaceAll('/', '-')}-mobile.png`), Buffer.from(shot.value.data, 'base64'));
   }
   await page.setViewport({width: 1280, height: 1000, deviceScaleFactor: 1}); await goto('ja/');

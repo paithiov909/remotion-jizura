@@ -16,16 +16,16 @@
     "sourceHash": "484ee9bb6e51e328b73f0db584c797bccfccf6c93a3b1157ec160f5d5950ff0d"
   },
   "ui/eyebrow": {
-    "text": "REMOTIONのための歌詞モーション",
+    "text": "LYRIC MOTION FOR REMOTION",
     "sourceHash": "3744bee54f0c8a7292120e48f17f9222d4734a76a46745ba20f7b36d66e8e657"
   },
   "ui/headline": {
-    "text": "文字に、動きのある景色を。",
+    "text": "文字が踊る、映像をつくる",
     "sourceHash": "77d3dca02f84ec503c61923e82a78ed07f6ce0cb171a032e4799c20f53abe5aa"
   },
   "ui/intro": {
-    "text": "短い言葉を、再現できるモーションへ。remotion-jizura は、歌詞の配置・入場・保持・退場・装飾を Remotion の Canvas に描くパッケージです。",
-    "sourceHash": "d35489eb0548855f438794b9b2f615d9eb8bb292a3005d659735a0bd03ddc50d"
+    "text": "remotion-jizura は、Remotion でリリックビデオや文字のアニメーションを制作するためのパッケージです。テキストの配置から登場・退場の動き、装飾まで、コードで組み立てられます。",
+    "sourceHash": "4c05815075b968b49d84fae354e05544cdaab8471f1c94a4f5e72166089e40d6"
   },
   "ui/browse": {
     "text": "モーションを探す",
@@ -40,12 +40,12 @@
     "sourceHash": "fe4daec926721208e3d912db3b2712a3146d310044ebff9f587ebc141ca683ef"
   },
   "ui/sceneTitle": {
-    "text": "ひとつのScene、いくつかのCut。",
+    "text": "Sceneをつくり、Cutを重ねる",
     "sourceHash": "27fb2c6232a1003b50f037b955690a96b96b28fe7781e83e80a68e859d873aa7"
   },
   "ui/sceneBody": {
-    "text": "JizuraScene が時間・フォント・描画をまとめ、JizuraCut が言葉と表現を受け持ちます。固定した入力とseedから、同じ環境で同じフレームを再現します。",
-    "sourceHash": "6cad5125f8f65ad33ffb99957270088c10915cc7e2e08f9f3c7565dd6b61566c"
+    "text": "JizuraScene で全体の時間や描画設定を管理し、JizuraCut でテキストとアニメーションを定義します。入力と乱数シードを固定すれば、同じ環境で同じ映像を再現できます。",
+    "sourceHash": "6046a93bfe2cc2cdfe8d1687893433116195ebf6d7cf442dfaf8c31f11d0fc66"
   },
   "ui/sceneLabel": {
     "text": "時間と描画の器",
@@ -68,8 +68,8 @@
     "sourceHash": "297c8058a717988ca5cf23bd84a30aee45991d8f76c977562a9b3d831b5bdd8c"
   },
   "ui/categoriesBody": {
-    "text": "配置から画像処理まで。カテゴリを選んで、それぞれの動きとコードを確認できます。",
-    "sourceHash": "4ad476f6af31c738d035392aeb98a711138b98aa8dbde60e41476b3f15daa097"
+    "text": "カテゴリを選んで、それぞれの動きとコードを確認できます。",
+    "sourceHash": "969bf9a0a12542099a45322049a33122b427d78e589a4e38a3293f7ae1c0088c"
   },
   "ui/catalogIntro": {
     "text": "名前やIDから探す。カードは静止画です。詳細ページで再生を押すと、ひとつのデモが動きます。",
@@ -240,7 +240,7 @@
     "sourceHash": "af3e0f6534ad53bd61c0983e4ab741abd4ed45f95e3858d55c4df1b20d6994a5"
   },
   "ui/footer": {
-    "text": "短い言葉から、動きのある表現へ。",
+    "text": "Short words. Moving expressions.",
     "sourceHash": "7f983020c22e50f4e65b809d4151238f8cf63749142514a78980e810a3d7c705"
   },
   "ui/notice": {
@@ -280,11 +280,11 @@
     "sourceHash": "c8dae6371b33b8d67fdbd138fd28e89eefbd7af6b764f282b0872812b06a150c"
   },
   "ui/siteTitle": {
-    "text": "Remotionのための歌詞モーション",
+    "text": "Remotionのためのリリックモーション",
     "sourceHash": "d0bbee88aab775cca60e92b6158695c6d7b0c36c46c785db051f4632f7fce260"
   },
   "ui/siteDescription": {
-    "text": "RemotionのCanvasへ歌詞モーションを描くパッケージ。表現と固定デモ、コードを確認できます。",
+    "text": "RemotionのCanvasへリリックモーションを描くパッケージ。表現と固定デモ、コードを確認できます。",
     "sourceHash": "47e2a5ac17d982b5b08eba01c202cb748bddff0b59876ab8d338bcf82a1a220d"
   },
   "ui/demoNote": {
@@ -316,7 +316,7 @@
     "sourceHash": "fb7f3c3cdabb7eb7c172df7aff2b5809b21e23ccc7eaf46b7b2af2bb7737539b"
   },
   "ui/sceneEyebrow": {
-    "text": "SCENE と CUT",
+    "text": "SCENE & CUT",
     "sourceHash": "0de16ad1f1100293cada74513f483163e240f3353596c1506db911ccc7cf5829"
   },
   "ui/japanese": {
@@ -1066,5 +1066,9 @@
   "demos/image/dev.remotion.effects.blur/note": {
     "text": "このデモは生成済み動画を再生します。再生に WebGL2 や HtmlInCanvas は不要です。ぼかしの半径は0〜12ピクセルで変化します。",
     "sourceHash": "1e6b994f4ef11dc4daa41a9acdd6c9d9576df6fec84b100fb6d9d81258c41d4c"
+  },
+  "ui/sceneIntro": {
+    "text": "remotion-jizura では、2種類のコンポーネントを使ってモーションを宣言できます。",
+    "sourceHash": "2bc81e41650da1e5ba158a3deb8d9216ca6279421f74bd3e7111fcd45872c022"
   }
 }

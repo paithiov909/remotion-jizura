@@ -82,6 +82,7 @@ The Player pauses playback until the current frame is ready.
 
 A Cut's `font` replaces the whole Scene `FontSpec`, which describes the font.
 A Cut's `style` overrides the fields that you define. The `style` property controls drawing and does not accept CSS.
+
 A palette is a set of named colors. The Cut palette keys merge with the Scene palette keys.
 
 The `fontSize` value is the upper limit for text size.

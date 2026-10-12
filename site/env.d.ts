@@ -5,3 +5,7 @@ declare module '#site-data' {
 interface ImportMeta {
   glob<T>(pattern: string): Record<string, () => Promise<T>>;
 }
+declare module '*?raw' {
+  const source: string;
+  export default source;
+}

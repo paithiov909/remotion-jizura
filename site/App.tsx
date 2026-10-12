@@ -4,6 +4,8 @@ import {search, pageNumber} from './search.mjs';
 import {copy, originLabels, groupNames} from './copy.ts';
 import {sourceHref} from './links.mjs';
 import {Preview} from './Preview.tsx';
+import {Code} from './Code.tsx';
+import {HomeExample} from './HomeExample.tsx';
 import type {Demo, Locale, Route, SiteData} from './types.ts';
 
 const repo = 'https://github.com/paithiov909/remotion-jizura';
@@ -22,13 +24,6 @@ function Categories({locale, base}: {locale: Locale; base: string}) {
   return <div className="categories">{groups.map((group, index) => <a key={group} href={`${base}${locale}/catalog/${group}/`}>
     <span className="category-number">0{index + 1}</span><span>{category(locale, group)}</span><span className="category-id">{group} ↗</span>
   </a>)}</div>;
-}
-function Code({code, locale}: {code: string; locale: Locale}) {
-  const [message, setMessage] = useState('');
-  const t = copy[locale];
-  return <div className="code-block"><div className="code-header"><span>TSX</span><button onClick={async () => {
-    try {await navigator.clipboard.writeText(code); setMessage(t.copied);} catch {setMessage(t.copyError);}
-  }}>{t.copy}</button><span role="status">{message}</span></div><pre tabIndex={0}><code>{code}</code></pre></div>;
 }
 function Catalog({data, route, base, onQueryChange}: {data: SiteData; route: Route; base: string; onQueryChange: (query: string) => void}) {
   const locale = route.locale, t = copy[locale];
@@ -102,25 +97,26 @@ export function App({data, route, base}: {data: SiteData; route: Route; base: st
     <a className="skip-link" href="#main">{t.skip}</a>
     <header className="site-header"><a className="brand" href={`${base}${locale}/`} aria-label="remotion-jizura"><span aria-hidden="true" className="brand-symbol">j.</span><span>remotion-jizura</span></a>
       <nav aria-label={t.navigation}>
-        <a href={`${base}${locale}/`} aria-current={route.kind === 'home' ? 'page' : undefined}>{t.home}</a>
-        <a href={`${base}${locale}/catalog/`} aria-current={route.kind !== 'home' ? 'page' : undefined}>{t.catalog}</a>
-        <a href={`${repo}/blob/main/docs/remotion/API.md`}>{t.docs}</a>
-        <a data-locale-switch href={`${base}${route.path.replace(/^(ja|en)/, other)}${query}`} lang={other} hrefLang={other}>{other === 'ja' ? copy.ja.japanese : copy.en.english}</a>
+        <a lang="en" href={`${base}${locale}/`} aria-current={route.kind === 'home' ? 'page' : undefined}>{copy.en.home}</a>
+        <a lang="en" href={`${base}${locale}/catalog/`} aria-current={route.kind !== 'home' ? 'page' : undefined}>{copy.en.catalog}</a>
+        <a lang="en" href={`${repo}/blob/main/docs/remotion/API.md`}>{copy.en.docs}</a>
+        <a data-locale-switch href={`${base}${route.path.replace(/^(ja|en)/, other)}${query}`} lang="en" hrefLang={other}>{other === 'ja' ? copy.en.japanese : copy.en.english}</a>
       </nav>
     </header>
     <main id="main" className="site-main">
       {route.kind === 'home' ? <>
-        <section className="hero"><div><p className="eyebrow">{t.eyebrow}</p><h1>{t.headline}</h1><p className="hero-description">{t.intro}</p>
-          <div className="hero-actions"><a className="primary-link" href={`${base}${locale}/catalog/`}>{t.browse} <span aria-hidden="true">↗</span></a><a href={`${repo}#install-the-local-alpha`}>{t.start} →</a></div>
-          <p className="alpha-note"><span>v{data.version}</span>{t.alpha}</p></div>
+        <section className="hero"><div><p className="eyebrow" lang="en">{copy.en.eyebrow}</p><h1>{t.headline}</h1><p className="hero-description">{t.intro.split('Remotion')[0]}<a href="https://www.remotion.dev/" target="_blank" rel="noreferrer">Remotion</a>{t.intro.split('Remotion')[1]}</p>
+          <div className="hero-actions"><a className="primary-link" href={`${base}${locale}/catalog/`}>{t.browse} <span aria-hidden="true">↗</span></a><a href="#scene-and-cut">{t.start} →</a></div>
+          <p className="alpha-note"><span>v{data.version}</span>{t.alpha.split('README')[0]}<a href={`${repo}/blob/main/README.md`}>README</a>{t.alpha.split('README')[1]}</p></div>
           <a className="hero-art" href={`${base}${locale}/catalog/enter/pop/`}><img src={base + data.demos.find(d => d.id === 'pop')!.poster} width={640} height={360} alt={t.popAlt} /><span>01 / POP <span aria-hidden="true">↗</span></span></a>
         </section>
-        <section className="scene-overview"><div><p className="eyebrow">{t.sceneEyebrow}</p><h2>{t.sceneTitle}</h2><p>{t.sceneBody}</p></div>
+        <section id="scene-and-cut" className="scene-overview"><div><p className="eyebrow" lang="en">{copy.en.sceneEyebrow}</p><h2>{t.sceneTitle}</h2><p>{t.sceneIntro}</p><p>{t.sceneBody}</p></div>
           <div className="component-cards"><article><code>JizuraScene</code><h3>{t.sceneLabel}</h3><p>{t.sceneDetail}</p></article><article><code>JizuraCut</code><h3>{t.cutLabel}</h3><p>{t.cutDetail}</p></article></div>
+          <HomeExample base={base} locale={locale} />
         </section>
         <section className="category-section"><h2>{t.categories}</h2><p>{t.categoriesBody}</p><Categories locale={locale} base={base} /></section>
       </> : route.kind === 'detail' && demo ? <Detail demo={demo} locale={locale} base={base} revision={data.sourceRevision} /> : <Catalog data={data} route={route} base={base} onQueryChange={setQuery} />}
     </main>
-    <footer className="site-footer"><div><a className="brand" href={`${base}${locale}/`}>remotion-jizura</a><p>{t.footer}</p></div><div><a href={repo}>{t.github} ↗</a><p>{t.notice} <a href={`${base}media/OFL.txt`}>OFL</a></p></div></footer>
+    <footer className="site-footer"><div><a className="brand" href={`${base}${locale}/`}>remotion-jizura</a><p lang="en">{copy.en.footer}</p></div><div><a href={repo}>{t.github} ↗</a><p>{t.notice} <a href={`${base}media/OFL.txt`}>OFL</a></p></div></footer>
   </>;
 }

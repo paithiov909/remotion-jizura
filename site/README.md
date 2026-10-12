@@ -3,9 +3,10 @@
 # Package site
 
 This static site presents the package and fixed motion demos in Japanese and English.
-Text/decor/caller demos load Player and fonts after a visitor presses Play on a detail page.
+Text/decor/caller demos load Player and fonts after a visitor presses Play.
 HtmlInCanvas image demos serve generated MP4s. They do not execute in the visitor's browser.
-Home, categories, and search results use still images. Japanese is the initial language.
+The home page pairs a two-Cut Scene with its code and a Player that loads on demand.
+Categories and search results use still images. Japanese is the initial language.
 A public URL is not available. Pages deployment is separate work.
 
 <a id="clean-checkoutから生成"></a>
