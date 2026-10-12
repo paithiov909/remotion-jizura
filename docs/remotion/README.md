@@ -1,7 +1,7 @@
 # remotion-jizura 文書案内
 
 - [利用開始](../../README.md)：導入、Composition、フォント、effect指定。
-- [API](API.md)、[公開export一覧](EXPORTS.md)：現在の公開契約と詳細reference。
+- [API](API.md)：現在の公開契約と分野別reference。[公開入口](../../src/index.ts)と[公開型](../../src/types.ts)に正確なexportと型を定義。
 - [開発](DEVELOPMENT.md)：setup、Player/Studio、pack、生成物の保存先。
 - [検証](TESTING.md)：通常契約、公開consumer、対象指定の個別検証。
 - [移植](PORTING.md)：追加手順、比較条件、技術完了と掲載の受け渡し。

@@ -15,7 +15,7 @@
 | sliceGlitch、画像component、Chrome条件 | [Image reference](REFERENCE-IMAGE.md) |
 | catalog fields、検索、local/site境界 | [Catalog reference](REFERENCE-CATALOG.md) |
 | JizuraError、TypeError、font診断 | [Errors reference](REFERENCE-ERRORS.md) |
-| 全値・全型の個別対応 | [Export map](EXPORTS.md) |
+| 公開入口・propsと宣言型 | [Public entry](../../src/index.ts)、[public types](../../src/types.ts)。利用ルールは上記の分野別reference |
 
 開発commandsとtoolchainは[DEVELOPMENT](DEVELOPMENT.md)、検証境界は[TESTING](TESTING.md)。
 

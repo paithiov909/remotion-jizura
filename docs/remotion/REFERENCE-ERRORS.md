@@ -1,37 +1,59 @@
-# 入力エラーとフォント診断
+<a id="入力エラーとフォント診断"></a>
+<a id="errors-reference"></a>
 
-[API入口](API.md)。
+# Input errors and font diagnostics
 
-## エラー契約
+[API entry](API.md). Import `JizuraError` from the [public entry](../../src/index.ts).
+Read its class and exact fields in [error.ts](../../src/core/error.ts).
 
-`JizuraError extends Error`にreadonly `code: string`、`path: string`を持たせる。
-同期入力エラーはparse/factory/Sceneの解決時にthrow、font等の非同期失敗も同じcode/pathで
-previewへ表示し書き出しを失敗させる。messageの日本語/英語文言は固定しない。
-pathは `raw`、`options.numCuts`、`children[2]`、`cuts[0].decor[1].params.v` 等。
-複数不正はこの順で最初を報告：Scene→children→Cut（宣言順）→時間集合→font/計測。
-Cut内はtext→数値/seed→font/Style→effect（layout, enter, exit, hold, decor, treat, bg, cam, fx, trans）。
-フォント不要の全検証を済ませてから非同期資源を開始する。
+<a id="エラー契約"></a>
+<a id="error-contract"></a>
 
-| code | 対象 |
+## Error contract and order
+
+`JizuraError extends Error` carries readonly code and path strings.
+Synchronous input errors throw during parsing, factory creation, or Scene resolution.
+Asynchronous font failures use the same code/path contract, appear in preview, and fail export.
+Message wording in English or Japanese is not fixed.
+Paths include `raw`, `options.numCuts`, `children[2]`, and `cuts[0].decor[1].params.v`.
+
+For multiple invalid inputs, the library reports the first error in this order:
+Scene, children, Cuts in declaration order, time collection, then fonts and measurement.
+Within a Cut, the order is text, numbers and seed, font and Style, then effects.
+Effects use layout, enter, exit, hold, decor, treat, bg, cam, fx, then trans order.
+All input validation that needs no fonts finishes before asynchronous resources start.
+
+| Code | Input or failure |
 | --- | --- |
-| E_INPUT | 不正型、必須値欠損、未知key、上限超過、Scene contextなし |
-| E_TEXT | 不正構文/escape/Unicode/強調範囲、空Cut |
-| E_NUM_CUTS | auto以外 |
-| E_CHILD | 非対応children、Scene外Cut |
-| E_NUMBER | frame/seed/サイズ/fps等の不正数値 |
-| E_TIMING | モード混在、重複、範囲外、不足frame、入退場予算超過 |
-| E_EFFECT | 未対応ID/group、group不一致、不正parameter/無効化 |
-| E_STYLE | 不正font/Style/色（ロード前の形検証） |
-| E_FONT | face未登録/load失敗/競合/timeout |
+| E_INPUT | Invalid types, missing required values, unknown keys, exceeded limits, or missing Scene context |
+| E_TEXT | Invalid syntax, escapes, Unicode, emphasis ranges, or empty Cuts |
+| E_NUM_CUTS | A value other than auto |
+| E_CHILD | Unsupported children or a Cut outside a Scene |
+| E_NUMBER | Invalid frames, seeds, dimensions, fps, or other numeric input |
+| E_TIMING | Mixed timing modes, overlap, out-of-range intervals, insufficient frames, or exceeded enter/exit budgets |
+| E_EFFECT | Unsupported IDs or groups, group mismatch, invalid parameters or disabling, or invalid custom callback output |
+| E_STYLE | Invalid font, Style, or color shape before loading |
+| E_FONT | Missing faces, load failures, conflicts, or timeouts |
 
-`JizuraError`はroot entryからimportする。独自callbackの不正出力もE_EFFECT。
-[sliceGlitch](REFERENCE-IMAGE.md)の不正optionsと[searchEffects](REFERENCE-CATALOG.md)の
-不正queryはTypeErrorで、JizuraError.code/pathを持つ保証はない。
+Invalid [sliceGlitch configuration](REFERENCE-IMAGE.md) and [searchEffects queries](REFERENCE-CATALOG.md#catalog-search) throw TypeError.
+They do not guarantee JizuraError code or path fields.
+Use code and path for error handling instead of matching message text.
 
-E_FONTのmessageは影響するCut path、family/weight/style、入力srcと解決URLを含む。
-元のbrowser errorはcauseへ残す。NetworkErrorだけでHTTP404とは断定しない。
-URLが有効なfontを返すか、public directoryにfileがあるか、remote serverがCORSを許すかを確認する。
-Remotionでは`staticFile()`のfile名と`--public-dir`を合わせる。
-`--public-dir`はcommand実行workspaceからの相対path。src省略なら一致するfaceを先に登録する。
-同family/weight/styleに別srcを登録しない。timeoutは15秒で、失敗を隠したfallback描画は行わない。
-リポジトリ例のfont取得とStudio起動は[開発ガイド](DEVELOPMENT.md#比較フォントとpreview)。
+<a id="font-diagnostics"></a>
+
+## Diagnose font failures
+
+An E_FONT message includes the affected Cut path, family, weight, style, input source, and resolved URL.
+The original browser error remains in cause.
+A NetworkError alone does not establish an HTTP 404 response.
+The timeout is 15 seconds. The Scene does not hide failures with fallback drawing.
+
+Make sure that the URL returns a valid font.
+For a local font, make sure that the file exists in the public directory.
+For a remote font, make sure that the server permits CORS.
+Match `staticFile()` filenames to the Remotion `--public-dir` argument.
+That directory is relative to the workspace where the command runs.
+
+If src is omitted, register the matching face before preparing the Scene.
+Do not register different sources for the same family, weight, and style.
+Use the [development font and preview procedure](DEVELOPMENT.md#比較フォントとpreview) for repository examples.

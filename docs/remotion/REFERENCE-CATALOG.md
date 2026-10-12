@@ -1,54 +1,73 @@
-# catalogと検索
+<a id="catalogと検索"></a>
+<a id="catalog-reference"></a>
 
-[API入口](API.md)。公開値`getEffectCatalog/searchEffects`、公開型`CatalogEntry/CatalogParameter/CatalogQuery`。
-正確なshapeは[catalog-types.ts](../../src/catalog-types.ts)。
+# Catalog and search
 
-```ts
-getEffectCatalog(): readonly CatalogEntry[];
-searchEffects(query?: CatalogQuery, entries?: readonly CatalogEntry[]): readonly CatalogEntry[];
-// CatalogQuery: text?, id?, name?, group?, origin?
-```
+[API entry](API.md). Read catalog field and query shapes in [catalog-types.ts](../../src/catalog-types.ts)
+and function signatures in [catalog.ts](../../src/catalog.ts).
+`getEffectCatalog()` returns the same deeply frozen JSON records for built-in text/decor and native image effects.
+These records support discovery. They are neither executable declarations nor a factory lookup registry.
+Import the actual factory to use an effect.
+Catalog reads do not affect automatic candidates, candidate order, or seeds.
 
-package catalogはbuiltin文字/decorとnative画像effectを含む。
-同じ深いfreeze済みJSON一覧を返す。記録は実行宣言でもfactory lookupでもない。
-実際のfactoryをimportして利用する。自動選択の候補集合/候補順/seedへ影響しない。
-caller定義と標準blurはローカル例が第二引数へ供給するもので、packageへ登録しない。
+Caller definitions and standard blur remain outside the package catalog.
+Development code can pass those records as the second argument to `searchEffects()`.
+The [shared development adapter](../../examples/catalog/metadata.ts) supplies their facts to local examples and the site.
 
-## レコード
+<a id="レコード"></a>
+<a id="catalog-records"></a>
 
-| field | 契約 |
-| --- | --- |
-| group/id/name/description | 実行group、識別子、名前、自由な動作説明。groupはlayout/enter/hold/exit/decorまたはimage |
-| kind | layout/motion/decor/image |
-| origin | builtin/caller-example/native-image/standard-image |
-| status/autoSelect | implemented / 自動候補へ参加する事実。trueは自動選択の候補に含まれるeffect |
-| backend/layer | backendは全件必須の2d/webgl2。decorのlayerはback/front |
-| conditions/constraints | font-ready Canvas、caller import、画像component、Chrome/flag/WebGL2等の実行要件と制約。寸法/言語/例のseedを必須としない |
-| parameters | key別CatalogParameter。下記の型/既定/用途/範囲を説明する |
-| provenance | description=source、sources/evidenceは実装元・技術記録。workspace資料をtarballへ同梱する契約ではない |
+## Read catalog records
 
-`provenance.evidence`には過去の技術記録を示すrepository相対パスも含まれる。
-削除済みの履歴文書は[履歴資料一覧](https://github.com/paithiov909/remotion-jizura/issues/36)のpermalink、
-または[保存コミットの文書](https://github.com/paithiov909/remotion-jizura/tree/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion)で同じパスを辿って参照する。
-これらは保存時点の証拠で、現在のAPI・実行手順には現行referenceを使う。
+Start with group and ID to identify a record, then read its description, conditions, and constraints.
+Kind distinguishes layout, motion, decor, and image effects.
+Origin identifies package, caller-example, native-image, or standard-image sources.
+Every record specifies a backend. Decor records also specify their layer.
+`autoSelect` states whether the effect participates in automatic selection.
+The catalog does not prescribe preview dimensions, language, example seeds, or suitability.
 
-parameterはnumber/boolean/enumのscalar情報。必須description/usage/default、任意unit/required。
-numberはmin/max/bounds必須、integer/exclusiveMax任意。enumはvaluesを持つ。
-usage=effectiveは描画に有効、ignoredは共有bagで受理するだけ。
-seeded defaultはseedから補完するため、実値をresolveSceneで取得する。
-fixed defaultはscalar値で、独自/native schemaの既定値を表す。
-numberのbounds=inputは受理範囲、editorはUI範囲。exclusiveMaxはr<1等を表す。
-標準blurのradiusは有限number必須、editor範囲0..100/default40と例の明示4pxは別。
-catalogをparameter検証器として使ったりfixed値を全factoryの省略入力へ流用しない。
+Parameter records describe scalar fields and their units.
+`usage=effective` means that the field affects drawing.
+`usage=ignored` means that an inherited shared bag accepts the field without using it to draw.
+A seeded default has no fixed value. Use [resolveScene()](REFERENCE-CUSTOM.md#scene-inspection) to inspect resolved text and decor values.
+A fixed default records a scalar value from the owning definition or descriptor.
 
-## 検索規則
+For numbers, `bounds=input` describes accepted input, while `bounds=editor` describes editor hints.
+`exclusiveMax` marks an excluded upper bound. Integer constraints and enum values retain their source meaning.
+Required runtime input and editor defaults are separate.
+For example, standard blur requires a finite radius even though its descriptor supplies editor defaults and bounds.
+The [development adapter](../../examples/catalog/metadata.ts) records that distinction from the installed dependency.
+Do not use the catalog as a parameter validator or reuse every fixed value as an omitted factory input.
 
-全指定fieldはAND。idはNFKC/case-insensitive完全一致、nameはID/nameの同方式substring。
-textはID/name/description/group/origin/backend/conditions/constraintsへのsubstringで、
-空白区切りtokenもAND。group/originはenum完全一致。
-空queryは全件、該当なしは空配列、入力順を維持する。ranking/自然言語推論は行わない。
-結果配列はfreezeするが、第二引数のcaller entryを変異・freezeしない。
-未知queryキー、型違い、不正enumはTypeError。
+The [shared effect definitions](REFERENCE-EFFECTS.md#effect-facts) own individual built-in facts.
+The [native image descriptor](../../src/effects/slice-glitch.ts) owns image validation and fixed defaults.
+Read `sliceGlitch({}).definition.schema` for its schema and defaults, then consult its catalog record for requirements.
+`resolveScene()` does not resolve image descriptors.
+Public types own exact fields and signatures. Catalog metadata supplies their implementation facts.
+
+Provenance points to sources and technical evidence.
+Evidence paths are repository-relative and do not promise that workspace documents ship in the package tarball.
+If an evidence document was removed, use its permalink in the
+[historical archive index](https://github.com/paithiov909/remotion-jizura/issues/36), or its matching path in the
+[archived documentation commit](https://github.com/paithiov909/remotion-jizura/tree/d466deeb7297338ffe837cb7b111b53c3a70f489/docs/remotion).
+Archive evidence describes its saved state. Use current references for the current API and procedures.
+
+<a id="検索規則"></a>
+<a id="catalog-search"></a>
+
+## Search rules and English queries
+
+All supplied query fields combine with AND.
+ID uses exact matching after NFKC normalization and case folding.
+Name uses substring matching against ID and name with the same normalization.
+Text searches ID, name, description, group, origin, backend, conditions, and constraints.
+Whitespace-separated text tokens also combine with AND.
+Group and origin require exact enum values.
+
+An empty query returns all entries. No match returns an empty array.
+Results preserve input order, with no ranking or natural-language inference.
+The result array is frozen. Caller entries passed in the second argument are not mutated or frozen.
+Unknown query keys, incorrect types, and invalid enums cause `TypeError`.
 
 ```ts
 import {getEffectCatalog, searchEffects} from 'remotion-jizura';
@@ -56,15 +75,27 @@ const holds = searchEffects({group: 'hold', origin: 'builtin'});
 const slice = searchEffects({id: 'io.jizura.sliceGlitch'}, getEffectCatalog());
 ```
 
-用途field `tags/moods/movements/uses/suitability`、query `tags/uses/conditions`は廃止済み。
-conditionsはレコード説明として残るが専用filterではない。
-独自factory.metadata.tagsは独自定義契約に残り、catalogへ転写しない。
+Catalog names, descriptions, requirements, limits, and parameter descriptions use English sources.
+Text queries that matched old Japanese catalog prose can now return different results.
+IDs, public shapes, the search algorithm, normalization, AND filters, and source order retain their contracts.
+Use IDs or structural filters when selection must remain independent of prose language.
 
-## ローカル例と公開サイトの境界
+The catalog has no tags/moods/movements/uses/suitability fields or tags/uses/conditions query filters.
+Conditions remain record descriptions, not a dedicated filter.
+Custom factory.metadata.tags remains part of the custom definition API and does not transfer to the catalog.
 
-packageにvisual/route/movie/preview URLはない。ローカル描画は例側
-[presentation.ts](../../examples/catalog/presentation.ts)がgroup/idをkeyに保持する。
-[例の操作・生成手順](../../examples/catalog/README.md)は開発用で、公開asset配布の仕様ではない。
-公開site URLは未提供。[パッケージサイト](../../site/README.md)は日英の紹介と固定デモを持つ。
-文字系のデモは再生操作後にPlayerを読み込み、HtmlInCanvasを使う画像デモは生成済み動画で閲覧する。
-サイト専用の入力・翻訳・media・code・noticeはpackage metadataとは別に管理する。
+<a id="ローカル例と公開サイトの境界"></a>
+<a id="catalog-presentation"></a>
+
+## Local examples and the public site
+
+Package records contain no visual, route, movie, or preview URLs.
+Local [presentation.ts](../../examples/catalog/presentation.ts) owns drawing routes and media paths, keyed by group/ID.
+The [local example procedures](../../examples/catalog/README.md) serve development and do not define public asset distribution.
+
+No public site URL is provided.
+The [package site](../../site/README.md) contains English and Japanese introductions and fixed demos.
+Text demos load the Player after a playback action.
+HtmlInCanvas image demos use generated video.
+Site inputs, translations, media, displayed code, and notices remain separate from package metadata.
+The [site manifest](../../site/manifest.mjs) owns the listing.
