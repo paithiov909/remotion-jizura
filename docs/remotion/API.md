@@ -1,25 +1,36 @@
 # remotion-jizura API
 
-現在の`0.1.0-alpha.0`の公開入口。root ESM importと公開型を対象とする。
-仕様の根拠は[src/index.ts](../../src/index.ts)とそこからexportされる型。
-導入とComposition登録は[package README](../../README.md)。npm未公開、公開catalog URLも未提供。
+This guide introduces the public root ESM import for `0.1.0-alpha.0`.
+ESM is the JavaScript module format that the package exports.
+The [public entry](../../src/index.ts) and its exported types own exact signatures and fields.
+Use the [package README](../../README.md) for installation and Composition registration.
+The package is not published to npm. A public catalog URL is not available.
 
 ## Reference map
 
-| 対象 | 詳細 |
+| Topic | Owner |
 | --- | --- |
-| Scene/Cut、props、時間、font、Style、Canvas | [Scene reference](REFERENCE-SCENE.md) |
-| parseLines、構造化text、強調、escape、上限 | [Text reference](REFERENCE-TEXT.md) |
-| 18組み込みfactory、params、seed、組み合わせ制約 | [Effects reference](REFERENCE-EFFECTS.md) |
-| caller定義、context、geometry出力、inspection | [Custom/inspection reference](REFERENCE-CUSTOM.md) |
-| sliceGlitch、画像component、Chrome条件 | [Image reference](REFERENCE-IMAGE.md) |
-| catalog fields、検索、local/site境界 | [Catalog reference](REFERENCE-CATALOG.md) |
-| JizuraError、TypeError、font診断 | [Errors reference](REFERENCE-ERRORS.md) |
-| 公開入口・propsと宣言型 | [Public entry](../../src/index.ts)、[public types](../../src/types.ts)。利用ルールは上記の分野別reference |
+| Scene and Cut, time, fonts, Style, and Canvas | [Scene reference](REFERENCE-SCENE.md) |
+| Text, emphasis, escapes, parsing, and limits | [Text reference](REFERENCE-TEXT.md) |
+| Effect selection, seeds, parameters, and composition | [Effects reference](REFERENCE-EFFECTS.md) |
+| Caller definitions, geometry, and inspection | [Custom reference](REFERENCE-CUSTOM.md) |
+| Native image descriptors and browser requirements | [Image reference](REFERENCE-IMAGE.md) |
+| Discovery records, search, and package/site boundaries | [Catalog reference](REFERENCE-CATALOG.md) |
+| Input errors and font diagnosis | [Errors reference](REFERENCE-ERRORS.md) |
+| Exports and public types | [Public entry](../../src/index.ts) and [public types](../../src/types.ts) |
 
-開発commandsとtoolchainは[DEVELOPMENT](DEVELOPMENT.md)、検証境界は[TESTING](TESTING.md)。
+Use [Development](DEVELOPMENT.md) for commands and [Testing](TESTING.md) for evidence boundaries.
+Individual effect facts come from shared definitions through `getEffectCatalog()`.
+Use the references for shared rules rather than a copied parameter inventory.
 
-## SceneとCut
+<a id="sceneとcut"></a>
+
+## Scene and Cut
+
+A Scene draws its declared Cuts on one canvas. A Cut declares text and effects.
+Place the Scene inside a Remotion Composition or Player, and supply its duration.
+Use direct Cuts, arrays, or Fragments as children.
+Put an offsetting `Sequence` around the Scene.
 
 ```tsx
 import {JizuraScene, JizuraCut} from 'remotion-jizura';
@@ -32,79 +43,53 @@ const Scene = () => (
 );
 ```
 
-| Scene prop | 意味・既定 |
-| --- | --- |
-| durationInFrames | 必須、正のsafe整数。Scene自身の長さ |
-| width/height | 正のsafe整数、省略はRemotion video config |
-| seed | uint32、既定20260922、0有効 |
-| font/style | FontSpec/JizuraStyle。下記既定と継承規則 |
-| background | 省略はScene palette.bg、nullは透明 |
-| motionFps | 既定null（毎frame）、指定は有限0より大きくComposition fps以下 |
-| onInspect | font/計測/初回draw後のmeasured snapshot callback |
-| children | 直下Cut、入れ子配列、Fragment。空も許す |
+Read the [Scene collection rules](REFERENCE-SCENE.md#scene-collection) for accepted children and dimensions.
+Use [JizuraSceneProps and JizuraCutProps](../../src/types.ts) for the exact prop types.
+The reserved `treat/bg/cam/fx/trans` fields accept only `undefined` or `null`.
+They do not provide image-effect inputs.
 
-| Cut prop | 意味・既定 |
-| --- | --- |
-| text | 必須、stringまたはParsedChunk |
-| seed | uint32、省略はScene seedと宣言indexから導出 |
-| from/durationInFrames | 整数配置。全from省略なら順次配分 |
-| enterDurationInFrames/exitDurationInFrames | 0以上safe整数、省略は自動。予算D-1 |
-| layout/enter/hold/exit/decor | 下記対応input。undefinedは自動 |
-| font/style | fontは全置換、Styleは定義keyの上書き＋palette key別merge |
-| treat/bg/cam/fx/trans | undefined/nullのみ。新しいeffects propsではない |
+<a id="時間と再現条件"></a>
 
-SceneはRemotion Composition/Player内で使い、fpsをvideo configから得る（正の有限数）。
-Cutは宣言専用でScene外使用/children不可。文字列・DOM・Sequence・portal・任意componentを
-Scene childrenへ置けない。null/undefined/booleanは無視する。
-各Sceneは1出力Canvasを所有する。CSS表示は親に合わせるがdesign解像度へDPRを掛けない。
+## Timing and reproducibility
 
-## 時間と再現条件
+Cut intervals include their first frame and exclude their end frame.
+The Scene uses the local frame from an enclosing `Sequence`.
+If any Cut supplies `from`, every Cut must supply `from` and `durationInFrames`.
 
-Scene/Cutは整数半開区間`[from,end)`。範囲外では背景ごとclearし、空白は基底背景を描く。
-順次配置は指定durationを先に確保し、残りを未指定Cutへ均等配分して余りを宣言順に配る。
-全duration指定時の余りは末尾空白。fromを1つでも指定したら全Cutのfrom/durationが必須。
-非時系列宣言は許すが、重複・混在・不足frame・範囲外・小数はエラー。
+Read [Timing](REFERENCE-SCENE.md#timing) for frame allocation and entrance/exit budgets.
+Read [Motion clock](REFERENCE-SCENE.md#motion-clock) for `motionFps`.
+Fix Cut seeds, effect seeds, inputs, fonts, dimensions, and the browser/backend for repeatable frames.
+Read [Effect seeds](REFERENCE-EFFECTS.md#effect-seeds) for seed derivation and compatibility limits.
 
-外側Sequenceのローカルframeをそのまま使い、開始位置を再加算しない。
-enter+exitは静止1frameを残すD-1予算。明示時間を確保し、自動時間だけ比例縮小する。
-null側は0frameのみ許し、明示0はeffectを保持してそのphaseのapplyを省略する。
-D1は自動入退場0で文字表示。短いdecorの完成姿は保証しない。
-motionFpsはCut選択後の局所秒だけを量子化する。24fps/12指定でon twos相当。
-進行式と既定時間の正確な値は[時間reference](REFERENCE-SCENE.md#時間配分とframe評価)。
+<a id="fontspecとstyle"></a>
 
-Cut seed固定でScene seed/宣言位置から独立。effect seed固定でparams/運動を固定する。
-省略decor seedは配列slotに依存し、他groupには波及しない。
-同入力・font・寸法/fps・定義・browser/backendの同frameは取得順/再mount/cache履歴に依存しない。
-別環境のpixel一致や旧planner/project/seed互換は保証しない。
+## Fonts and Style
 
-## FontSpecとStyle
+The package does not include or fetch fonts.
+Supply a reachable `font.src`, or register the exact font face before mounting the Scene.
+A Cut font replaces the whole Scene font. Cut Style overrides merge defined fields and palette keys.
 
-FontSpecはfamily必須の単一family名、weight整数1..1000（既定700）、style=normal/italic
-（既定normal）、src任意URL。font省略はNoto Sans JP/700/normal。
-fontを同梱/自動取得しない。src指定でloadするか、callerで同じfaceを登録する。
-対象faceのload/存在を確認してから計測する。未登録・失敗・競合・15秒timeoutはE_FONT。
-元fontにないglyphのfallbackは検出できない。
-Cut.fontはScene.src等を継承しない全置換。
-
-JizuraStyleはCSSではない。未知key/nullを拒否、undefinedは欠損。
-Colorは#RGB/#RRGGBBのみ。fontSizeは正の有限design pxでfit上限、trackは0..1 em、leadは0.5..4 em。
-既定lead1.2、emphasisColorは最終palette.accent。
-既定paletteはbg/ink=#111111、fg=#FFFFFF、sub=#B8B8B8、accent=#F5A50C、accent2=#16F4D4、dim=#333333。
-centerの明示params.track→明示Style.track→seed生成trackの優先順。
-Cut palette.bgはScene基底背景を置換しない。強調はglyph色のみを変更する。
+`JizuraStyle` controls canvas drawing and does not accept CSS.
+Read [Fonts and Style](REFERENCE-SCENE.md#fonts-style) for inheritance and values.
+Read [Font diagnosis](REFERENCE-ERRORS.md#font-diagnostics) when preparation fails with `E_FONT`.
 
 ## Parser
 
-`parseLines(raw, {numCuts?: 'auto'})`はreadonly ParsedChunk配列を返すDOM不要の関数。
-空行を無視し、非escape `/`のある行は手動分割、それ以外はscript分類fallbackによるauto。
-数値numCutsはE_NUM_CUTS。`*…*`は非空強調、escapeは`\*`、`\/`、`\\`だけ。
-CRLF/CR→LF、横方向空白→1space。Unicode正規化は行わない。
-emphasisは本文code pointの半開区間、source.line/cutは0始まり、lineTextは元行の正規化済み本文。
-Cutの直接stringは改行を保持し、非escape `/`は禁止。ParsedChunkは再parseしない。
-入力全体100000/1Cut10000 code points、1Scene/parse結果1000Cut。空入力は[]、空Cutは禁止。
-LRC/BPM/metadataの解釈、grapheme/ZWJ組版は行わない。詳細と正確な返却例は[Text](REFERENCE-TEXT.md)。
+`parseLines()` returns structured text without a DOM.
+Use `/` for manual Cut boundaries and `*…*` for emphasis.
+Pass each returned chunk directly to a Cut.
 
-## Effect指定
+The [Text reference](REFERENCE-TEXT.md) owns normalization, escapes, automatic splitting, limits, and an exact output example.
+Use [public text types](../../src/types.ts) for the return structure.
+The parser does not interpret LRC, BPM, audio, or metadata.
+
+<a id="effect指定"></a>
+
+## Effect selection
+
+An effect factory creates a declaration for a Cut.
+Pass a supported ID or its factory declaration to the matching group.
+Omitted groups use automatic candidates. Use `null` for disabled motion and `[]` for disabled decoration.
 
 ```tsx
 import {JizuraCut, center, pop, kasumi} from 'remotion-jizura';
@@ -117,60 +102,43 @@ const still = <JizuraCut text="静止"
   enter={null} hold={null} exit={null} decor={[]} />;
 ```
 
-| group | 自動候補順 | 明示追加 | 無効化 |
-| --- | --- | --- | --- |
-| layout | center | mixed、独自layout | 不可 |
-| enter | pop/wipe（等確率） | slideLeft/spin/fadeStagger/waveIn、独自enter | null |
-| hold | breathe | jitter/wave/orbitSmall/dangle、独自hold | null |
-| exit | drift | shrink、独自exit | null |
-| decor | kasumi/checkerStripから1個（等確率） | brackets、独自decor | [] |
+Read [Effect selection](REFERENCE-EFFECTS.md#effect-selection) for accepted inputs and automatic candidate order.
+Read [Effect composition](REFERENCE-EFFECTS.md#effect-composition) for layers and layout interactions.
+Use `getEffectCatalog()` for individual parameter meaning, bounds, defaults, requirements, and limitations.
+Use `resolveScene()` to inspect actual text/decor parameters after seed resolution.
 
-IDまたはfactory宣言で指定する。decorは最大16個の配列、重複可。
-18文字/decor factoryは`{seed?, params?}`を受け、0/falseを保持する。
-未指定paramsを解決時に補完し、部分固定で他の乱数位置をずらさない。
-宣言生成はDOM/font/Canvas/PRNGへアクセスしない。未知key/不正group/ID/paramsはE_EFFECT。
-無効化にfalse/空文字/auto/none、decorにnullは使えない。
-背面decor→文字→前面decor、同layerは配列順。enter→hold→exitを毎frameのscratchへ適用する。
-詳細なparams範囲、mixed/shrinkのitem制約とedge clipは[Effects](REFERENCE-EFFECTS.md)。
+<a id="独自effectとinspection"></a>
 
-## 独自effectとinspection
+## Custom effects and inspection
 
-`defineLayoutEffect/defineMotionEffect/defineDecorEffect`はcaller定義からfactoryを作る。
-定義をrender外で作り、返された元宣言を対応groupへ渡す。ID文字列/spread/JSONからコードは復元できない。
-scalar schemaはnumber/boolean/enum。metadataにschema/tags/autoSelect=falseがある。
-独自effectは自動抽選へ参加しない。同Sceneの同group/IDの異なる定義やbuiltin置換は禁止。
-同期callbackは純粋なframe/入力依存とし、時計/Math.random/前frame/非同期資源へ依存しない。
+The public `defineLayoutEffect`, `defineMotionEffect`, and `defineDecorEffect` functions create caller-owned factories.
+Keep definitions outside React renders. Pass the original factory declaration to its group.
+Save scalar inputs, import the definition, and call the factory again to reproduce it.
 
-layoutはfont-ready計測helperから本文全体のplacement1..64を返す。
-motionはglyphごとの相対移動/scale/rotation/alpha/hide、decorはCanvas2Dのdraw。
-現在boxは論理境界で回転/clip/fragmentの厳密な可視範囲ではない。
-context/output/phaseの条件は[Custom reference](REFERENCE-CUSTOM.md)。
+`resolveScene()` returns a prepared snapshot without font preparation.
+`onInspect` receives measured geometry after font preparation and the first draw.
+A snapshot is detached data about the Scene. It does not contain executable definitions or a Canvas.
+Read [Custom effects and inspection](REFERENCE-CUSTOM.md) for callbacks, schemas, geometry limits, and an executable inspection example.
 
-`resolveScene(sceneProps, {width,height,fps}, cutPropsArray)`はfont不要でprepared snapshotを返す。
-scenePropsはchildren/onInspectを含めない。`onInspect`は初回draw後のmeasured snapshotへ
-静止box/item情報を追加する。StrictModeでは反復しうる。callback置換だけで再通知しない。
-snapshotはreadonly型のdetached JSON。内部planを変えず、関数/Canvas/私有identityを含まない。
-再現には同じfactoryへ保存scalar入力を渡す。JSONは実行形式でも旧project形式でもない。
+<a id="native画像とcatalog"></a>
 
-## Native画像とcatalog
+## Native image effects and catalog
 
-`sliceGlitch`はSliceGlitchParams＋Remotion共通disabledからEffectDescriptorを作る。
-Cut宣言ではなくCanvasImage.effectsまたは単一HtmlInCanvas.effectsで使う。
-frameはcallerが渡すCut-local整数。前frameに依存せず水平帯をwrapしalphaを保持する2d backend。
-HtmlInCanvas接続は採用Remotion/Chrome/flag条件付きの試作で、Scene/Cutへeffects propを追加しない。
-既定値・範囲と実行要件は[Image reference](REFERENCE-IMAGE.md)。
+A native image descriptor configures a Remotion image effect.
+`sliceGlitch()` returns this descriptor for `CanvasImage.effects` or one `HtmlInCanvas.effects` wrapper.
+The caller supplies frame, fps, and seed. Read the [Image reference](REFERENCE-IMAGE.md) for clocks, defaults, and browser requirements.
 
-`getEffectCatalog()`は19件のfreeze済み利用情報。`searchEffects(query?, entries?)`は
-text/id/name/group/originのAND、source順のreadonly結果を返す。idはNFKC/case-insensitive完全一致。
-実行コードや候補登録ではない。用途タグ/用途filter/visualは廃止済み。
-独自factory.metadata.tagsは定義APIに残る。詳細は[Catalog reference](REFERENCE-CATALOG.md)。
+`getEffectCatalog()` returns frozen discovery records. It does not register executable effects.
+Import each factory explicitly. Caller examples and standard Remotion blur stay outside the package catalog.
+Read the [Catalog reference](REFERENCE-CATALOG.md) for search and the local/site boundaries.
 
-## Errorsと制約
+<a id="errorsと制約"></a>
 
-`JizuraError extends Error`はreadonly code/pathを持つ。message文言は固定しない。
-E_INPUT/E_TEXT/E_NUM_CUTS/E_CHILD/E_NUMBER/E_TIMING/E_EFFECT/E_STYLE/E_FONTを区別する。
-font非同期失敗もpreviewへ伝え、書き出しを失敗させる。
-sliceGlitchのoptionsとsearchEffectsのquery不正はTypeError。詳細は[Errors](REFERENCE-ERRORS.md)。
+## Errors and limitations
 
-重複Cut/transition、grapheme組版、LRC/audio/beat、AE/CEP、全旧effectは対象外。
-1080p文字端差・swangle文字再現性・画像有効時性能は[未解決の技術課題](https://github.com/paithiov909/remotion-jizura/issues/11)。
+`JizuraError` carries a code and input path. Its message text is not fixed.
+Invalid native image options and catalog query keys use `TypeError`.
+Read the [Errors reference](REFERENCE-ERRORS.md) for codes and font failure recovery.
+
+Overlapping Cuts, transitions, grapheme layout, LRC/audio/beat input, AE/CEP, and all legacy effects are outside the current contract.
+[Issue #11](https://github.com/paithiov909/remotion-jizura/issues/11) tracks 1080p text edge differences, swangle text reproducibility, and image-effect performance.

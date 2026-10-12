@@ -1,33 +1,32 @@
 # Effect discovery (current alpha contract)
 
-From the repository root, run the existing Player server:
+Run the Player server from the repository root:
 
 ```sh
 npm run player -- --host 127.0.0.1 --port 3108
 ```
 
-Open `http://localhost:3108/?catalog`. The list contains twelve built-in text/decor
-effects, the package's native sliceGlitch, three caller-owned definitions,
-and standard Remotion blur. The latter four require their explicit imports; the
-package catalog does not register them. Unported legacy effects are outside executable search.
+Open `http://localhost:3108/?catalog`.
+The local [presentation table](presentation.ts) selects 17 drawing entries.
+It selects twelve built-in text/decor effects, native sliceGlitch, three caller definitions, and standard Remotion blur.
+The package catalog also contains implementations without local drawings.
+Caller definitions and standard blur require explicit imports. The package does not register them.
+Unported legacy effects are outside executable search.
 
-Search by name/ID/description text, group or implementation origin. Click a
-candidate to inspect its description, conditions, limitations and parameters,
-then seek/play the embedded real Player. The initial frame is its representative
-frame. “描画例を開く” opens a drawing preview. Original seven-effect links select
-the matching catalog entry via `?catalog&effect=group%2Fid`; no retired review route is used. Custom entries show the same three
-definitions together. Native-image links select glitch or standard mode, while
-their representative movie shows the combined image-effects example. It is not an
-isolated movie for either effect.
+Search by name/ID/description, group, or implementation origin.
+Select an entry to read requirements, limits, and parameters, then seek or play its real Player.
+The initial frame is the representative frame.
+The drawing link opens its preview. Original seven-effect links use `?catalog&effect=group%2Fid`.
+They do not use a retired review route.
+Custom entries show all three caller definitions together.
+Native image links choose glitch or standard mode. Their movie shows the combined image example, not an isolated effect.
 
-`getEffectCatalog()` returns thirteen deeply frozen, serializable package entries.
-`searchEffects(query?, entries?)` filters those by default; pass `exampleCatalog`
-from `entries.tsx` to include caller examples and standard blur. All filters must match.
-`id` is an exact NFKC/case-insensitive match, `name` a substring of ID/name,
-`text` whitespace-separated AND substrings of ID/name/description/group/origin/backend/
-execution requirements/constraints. `group` and `origin` use exact enum values.
-Source order is retained. There is no ranking or automatic registration.
-Import the appropriate factory and use its actual types to execute an effect.
+`getEffectCatalog()` returns frozen package discovery records.
+`searchEffects()` uses them by default. Pass `exampleCatalog` from [entries.tsx](entries.tsx) to search local drawing entries.
+The shared [development adapter](metadata.ts) supplies package/caller/standard facts.
+`entries.tsx` filters those facts by the local presentation keys.
+Read the [Catalog reference](../../docs/remotion/REFERENCE-CATALOG.md) for record fields, matching rules, order, and English text-query compatibility.
+Import each actual factory and its public types to execute an effect.
 
 ```tsx
 import {getEffectCatalog, searchEffects} from 'remotion-jizura';
@@ -37,27 +36,20 @@ const caller = searchEffects({origin: 'caller-example'}, exampleCatalog);
 const image = searchEffects({id: 'io.jizura.sliceGlitch'}, getEffectCatalog());
 ```
 
-The catalog has no `tags/moods/movements/uses/suitability` fields or
-`tags/uses/conditions` query filters. Unknown query keys throw `TypeError`.
-Custom `factory.metadata.tags` is not copied into catalog search.
-`conditions` describes factual execution requirements,
-not preview size/text/seed or suitability categories. Every entry has a backend.
-Package metadata contains no `visual` field or site asset/route. Local drawings use
-[`presentation.ts`](presentation.ts), keyed by `group/id`, and the local-only `CatalogExample` type.
-Static-site inputs, media and rights belong outside package metadata.
+Edit English implementation facts in their shared definitions, then inspect `getEffectCatalog()` and this derived view.
+Use `resolveScene()` for actual text/decor defaults after seeds resolve.
+Native image defaults remain in descriptors.
+Read [Porting](../../docs/remotion/PORTING.md#addition-order-and-shared-sources) for source ownership and fixed/seeded or input/editor distinctions.
+Catalog data does not create executable declarations.
 
-`CatalogEntry.parameters` distinguishes seeded omitted built-in values from fixed
-schema defaults. For built-ins, use `resolveScene` to obtain actual values, or set
-all options explicitly. `usage: "ignored"` means a legacy shared parameter is
-accepted but has no effect here. Kasumi uses n/right; checkerStrip uses
-v/right/low/accent. Seeds are factory options, not those shared params.
-Numeric `bounds: "input"` describes accepted bounds; `exclusiveMax` covers r<1.
-`bounds: "editor"` is an editor range: standard blur radius is required and finite,
-its schema says 0–100/default40, and the visual example passes 4 explicitly.
-Neither a catalog record nor its default values are an executable declaration.
+The catalog has no suitability/tag filters or public preview routes.
+Unknown query keys throw `TypeError`. Custom `factory.metadata.tags` stays in the custom definition API.
+Package metadata contains no `visual` field.
+Local drawings use [presentation.ts](presentation.ts) and the local `CatalogExample` type.
+Static-site listing, inputs, media, and translations belong to the separate [site workflow](../../site/README.md).
 
-The local Vite server serves generated MP4s through `/catalog-media/stageNN/file.mp4`.
-Generate them with the existing commands when missing:
+Local Vite middleware serves generated MP4s at `/catalog-media/stageNN/file.mp4`.
+Generate missing media through these commands:
 
 ```sh
 node tests/catalog-samples.mjs
@@ -65,12 +57,11 @@ node tests/custom-browser.mjs --all
 node tests/image-effects-browser.mjs --all
 ```
 
-These need the stage04 Noto Sans JP font, Chrome and ffmpeg; see the
-[fixed drawing prerequisites](../review/README.md) and [native image prerequisites](../image-effects/README.md).
-The media route is local development middleware, not an asset-distribution system.
-Static production builds do not bundle these ignored movies.
+These commands need the fixed font, Chrome, and ffmpeg.
+Read [fixed drawings](../review/README.md) and [native image prerequisites](../image-effects/README.md).
+This route serves local development only. Static production builds do not bundle ignored movies.
 
-Focused catalog checks:
+Use these catalog checks when their scope is required:
 
 ```sh
 npm run check
@@ -80,21 +71,24 @@ node tests/catalog-browser.mjs --all
 node tests/consumer-validation.mjs
 ```
 
-`catalog-browser.mjs` requires generated movies. Generate movies first on a clean checkout. Both modes check all17 metadata/presentation records and origin/group/text filters.
-Only the selected previews/links/frames and their movies run in focused mode;
-`--all` checks all17. Selected raw pixels are compared with the original components
-in the same current browser. Backend differences do not establish a general pixel tolerance.
-It writes PNGs/UI screenshots and metadata to ignored `artifacts/remotion/stage17/catalog/`
-and does not adopt new baselines. The consumer checks the real tarball's new search API/types without rendering or requiring the stage07 report.
-Optional consumer drawing uses explicit selectors; see [validation boundaries](../../docs/remotion/TESTING.md).
+`catalog-browser.mjs` requires generated movies. Generate them first on a clean checkout.
+Both modes inspect all local metadata/presentation entries and origin/group/text filters.
+Focused mode draws only selected previews and inspects their links/frames/movie bytes.
+`--all` draws every local entry.
+Selected raw pixels compare with the original components in the same current browser.
+Backend differences do not establish a general tolerance.
+Ignored PNGs, screenshots, and metadata use `artifacts/remotion/stage17/catalog/`.
+Captures do not automatically become baselines.
+The consumer checks actual tarball search APIs/types without drawings or the stage07 report.
+Read [Testing](../../docs/remotion/TESTING.md) for optional consumer drawing selectors.
 
 ## Drawing entries
 
-The current example catalog has17 entries: package13 (seven automatic text/decor effects, native slice,
-explicit-only mixed/slideLeft/shrink/jitter/brackets), caller3 and standard blur1.
-The five explicit-only entries route to [FirstEffectBatch](../batch/README.md). Generate its five
-single-effect movies and combined movie with `node tests/batch-consumer.mjs --all`.
-The shrink preview/movie also uses breathe. `catalog-browser.mjs --all` verifies
-all17 real previews against fresh original examples and writes evidence to
-`artifacts/remotion/stage17/catalog/`.
-The media handler accepts only authored stage08/09/10/13 movie paths.
+The 17 local entries include package drawings, three caller examples, and one standard blur example.
+The six additional explicit motion implementations remain outside this presentation set.
+The first five explicit-only entries use [FirstEffectBatch](../batch/README.md).
+Generate its five single-effect movies and combined movie with `node tests/batch-consumer.mjs --all`.
+The shrink preview/movie also uses breathe. It is not isolated shrink.
+`catalog-browser.mjs --all` compares local previews with fresh original examples and writes stage17 evidence.
+The media handler accepts only authored stage08/09/10/13 paths.
+Listing, media preparation, package completion, publication, and human viewing remain separate.

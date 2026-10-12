@@ -28,7 +28,7 @@ Read [docs/remotion/API.md](docs/remotion/API.md) for the detailed API reference
 Place a font file at `public/NotoSansJP.ttf` in your Remotion application.
 The package does not include or fetch fonts.
 
-The [repository font guide](docs/remotion/DEVELOPMENT.md#比較フォントとpreview) names the font for comparisons and its OFL license notice.
+The [repository font guide](docs/remotion/DEVELOPMENT.md#comparison-font-and-preview) names the font for comparisons and its OFL license notice.
 
 A Scene draws its Cuts on one canvas.
 
@@ -106,7 +106,7 @@ Gaps show the Scene background. Frames outside the Scene clear the canvas.
 The Scene uses the local frame from its enclosing Sequence directly.
 A local frame counts from the start of the Sequence.
 At 24fps, `motionFps={12}` repeats each motion pose for two frames without delaying Cut switches.
-Read the [timing and phase rules](docs/remotion/REFERENCE-SCENE.md#時間配分とframe評価) for details.
+Read the [timing and phase rules](docs/remotion/REFERENCE-SCENE.md#timing) for details.
 
 An effect factory is a function that creates an effect declaration.
 Choose effect IDs or factories for your Cuts. Set only the parameters that you need.
@@ -130,21 +130,26 @@ To control local changes, fix the Cut seeds, effect seeds, and parameters.
 The order of decoration effects affects omitted seeds.
 Use `enter={null} exit={null} hold={null} decor={[]}` to disable motion and decoration.
 
-Read the [effect reference](docs/remotion/REFERENCE-EFFECTS.md) for parameter bounds and limits.
+Read the [effect reference](docs/remotion/REFERENCE-EFFECTS.md) for shared selection, seed, and composition rules.
+Use `getEffectCatalog()` for individual parameter bounds, defaults, and limits.
+Use `resolveScene()` for actual text/decor defaults after seed resolution.
 
 ## Further use
 
 Use these references for additional features:
 
-- Read the [API entry and all public exports](docs/remotion/API.md) for component properties, declarations, and the reference map.
+- Read the [API guide and public source types](docs/remotion/API.md) for component properties, declarations, and the reference map.
 - Read [Text parsing](docs/remotion/REFERENCE-TEXT.md) for manual `/` boundaries, `*emphasis*`, escapes, and automatic splitting.
 - Read [Custom effects and inspection](docs/remotion/REFERENCE-CUSTOM.md) to define factories and inspect results with `resolveScene` and `onInspect`.
-- Read [Native image effects](docs/remotion/REFERENCE-IMAGE.md) for `sliceGlitch` with `CanvasImage` or one `HtmlInCanvas` wrapper and experimental browser requirements.
+- Read [Native image effects](docs/remotion/REFERENCE-IMAGE.md) for descriptors, caller clocks, and `CanvasImage` or one `HtmlInCanvas` wrapper.
 - Read [Catalog/search](docs/remotion/REFERENCE-CATALOG.md) for search by ID, name, text, group, or origin and explicit factory imports.
 - Read [Errors](docs/remotion/REFERENCE-ERRORS.md) for error codes, paths, and font diagnosis.
 
 Use the [development guide](docs/remotion/DEVELOPMENT.md) for repository setup, preview commands, and package testing.
 Use the [documentation guide](docs/remotion/README.md) to find related references.
+Read [Porting](docs/remotion/PORTING.md) for shared definitions and effect additions.
+Read the [site guide](site/README.md) for manifest-selected demos and Japanese translation review.
+Technical completion, listing, publication, and human viewing are separate.
 Routine package tests are separate from tests of selected effects, sources, and drawings.
 
 ## License

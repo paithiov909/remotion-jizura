@@ -1,161 +1,192 @@
-# 旧effectのsource監査：固定対象と記録手順
+<a id="旧effectのsource監査固定対象と記録手順"></a>
 
-担当Issueで指定された単位IDのsourceを調査し、JSONと要約をローカル作業ファイルへ保存する。
-結果・進捗・引き継ぎはGitHub Issueで管理する。resultsはgit管理しない。
+# Legacy effect source audits: fixed targets and records
 
-## 固定対象
+Investigate the slice assigned by its Issue. Save JSON and a summary as local work files.
+GitHub Issues own results, progress, and handoff. Results are not tracked by git.
+This procedure describes the frozen audit contract. It does not update historical results to newer implementation sources.
 
-- [manifest](manifest.json)：`legacy-effects-v1`、通常860件＋特殊layout/title・interludeの2件。
-  通常23単位＋特殊1単位。style/fontは含めない。group/indexは旧registryの順序、indexは0始まり。
-  `slices[].keys`が担当の全IDであり、境界のIDや名前から対象を再選定しない。
-- source revision：`6ba3ace2a97069ac226c6108b59a0b4eb5161113`。
-  manifest SHA256：`beae55d5d2465fbf09744e296fee1838126f124487cc05407b545550bce9a396`。
-  [hashファイル](manifest.sha256)でbyte固定し、旧/currentの追跡対象source129本を`sourceFiles`で固定する。
-- 各entryの`source`はfile・symbol（IDまたは代入先）・1始まりの行範囲。
-  通常は定義objectの範囲。`exit/slideOutL`・`exit/slideOutR`はfactoryへの代入位置なので、
-  その位置から`slideOut`を読む。callback/helperの完全な依存図ではない。
-- `historicalAnnotation`は[固定対象の注釈](../../../scripts/legacy-catalog-rules.mjs)を保全する。
-  粗分類・source-reviewed・dispositionは入力資料の履歴field。
-  今回のA〜Dや調査進捗に変換しない。group単位の延期も個別のD判定ではない。
-- `implementation`は12件が`ported`。`enter/slideL`の公開名は`slideLeft`。
-  未移植の`publicName`は旧注釈の候補名を含み得るため、将来の公開名確定と扱わない。
-  native `sliceGlitch`を旧`fx/slice`の移植済みにしない。
+<a id="固定対象"></a>
 
-manifest/hash/schemaは共通の固定契約。各単位の調査担当は変更しない。
-sourceや現在の能力が変わった場合、旧manifestを上書きして検査を通さず、集約担当へ返す。
-対象集合の変更は別versionのmanifest、source再固定だけでも新versionと結果の再照合が必要。
-文書・調査結果だけのcommitではHEADが変わってもよい。固定revisionがHEADの祖先で、
-固定sourceのbyteが一致することを検査する。129本はlegacyの補助コードも含む保守的な固定範囲。
-新しい未追跡sourceを根拠にする場合も先に共通snapshotを再設計する。
+## Fixed targets
 
-## 読む順序
+The [manifest](manifest.json) defines `legacy-effects-v1`: 860 ordinary effects and the two special layouts title/interlude.
+It contains 23 ordinary slices and one special slice. Style/font are excluded.
+Group/index follow the old registry order. Indices start at zero.
+`slices[].keys` defines every assigned ID. Do not reselect targets from names or boundary IDs.
 
-1. 担当keyの定義位置を開き、登録を確認する。
-   [effects/index](../../../legacy/jizura/effects/index.ts)、
-   [registry](../../../legacy/jizura/effects/registry.ts)、
-   [初期化](../../../legacy/jizura/engine/index.ts)でpack・登録順・special・組み込み分岐を追う。
-   一括登録、`reg`/`fx`/`bgReg`/`trReg`等の別名、factory戻り値、登録後のflags付与も読む。
-2. `plan`/`render`/`apply`/`draw`/`get`などのcallbackを読み、
-   alias、closure、共有factory、`J.member`の定義と間接呼出へ進む。
-   `fx`のbuiltinにはcallbackがなく、rendererのdispatcherが原型になる。
-   [旧layouts](../../../legacy/jizura/effects/core/layouts.ts)の`mainDraw`/`drawFx`と
-   [旧text](../../../legacy/jizura/engine/text.ts)の文字計測・item描画まで追う。
-3. [planner](../../../legacy/jizura/engine/planner.ts)と
-   [renderer](../../../legacy/jizura/engine/renderer.ts)で実際の使用箇所を確認する。
-   絶対/局所時間、入退場duration、beat/event、前後Cut、alpha、device pixels、scratch再利用を区別する。
-   `sets`/旧font・audio・DOM等へ依存する場合はそのsourceも読む。
-4. 現在の[宣言](../../../src/types.ts)、[custom型](../../../src/custom-types.ts)、
-   [geometry](../../../src/canvas/geometry.ts)、[mixed](../../../src/canvas/mixed.ts)、
-   [frame作成](../../../src/canvas/frame.ts)、[effect描画](../../../src/canvas/effect-frame.ts)、
-   [custom描画](../../../src/canvas/custom-frame.ts)、[custom配置](../../../src/canvas/custom-layout.ts)、
-   [motion](../../../src/effects/motion.ts)、[decor](../../../src/effects/decor.ts)、
-   [native画像effect](../../../src/effects/slice-glitch.ts)と比較する。
-   不足が内部経路か公開callbackのどちらにあるかを記録する。
-5. 動的登録、`Date.now`/`performance.now`/`Math.random`、非seed乱数、DOM/font/audio、
-   closureのmutable state、前frame履歴、scratch/cacheの再利用を確認する。
-   固定frame・逆seek・再生成で成立するか、意図した適応で解消できるかを調査として記録する。
+The fixed source revision is `6ba3ace2a97069ac226c6108b59a0b4eb5161113`.
+The manifest SHA-256 is `beae55d5d2465fbf09744e296fee1838126f124487cc05407b545550bce9a396`.
+The [hash file](manifest.sha256) fixes exact bytes.
+`sourceFiles` fixes 129 tracked old/current source files, including a conservative set of legacy helpers.
 
-`rg`を入口に手読みする。inventoryの`helperHints`は直接の`J.member`だけで、
-alias/closure/間接呼出の根拠にならない。AST locatorも定義位置の照合用であり、依存解析器ではない。
-現行sourceにある静的登録形式を扱い、ID/name/groupの一致と定義位置の一意性を要求する。
-依存解析toolの評価・導入をsource監査の前提にしない。
+Each entry's `source` gives file, symbol, and one-based line range.
+Usually this is the definition object.
+`exit/slideOutL` and `exit/slideOutR` point to factory assignments. Follow those positions to `slideOut`.
+These locations do not give a complete callback/helper dependency graph.
 
-## 判定基準
+`historicalAnnotation` preserves [fixed annotations](../../../scripts/legacy-catalog-rules.mjs).
+Its rough classification, source-reviewed, and disposition fields are historical inputs.
+Do not convert them into A–D or investigation progress. A postponed group does not classify each effect as D.
+The frozen `implementation` field marks 12 entries as `ported`.
+The public name for `enter/slideL` is `slideLeft`.
+Unported publicName values can contain old candidate names. They do not settle future public names.
+Native `sliceGlitch` does not mark old `fx/slice` as ported.
 
-各effectの主分類は1つ。`progress`と移植済み状態は別に持つ。
+Manifest/hash/schema are the shared frozen contract. Slice owners do not change them.
+If sources or capabilities change, return the mismatch to the summary owner rather than overwriting the manifest.
+A changed target set or refrozen source snapshot requires a new version and comparison against existing results.
+Documentation/result commits can change HEAD if the fixed revision remains an ancestor and fixed source bytes match.
+Before citing new untracked sources, redesign the shared snapshot.
 
-| classification | 条件と必須記録 |
+<a id="読む順序"></a>
+
+## Reading order
+
+A source audit follows definitions through their callers and dependencies.
+Use the legacy graph for navigation when `legacy/graphify-out/graph.json` exists.
+Run `graphify query "<question>" --graph legacy/graphify-out/graph.json` for the legacy portion.
+The graph does not cover current package sources. Read those separately.
+
+1. Open each assigned definition and follow registration through [effects/index](../../../legacy/jizura/effects/index.ts), [registry](../../../legacy/jizura/effects/registry.ts), and [initialization](../../../legacy/jizura/engine/index.ts).
+   Read pack order, special/built-in branches, bulk registration, aliases such as `reg/fx/bgReg/trReg`, factory results, and later flags.
+2. Read `plan/render/apply/draw/get` callbacks, then aliases, closures, shared factories, `J.member` definitions, and indirect calls.
+   Built-in `fx` entries use renderer dispatch rather than callbacks.
+   Follow [old layouts](../../../legacy/jizura/effects/core/layouts.ts) `mainDraw/drawFx` and [old text](../../../legacy/jizura/engine/text.ts) measurement/item drawing.
+3. Follow actual calls in the [planner](../../../legacy/jizura/engine/planner.ts) and [renderer](../../../legacy/jizura/engine/renderer.ts).
+   Separate absolute/local time, entrance/exit duration, beat/events, adjacent Cuts, alpha, device pixels, and scratch reuse.
+   Read dependent `sets`, old fonts, audio, or DOM sources where applicable.
+4. Compare current [declarations](../../../src/types.ts), [custom types](../../../src/custom-types.ts), [geometry](../../../src/canvas/geometry.ts), and [mixed](../../../src/canvas/mixed.ts).
+   Read [frame creation](../../../src/canvas/frame.ts), [effect drawing](../../../src/canvas/effect-frame.ts), [custom drawing](../../../src/canvas/custom-frame.ts), and [custom layout](../../../src/canvas/custom-layout.ts).
+   Include [motion](../../../src/effects/motion.ts), [decor](../../../src/effects/decor.ts), and [native image](../../../src/effects/slice-glitch.ts).
+   Record whether gaps lie in internal paths or public callbacks.
+5. Inspect dynamic registration, wall clocks, `Math.random`, unseeded randomness, DOM/font/audio inputs, mutable closures, frame history, and scratch/cache reuse.
+   Record feasibility under fixed frames, reverse seeks, recreation, and intended adaptation as investigation findings.
+
+Use `rg` for source discovery, then read the code.
+Inventory `helperHints` contains only direct `J.member` references. It does not prove alias, closure, or indirect dependencies.
+The AST locator compares definition positions. It is not a dependency analyzer.
+It supports existing static registration forms and requires matching ID/name/group and unique positions.
+Audits do not require installing a new dependency analysis tool.
+
+<a id="判定基準"></a>
+
+## Classification criteria
+
+Give each assessed effect one primary classification.
+Keep progress and ported status separate.
+These are source judgments, not implementation or drawing evidence.
+
+| Classification | Required basis |
 | --- | --- |
-| A | 現在の内部rendererまたはcustom callbackで主要表現を扱える。共通契約拡張は不要。既存能力の出典と適応を示す |
-| B | geometry、paint hook、font metrics、bg/camera、複数入力等の不足が具体的。`missingCapabilities`と依存先の`dependencies`を示す |
-| C | Remotionのcustom effects/custom presentations/既存標準機能等の候補が、内部Canvas移植より適切。`remotion`で方式・候補・選定理由・接続条件を示す |
-| D | 運用依存、重複、非決定的状態、audio/旧planner依存等から見送る。理由と`reconsiderWhen`を示す |
+| A | Current internal renderer or public callback can express the main behavior without a shared contract extension. Cite capabilities and adaptations |
+| B | A concrete gap in geometry, paint hooks, font metrics, background/camera, multiple inputs, or another capability. Record missingCapabilities and dependencies |
+| C | A concrete Remotion extension or standard feature fits better than internal Canvas porting. Record method, candidate, reasons, and connection conditions in remotion |
+| D | Defer because of operational dependencies, duplication, nondeterministic state, audio/old planner dependencies, or similar limits. Record reasons and reconsiderWhen |
 
-CanvasImage/HtmlInCanvasは接続方法、Composition/Sequenceは構成・時間制御であり、
-それらを使うだけでCとはしない。現行能力の不足だけならBも検討する。
-Cは`custom-effect`/`custom-presentation`/`standard-effect`/`standard-presentation`/
-`other-extension`から方式を選ぶ。候補は将来API名ではなく実装先や既存機能を識別する文字列。
-`target`/`alpha`/`backend`/`timing`/`inputs`を記入し、無関係な項目は理由付きで「非該当」とする。
-利用上の利点と内部Canvas案との比較はreasonに書く。配布単位・API・依存追加は集約・移植Issueで決める。
+CanvasImage/HtmlInCanvas are connection methods. Composition/Sequence provide composition and time control.
+Their use alone does not justify C. For missing current capabilities, also consider B.
+For C, select `custom-effect`, `custom-presentation`, `standard-effect`, `standard-presentation`, or `other-extension`.
+Identify a concrete implementation target or existing feature rather than an invented future API name.
+Fill `target/alpha/backend/timing/inputs`. Explain fields that do not apply.
+In reason, compare the benefit against the internal Canvas approach.
+Summary/porting Issues decide distribution, APIs, and dependency additions.
 
-`uninvestigated`は未調査（分類null・確度uninvestigated）。
-`insufficient`は調査したが判断不足（分類null・不足情報と次作業が必要）。
-`assessed`だけA〜Dを持つ。判断不足をDへ押し込まない。
-確度low/medium/highは根拠の網羅性の自己評価で、技術検証や目視採用を意味しない。
+`uninvestigated` requires classification null and confidence uninvestigated.
+`insufficient` means investigation lacks a decision. Keep classification null and record missing information and next work.
+Only `assessed` entries carry A–D. Do not force uncertain entries into D.
+Confidence low/medium/high measures the author's source coverage judgment.
+It does not prove technical validation or visual acceptance.
 
-## JSONと要約の契約
+<a id="jsonと要約の契約"></a>
 
-[構造schema](result.schema.json)はJSON Schema2020-12。
-[validator](../../../scripts/validate-effect-audits.mjs)はこのschemaで使う型/enum/const/anyOf/
-required/additionalProperties/items/uniqueItems/minLength/minItems/minimum/patternを検査し、
-さらに以下の意味・対象・source制約を検査する。一般用途のJSON Schema実装ではない。
+## JSON and summary contract
 
-トップにはschemaVersion、manifestVersion/hash、sourceRevision、sliceId、全担当entriesを持つ。
-entriesはmanifestの担当順序と完全一致。未知fieldを追加しない。
+The [result schema](result.schema.json) uses JSON Schema 2020-12.
+The [validator](../../../scripts/validate-effect-audits.mjs) supports the schema's type/enum/const/anyOf and required/additionalProperties rules.
+It also supports items/uniqueItems/minLength/minItems/minimum/pattern and the source/coverage rules below.
+It is not a general JSON Schema implementation.
 
-| entry field | 内容 |
+Top-level fields include schemaVersion, manifestVersion/hash, sourceRevision, sliceId, and all assigned entries.
+Entries must exactly match the assigned manifest order. Do not add unknown fields.
+
+| Entry field | Content |
 | --- | --- |
-| key / progress / classification / confidence | 固定group/ID、進捗、主分類、調査確度 |
-| implementation | manifestからコピーする既存移植状態・公開名・証拠。調査で変更しない |
-| mainExpression / reason | 原型の主要表現と主分類の根拠。主観的な用途タグにしない |
-| sources | file/symbol/line/endLine/role。固定snapshot内のfile、実在行、範囲内にsymbolがあること |
-| dependencies / missingCapabilities | 間接helper/呼出先/契約依存と、具体的な不足能力。配列が空なら確認して不要だったことをreasonへ書く |
-| remotion | C専用のmethod/candidate/reason/conditions。C以外はnull、代替案はalternativesへ |
-| alternatives / consolidationTargets | 標準代替・別方式と、統合候補の既存key。担当外は参照だけで結果を変更しない |
-| adaptations / comparisonFocus | 意図した旧版との差、比較する時間/seed/glyph/item/alpha/入力等。描画を実行した結果とは扱わない |
-| uncertainties / nextActions / reconsiderWhen | 不足情報、次に必要な調査/検証/実装作業、Dの再検討条件（D以外null） |
+| key / progress / classification / confidence | Fixed group/ID, progress, primary classification, investigation confidence |
+| implementation | Existing status, public name, and evidence copied from the manifest. Do not update during investigation |
+| mainExpression / reason | Original main behavior and classification basis, without subjective suitability tags |
+| sources | File/symbol/line/endLine/role within the frozen snapshot. Symbol must occur inside a valid range |
+| dependencies / missingCapabilities | Indirect helpers/callers/contracts and concrete gaps. If empty, explain why none are needed |
+| remotion | C-only method/candidate/reason/conditions. Null otherwise. Put alternatives in alternatives |
+| alternatives / consolidationTargets | Standard replacements/other methods and existing consolidation keys. Refer to other slices without editing their results |
+| adaptations / comparisonFocus | Intended old/new differences and time/seed/glyph/item/alpha/input comparisons. No claim of executed drawings |
+| uncertainties / nextActions / reconsiderWhen | Missing information, next investigation/validation/implementation, and D reconsideration conditions. reconsiderWhen is null outside D |
 
-assessedでは割当定義の全範囲を含むdefinition出典、callbackまたはbuiltin-dispatcher、
-caller、capabilityの各roleを必須とする。helperは依存がある場合に加える。
-同じ範囲に複数roleを付けてもよい。insufficientも担当定義の出典・理由・不足情報・次作業が必要。
-未調査draftは空fieldを許すが、完了モードでは未調査を拒否する。
-validatorは記録の整合性を検査し、出典の内容が分類を裏付けるかまでは認定しない。集約Issueで精査する。
+Assessed entries need a definition citation covering the full assigned definition.
+They also need callback or built-in-dispatcher, caller, and capability roles.
+Add helper roles for dependencies. Multiple roles can cite the same range.
+Insufficient entries still need definition citations, reasons, missing information, and next work.
+Draft uninvestigated entries can have empty fields. Complete mode rejects them.
+The validator proves record consistency. The summary Issue assesses whether source content supports classifications.
 
-resultsにJSONがない単位は未調査として表示する。固定manifestに可変statusを混ぜない。
-draftがあっても分類件数に加えない。
-短い要約は指定された`.md`へ下記項目を記入する。全体完了の判定には全24JSONと要約、
-未調査0件が必要。判断不足は残数と追調査を明示すれば単位調査の引継ぎ可能で、分類全体完了とは区別する。
+A slice without result JSON appears uninvestigated. Do not add mutable status to the manifest.
+Drafts do not count as classifications.
+Use the assigned summary `.md`. Whole-audit completion requires all 24 JSON/summary pairs and zero uninvestigated entries.
+A slice can hand off insufficient entries with explicit counts and follow-up work.
+That does not complete every classification.
 
-## 作業要約の項目
+<a id="作業要約の項目"></a>
 
-- 単位ID、manifest version/hash、source revision、担当JSONのpath。
-- 担当件数とA/B/C/D/判断不足/未調査の件数（合計一致）。
-- 主要source/caller/capability、共通拡張と対象key、統合候補、Cの方式・接続条件。
-- 判断不足key、不足情報、狭い追調査、Dの再検討条件。
-- 正確な検査command・結果、証拠の範囲、次の集約・検証作業。
+## Work summary fields
 
-source調査・schema確認と、実装・font計測・描画・採用判断を区別する。
-共通文書へ状態表や結果ログを追記せず、Issueコメントへ渡す。
+Record these fields in the assigned summary and Issue:
 
-## 実行方法
+- Record slice ID, manifest version/hash, source revision, and result JSON path.
+- Record assigned count and A/B/C/D/insufficient/uninvestigated counts with equal totals.
+- Record main sources/callers/capabilities, shared extensions and keys, consolidation, and C methods/connection conditions.
+- Record insufficient keys, missing information, narrow follow-up, and D reconsideration conditions.
+- Record exact commands/results, evidence limits, and next summary/validation work.
 
-repository rootで環境に導入済みのNode.jsとroot依存を使用する。通常package CIへ監査を追加しない。
+Separate source/schema evidence from implementation, font measurement, drawing, and acceptance.
+Keep shared guides free of progress tables and result logs.
+Use Issue comments for those records.
+
+<a id="実行方法"></a>
+
+## Execution
+
+Use installed Node.js and root dependencies from the repository root.
+Run frozen-source checks in a matching checkout.
+Do not add audits to routine package CI.
 
 ```sh
-# 固定sourceと対象の照合・現在のローカル結果を途中集計。
+# Compare fixed sources/targets and summarize available local results.
 node scripts/validate-effect-audits.mjs
-# 担当雛形。親directoryを作成し、既存fileは上書きしない。
+# Create an assigned draft and its parent directory. Keep existing files.
 node scripts/validate-effect-audits.mjs --init=layout-01 --output=docs/remotion/effect-audits/results/layout-01.json
-# 担当完了。Markdown要約と未調査0件を要求。判断不足は残せる。
+# Require the assigned summary and zero uninvestigated entries. Insufficient entries can remain.
 node scripts/validate-effect-audits.mjs --slice=layout-01 --require-complete
-# 明示した別のignored JSONを検査（要約存在検査は省略）。
+# Inspect another ignored JSON. This skips summary existence checks.
 node scripts/validate-effect-audits.mjs --slice=layout-01 --result=artifacts/remotion/audits/layout-01.json
-# 全24単位をIssueから復元した後、全JSON/要約・未調査0件を検査。
+# After restoring all 24 slices, require all JSON/summaries and zero uninvestigated entries.
 node scripts/validate-effect-audits.mjs --require-complete
-# source/schemaとIssue保存・復元ツールの独立した検査。
+# Separate source/schema and Issue archive/restore tool checks.
 node scripts/test-effect-audits.mjs
 node scripts/test-effect-audit-issues.mjs
 ```
 
-results directoryがないcheckoutは全単位未調査として扱う。ローカルで結果がないことは、
-GitHub上のタスクが未着手であることを意味しない。進捗はIssueを確認する。
-`--init`の出力は担当結果pathまたはignored `artifacts/remotion/`内に限定する。
-不足/出典エラーやsource snapshotの不一致は非zero終了。未知の結果fileも拒否する。
+Without a results directory, all local slices appear uninvestigated.
+Missing local files do not prove that GitHub tasks are unstarted. Read their Issues.
+`--init` only writes assigned result paths or ignored `artifacts/remotion/` paths and does not overwrite files.
+Missing evidence, invalid sources, snapshot mismatches, and unknown result files fail with a nonzero exit.
 
-## Issueへの保存と復元
+<a id="issueへの保存と復元"></a>
 
-GitHub CLI `gh`の認証と当repositoryのIssue読取・書込権限を用意する。
-担当子Issueのtitleには `21-<sliceId>` が必要。以下の番号は担当Issueに置き換える。
+## Issue archives
+
+Authenticate GitHub CLI `gh` with read/write access to this repository's Issues.
+The assigned child Issue title must include `21-<sliceId>`.
+Replace the example Issue number with the assigned number.
 
 ```sh
 node scripts/effect-audit-issues.mjs publish --slice=layout-01 --issue=12
@@ -163,24 +194,27 @@ node scripts/effect-audit-issues.mjs restore --slice=layout-01 --issue=12
 node scripts/validate-effect-audits.mjs --slice=layout-01 --require-complete
 ```
 
-publishは固定source/schemaと担当完了を検査し、JSON・Markdownの原文をgzip＋Base64で
-40,000文字以下の分割コメントへ保存する。最後に読みやすい要約・検査結果・SHA256・
-分割コメントIDを持つ完了記録を投稿する。同じ内容は再利用し、途中失敗は再実行できる。
-完了記録のない投稿は引き継ぎ完了としない。
+Publish first makes sure that fixed sources, schema, and slice completion match.
+It archives exact JSON/Markdown as gzip plus Base64 comments of at most 40,000 characters.
+The final record contains a readable summary, results, SHA-256, and chunk comment IDs.
+Identical content is reused. Interrupted publication can be rerun.
+Without a final completion record, archive handoff is incomplete.
 
-restoreは全コメントをページ取得して最新の完了記録を選び、分割の欠落・破損・slice・
-SHA256とsource/schemaを確認してmanifest所定のJSON/Markdownへ復元する。
-同じ内容の既存fileはそのまま使い、異なるfileは上書きせずエラーにする。
-異なる作業版がある場合は担当者が内容を比較し、必要な版を退避してから復元する。
-復元と完了モード検査を確認して子Issueを閉じ、親Issueと集約Issueへ受け渡す。
-元の要約に古い作業pathや手順がある場合、現在の進め方はIssue本文とこの文書を使う。
+Restore reads all comment pages and selects the latest complete record.
+It makes sure that chunks, slice IDs, hashes, sources, and schema match before restoring manifest-defined paths.
+Identical local files are reused. Different existing files cause an error instead of an overwrite.
+If a different work version exists, compare it and move the required version aside before restoring.
+After restore and complete-mode validation, close the child Issue and hand off to parent/summary Issues.
+Use the current Issue and this guide when an archived summary contains old paths or procedures.
 
-manifestの再固定は個別監査で行わない。将来version検討用の候補は次で生成できる：
+Individual audits do not refreeze the manifest.
+For a separately designed future version, generate a candidate with this command:
 
 ```sh
 node scripts/create-effect-audit-manifest.mjs --output=artifacts/remotion/audits/candidate
 ```
 
-生成scriptはsourceのcommitを確認し、登録・定義位置をNode TypeScript strip/Acornで照合する。
-experimental警告はあり得るが計測・描画は行わない。後のHEADではsourceRevisionが変わるため、
-候補を自動採用せず別versionと既存結果の再照合を設計する。
+The generator checks the source commit and compares registrations/definition positions through Node TypeScript stripping and Acorn.
+Experimental warnings can occur. It does not measure fonts or render.
+Later HEAD produces a different sourceRevision.
+Do not automatically adopt a candidate. Design a new version and compare existing results separately.

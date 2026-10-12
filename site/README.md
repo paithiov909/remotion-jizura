@@ -1,16 +1,23 @@
-# パッケージサイト
+<a id="パッケージサイト"></a>
 
-パッケージ紹介と固定モーションデモを、日本語・英語で提供する静的サイト。
-文字/decor/独自定義のデモは、詳細ページで再生を押したあとにPlayerとfontを読み込む。
-HtmlInCanvasを使う画像デモは生成済みMP4を配信し、閲覧者のブラウザでは実行しない。
-紹介・カテゴリ・検索結果は静止画のみ。初期言語は日本語。
-公開URLはまだなく、Pagesのdeployは別途行う。
+# Package site
 
-## clean checkoutから生成
+This static site presents the package and fixed motion demos in Japanese and English.
+Text/decor/caller demos load Player and fonts after a visitor presses Play on a detail page.
+HtmlInCanvas image demos serve generated MP4s. They do not execute in the visitor's browser.
+Home, categories, and search results use still images. Japanese is the initial language.
+A public URL is not available. Pages deployment is separate work.
 
-repository rootで実行する。Node/npmは依存が対応するものを使用し、プロジェクトではpinしない。
-Chrome、ffmpeg/ffprobeとRemotionが必要とするruntime libraryを用意する。
-Chromeの場所を変えるときは`JIZURA_BROWSER`を設定する。
+<a id="clean-checkoutから生成"></a>
+
+## Build from a clean checkout
+
+Run from the repository root with Node.js and npm versions supported by dependencies.
+The project does not pin these tools.
+Install Chrome, ffmpeg/ffprobe, and the runtime libraries that Remotion needs.
+Set `JIZURA_BROWSER` if Chrome uses another path.
+Read [Translation review](#translation-review) before site checks or builds.
+The accepted translation/listing implementation is a prerequisite for this workflow.
 
 ```sh
 npm ci
@@ -20,65 +27,112 @@ npm run site:build
 npm run site:test
 ```
 
-初回は固定revision/hashのNoto Sans JPとOFLを取得する。既存の検証reportは不要。
-生成・cacheは`.cache/catalog-site/`、静的成果物は`artifacts/remotion/catalog-site/`。
-動画・ポスター・font・生成したHTML/TSX/manifestはignoredで、Gitにもtarballにも含めない。
-Noto Sans JPは生成物の`media/OFL.txt`とともに配信する。
+The first media run fetches Noto Sans JP and OFL at a fixed revision/hash.
+Historical validation reports are not required.
+Cache/generated inputs use `.cache/catalog-site/`. Static output uses `artifacts/remotion/catalog-site/`.
+Movies, posters, fonts, and generated HTML/TSX/manifests are ignored and excluded from Git and the tarball.
+Distribute Noto Sans JP with `media/OFL.txt`.
 
 ```sh
-# 対象のポスターと、video方式の場合だけ動画を生成する。
+# Generate selected posters and movies only for video-mode demos.
 npm run site:media -- --key=enter/pop,image/io.jizura.sliceGlitch
-# 入力・実装・font・encodingが一致する媒体は再利用する。
+# Reuse media with matching inputs, implementation, font, and encoding.
 npm run site:build -- --base=/
 npm run site:test
-# Pagesのrepository subpathを既定値とする。
+# The Pages repository subpath is the default base.
 npm run site:build -- --base=/remotion-jizura/
 npm run site:dev -- --base=/
 ```
 
-`site:dev`も先に媒体生成が必要。`site:build`は欠落・古い入力・hash不一致の媒体を拒否する。
-エラーで示されたkeyを再生成する。共有描画source/lockfileの変更は全デモを無効化する。
-生成は順次実行する。16GB hostではChrome/render/build確認を重ねない。
-生成を通常package check/CIの前提にはしない。
+`site:dev` also requires prepared media.
+`site:build` rejects missing media, stale inputs, and hash mismatches.
+Regenerate the keys named in its error.
+Shared drawing source or lockfile changes invalidate every demo's media.
+Run generation in sequence. The media tool records render concurrency 1.
+On the 16GB host, do not overlap Chrome, rendering, or builds.
+Media generation is not a prerequisite for routine package checks or CI.
 
-## デモを追加・更新
+<a id="デモを追加更新"></a>
 
-1. `manifest.mjs`へ安定した`group/id`、日英の名前・説明、固定入力/params、代表frame、
-   `player`または`video`、例の種別と権利情報を記入する。現在は全件単独。
-2. package metadataはbuild時の`getEffectCatalog()`から取得する。
-   caller/標準Remotionの追加は`metadata.ts`で実装元と条件を記入する。
-   サイトのURL・翻訳・mediaをpackage metadataへ混ぜない。
-3. `source.mjs`で実行デモと表示コードを同時に生成する。
-   独自定義は現在の`examples/custom/effects.tsx`のfactoryを使い、Sceneは新設した固定入力で作る。
-   表示コードには必要なcaller定義も含まれ、そのままComposition/Playerへ渡せる。
-4. `notesEn`、`parameterDescriptionsEn`と必要な日英UIを更新する。
-   新しいkeyは媒体selector、静的URL、生成モジュールへ自動で反映される。
-   掲載集合を変更した場合は`tools.mjs`/`test.mjs`の件数・分類の明示契約も更新する。
-5. `site:check`→対象`site:media`→`site:build`→`site:test`を実行する。
+## Add or update a demo
 
-原則として一つのeffectだけを有効にし、補助layoutは固定する。
-組み合わせを追加するときはmanifestの例種別と画面表示を同時に拡張し、単独例として表示しない。
-将来のRemotion拡張でも、普通のブラウザで実行できるものはPlayer、HtmlInCanvas等の特殊環境が
-必要なものはvideoを選ぶ。大きな媒体をsource repositoryへ追加する運用にはしない。
+The [site manifest](manifest.mjs) selects listed demos.
+Listing does not mean publication to a public URL.
+The current listing contains 17 demos. Other package implementations remain unlisted.
+A package implementation needs no Japanese translation or media until it is selected for site listing.
 
-## 出力と確認
+1. Add a stable `group/id` to `manifest.mjs`, with fixed inputs/parameters, representative frame, media mode, example intent, and rights.
+   Use `player` for ordinary browser execution and `video` for special requirements such as HtmlInCanvas.
+   Current demos are single-effect examples.
+2. Read implementation facts from `getEffectCatalog()` through [metadata.ts](metadata.ts).
+   Caller examples and standard blur come from the shared [development adapter](../examples/catalog/metadata.ts).
+   Change shared English facts at their owning definition, then inspect the derived catalog/site view.
+   Keep URLs, media, and translations outside package metadata. Read dependency descriptors for image schemas.
+3. Use [source.mjs](source.mjs) to generate the executable demo and displayed code together.
+   Reuse [caller factories](../examples/custom/effects.tsx) with the demo's fixed Scene inputs.
+   Display required caller definitions so that the code works in a Composition or Player.
+4. Edit English demo/UI text at its owning source and review Japanese translations through [Translation review](#translation-review).
+   Keep implementation parameter facts in shared definitions, not copied site parameter inventories.
+   New manifest keys feed media selectors, static URLs, and generated modules.
+5. Run `site:check`, selected `site:media`, `site:build`, and `site:test` in sequence.
+   Make sure that every listed key has an identity, source, complete translations, code, and current media.
+   Do not require the manifest to list every implemented package effect.
 
-`ja/`と`en/`、各カテゴリと`catalog/<group>/<id>/`に個別のHTMLを生成する。
-JavaScriptが無効でも紹介・説明・コード・リンクはHTMLで読める。検索とPlayerはJavaScriptが必要。
-`.nojekyll`、media、bundleを含む出力directoryだけをHTTP配信でき、Viteのmiddlewareは不要。
+Use one primary effect with fixed supporting layout.
+For combined examples, extend manifest intent and visible labeling together. Do not label them as isolated effects.
+Keep large media outside the source repository.
+Technical package completion, listing, publication, and human viewing remain separate states.
 
-`build.json`はsource revision/fingerprint、掲載データ、生成入力・font hash・媒体hashを持つ。
-source revisionはbuild時のHEADで、描画sourceの未commit変更もsource fingerprintに含む。
-媒体ごとのrevisionは生成時のHEADであり、fingerprintを実装一致の検査に使う。
-コード・公開リンク・font URLは指定baseを使う。`localhost`や`/catalog-media`には依存しない。
+## Translation review
 
-`site:check`は型・掲載デモの翻訳/parameter/code/source対応を検査する軽い入口。
-`site:test`は直近buildに対し、全HTML/リンク、Playerと動画、deferred通信、検索/言語、
-失敗/再試行、スマートフォン幅、キーボードをChromeで確認する。
-結果とスクリーンショットはignored `artifacts/remotion/catalog-site-tests/`。
-媒体/fontの取得失敗はポスターを残して再試行できる。デモmoduleの取得失敗はページ再読み込みで回復する。
-別engineの検査は自動化していないため、Firefox/WebKitは別途確認して実施範囲をPRへ記録する。
-この確認はサイトの閲覧・配信の証拠であり、legacyとのpixel一致や全環境の描画保証ではない。
+English sources own implementation facts, demo text, and site UI.
+Japanese translations belong in `site/locales/ja.json` after its accepted implementation.
+Effect/field keys identify messages. Each value is `{text, sourceHash}`.
+`sourceHash` is SHA-256 of the exact English text in UTF-8.
+Do not duplicate structural parameter data in translations.
 
-公開時には、媒体生成から静的出力のPages artifact配布へ接続する。
-repositoryのpublic化、Pages設定/deploy、npm公開はこのbuild commandでは行わない。
+The [Japanese translation task](https://github.com/paithiov909/remotion-jizura/issues/49) delivers `site:i18n:extract` and `site:i18n:check`.
+These commands are not available in the current package scripts.
+Until that implementation is accepted, current manifest/copy text and `notesEn`/`parameterDescriptionsEn` remain transitional sources.
+Current site checks still contain fixed-count/all-implementation assertions. That task replaces them with manifest identity, source, and completeness checks.
+The procedures below require that accepted implementation. They do not claim current translation freshness or a passing site build.
+
+After those interfaces are available, review translations in this order:
+
+1. Edit the owning English source once, then run `npm run site:i18n:extract`.
+   The command writes current English messages and hashes to an ignored cache.
+2. Read each changed listed message and update its Japanese text in `site/locales/ja.json`.
+   After review, record the matching sourceHash. Do not refresh hashes automatically when English changes.
+3. Run `npm run site:i18n:check` and `npm run site:check`.
+   The translation check rejects missing, empty, or stale translations for listed demos and site UI.
+   Production site builds also require current translations. Unlisted effects do not need translations.
+
+[Integrated acceptance](https://github.com/paithiov909/remotion-jizura/issues/50) exercises these commands after the translation implementation is accepted.
+Changing prose alone does not provide translation, runtime, media, browser, or publication evidence.
+
+<a id="出力と確認"></a>
+
+## Outputs and inspection
+
+The build generates `ja/`, `en/`, category pages, and `catalog/<group>/<id>/` detail HTML.
+Descriptions, code, and links remain readable without JavaScript. Search and Player need JavaScript.
+Serve the output directory containing `.nojekyll`, media, and bundles over HTTP.
+Vite middleware is not required.
+
+`build.json` records source revision/fingerprint, listed data, generated inputs, font hashes, and media hashes.
+A fingerprint is a hash of the relevant source inputs.
+The build source revision is HEAD. Uncommitted drawing sources contribute to its fingerprint.
+Each media revision is HEAD at capture time. Fingerprints establish implementation correspondence.
+Code, public links, and font URLs use the selected base path.
+They do not depend on `localhost` or `/catalog-media`.
+
+`site:check` is the lightweight type/listing/translation/parameter/code/source entry after the prerequisites above.
+`site:test` inspects all HTML/links, Player/video, deferred requests, search/language, failures/retries, phone width, and keyboard behavior in Chrome.
+Its reports and screenshots use ignored `artifacts/remotion/catalog-site-tests/`.
+A media/font failure keeps the poster and permits retry.
+A failed demo module load recovers through page reload.
+Firefox/WebKit are not automated. Record any separate browser inspection in the pull request.
+This proves site viewing/serving only. It does not prove legacy pixel equality or rendering in every environment.
+
+For publication, connect media generation and static output to a Pages artifact workflow authorized by its Issue.
+Build commands do not change repository visibility, configure/deploy Pages, or publish npm packages.

@@ -1,18 +1,18 @@
-# 開発ガイド
+<a id="開発ガイド"></a>
 
-[文書案内](README.md)、[ユーザーREADME](../../README.md)、
-[現行API](API.md)。commandsはすべてrepository rootから実行する。
-担当Issueの範囲で作業し、source/fixturesを保持する。
+# Development guide
 
-## Setupと出力
+Read the [documentation index](README.md), [package README](../../README.md), and [API guide](API.md).
+Run commands from the repository root. Work within the assigned Issue, and preserve sources and fixtures.
+A fixture is a fixed input for a comparison.
 
-パッケージ紹介・モーションの静的サイトは[siteガイド](../../site/README.md)を参照する。
-`site:media`で媒体を独立生成し、`site:build`でignoredの`artifacts/remotion/catalog-site/`へ出力する。
-既存Player middlewareや過去の描画reportは不要。公開URLは未提供。
+<a id="setupと出力"></a>
 
-環境に導入済みのNode.js/npmとroot lockfileを使う。Node/npmのバージョンは固定しない。
-依存パッケージのNode互換性要件は満たす必要がある。CIでは最新リリースのNodeを使う。
-React/React DOM19.3.0、Remotion関連4.0.532を使う。
+## Setup and outputs
+
+Use installed Node.js and npm versions that the dependencies support.
+The project does not pin these tools. CI uses the latest Node release.
+Use the root lockfile with React/React DOM `19.3.0` and Remotion packages `4.0.532`.
 
 ```sh
 npm ci
@@ -22,26 +22,34 @@ npm run check
 npm run check:consumer
 ```
 
-| command | 範囲 |
+| Command | Scope |
 | --- | --- |
-| typecheck | source/examples/compile-only型のstrict TS/TSX |
-| build | root distへESM JavaScript/d.ts。React/Remotionはexternal |
-| check / test | 共通契約・全factoryの軽い利用可能性。font/geometryはmock/stub |
-| check:consumer | 外部実tarballのimport/types/exports/全emitted import境界、描画0枚 |
-| check:legacy | 保全した旧アプリの型/契約/build。実Adobeではない |
-| spike:build / spike:test | 保全したspikeのbuild/VM/muxer/AE mock。実Adobeではない |
+| `typecheck` | Strict TypeScript for sources, examples, and compile-only cases |
+| `build` | ESM JavaScript and declarations in root `dist/`. React and Remotion stay external |
+| `check` / `test` | Shared contracts and lightweight factory availability with mocked fonts and geometry |
+| `check:consumer` | Real external tarball imports, types, exports, and all emitted imports. Zero drawings |
+| `check:legacy` | Retained app types, contracts, and build. No real Adobe execution |
+| `spike:build` / `spike:test` | Retained prototype build, VM, muxer, and AE mocks. No real Adobe execution |
 
-通常11ファイルと対象指定の個別式/描画/consumerの選択は[TESTING](TESTING.md)。
-旧アプリは`legacy/jizura/`にありroot依存を共有する。npm workspaceでも別install先でもない。
+Use [Testing](TESTING.md) for the routine file list and selected formula, drawing, and consumer checks.
+A consumer is an application that installs the package.
+The retained app in `legacy/jizura/` shares root dependencies. It is not an npm workspace or a separate install.
 
-root `dist/`はpackage buildだけ。HTML/bundle、PNG/movie、reports、ZIP/tarballは
-ignored `artifacts/remotion/`（旧アプリ生成物はlegacy dist）へ置く。
-比較font/OFLは入力用のignored `.cache/remotion/fonts/`へ分離する。
-実行コード/公開型はretained legacyやexamples/testsをimportしない。
+Root `dist/` contains package build output only.
+Keep HTML, bundles, PNGs, movies, reports, ZIPs, and tarballs in ignored `artifacts/remotion/`.
+The retained app uses its legacy dist directory.
+Keep comparison fonts and OFL in ignored `.cache/remotion/fonts/`.
+Runtime code and public types do not import retained legacy code, examples, or tests.
+
+The [site guide](../../site/README.md) describes static package pages and motion demos.
+`site:media` generates media separately. `site:build` writes ignored `artifacts/remotion/catalog-site/`.
+The static site does not need Player middleware or historical drawing reports.
+A public URL is not available.
 
 ## Local tarball
 
-公開npm install commandはまだ提供しない。ローカルalphaを作る場合：
+A tarball is the package archive that another application installs.
+To create the local alpha, run these commands:
 
 ```sh
 npm ci
@@ -49,89 +57,107 @@ mkdir -p artifacts/remotion/package
 npm pack --pack-destination artifacts/remotion/package
 ```
 
-`prepack`がbuildする。pack内容はdist/README/LICENSE/manifestで、詳細docsや例は含まない。
-別アプリへこのtgzとexact peersをinstallする手順は[ユーザーREADME](../../README.md)。
-`npm pack --dry-run`は内容確認用。packはnpm公開/releaseではない。
-GitHub sourceはprivate。Pages公開・npm公開は、それぞれ指定されたIssueで扱う。
+`prepack` builds the package. The archive contains dist, README, LICENSE, and the package manifest.
+It does not include detailed guides or examples.
+Use the [package README](../../README.md#install-the-local-alpha) to install it with exact peers in another application.
+Use `npm pack --dry-run` to inspect its contents.
+Packing does not publish a release.
+GitHub source is private. Assigned Issues own Pages and npm publication.
 
-## 比較フォントとpreview
+<a id="比較フォントとpreview"></a>
 
-固定比較fontはNoto Sans JP可変TTF、weight700/normal（StaticOverrideは400）。
-開発用helperが固定revision `295d98a7a0c17c68f1341eaeea354e7960ea70d3`からfontとOFLを取得し、
-両方のSHA256を検証する：
+## Comparison font and preview
+
+The fixed comparison font is the Noto Sans JP variable TTF, weight 700, normal style.
+`StaticOverride` uses weight 400.
+The helper fetches the font and OFL from revision `295d98a7a0c17c68f1341eaeea354e7960ea70d3`.
+It makes sure that both SHA-256 hashes match:
 
 ```sh
 npm run prepare:assets
 ```
 
-期待SHA256：`c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`。
-再配布時はOFLを保持する。packageはこのfontを同梱/自動取得しない。
-Player、Studio、fontを使う描画harnessは起動時に同じhelperを呼ぶ。
-`artifacts/`を削除してもfont入力には影響しない。`.cache/`も削除可能で、
-次の起動時に再取得する（初回/削除後はネットワーク接続が必要）。
-cacheがあればオフラインで再利用でき、hash不一致はエラーとして停止する。
-通常check/描画0枚のconsumerと無指定/一覧/`--plan`では取得しない。
-採取環境、GL/swangle/取得経路、許容条件は[PORTING](PORTING.md)を使う。
+The expected font SHA-256 is `c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`.
+Keep OFL when redistributing the font. The package does not include or fetch it.
+Player, Studio, and font drawing harnesses use the same helper at startup.
+A harness is a program that runs controlled comparisons.
+
+Deleting `artifacts/` does not remove font inputs.
+If `.cache/` is deleted, the next startup fetches them again and needs network access.
+A valid cache works offline. A hash mismatch stops the command.
+Routine checks, zero-drawing consumers, usage lists, and `--plan` do not fetch fonts.
+Use [Porting](PORTING.md#comparison-types) for backend, capture, and tolerance conditions.
 
 ```sh
 npm run player -- --host 127.0.0.1 --port 3108
-# 別terminalでStudioを必要とするとき：
+# If Studio is needed, use a separate terminal:
 npm run studio -- --port=3107
 ```
 
-Playerは`http://localhost:3108/`、catalogは`/?catalog`。
-[固定catalog](../../examples/catalog/README.md)、[caller例](../../examples/custom/README.md)、
-[画像例](../../examples/image-effects/README.md)、[batch例](../../examples/batch/README.md)を使える。
-通常Studio entryは`examples/studio-entry.tsx`、描画entryは`examples/index.tsx`。
-ReviewWorkbenchは[固定描画fixture](../../examples/review/README.md)。
-公開catalog URLは未提供。local media middlewareとignored動画は静的配布の実装ではない。
+Player runs at `http://localhost:3108/`. Open `/?catalog` for the [local catalog](../../examples/catalog/README.md).
+The [caller](../../examples/custom/README.md), [image](../../examples/image-effects/README.md), and [batch](../../examples/batch/README.md) examples also use this server.
+The Studio entry is `examples/studio-entry.tsx`. The rendering entry is `examples/index.tsx`.
+[ReviewWorkbench](../../examples/review/README.md) supplies fixed drawing fixtures.
+Local media middleware and ignored movies do not provide a public catalog.
 
-Studio/still/render commandsは先にbuildする。CLIが必要とするbrowser/runtime librariesを用意する。
-local Chrome指定を省くとRemotionがHeadless Shellを取得する場合がある。
-空Sceneだけはfont不要。Remotion CLIを直接使う文字例は`npm run prepare:assets`を実行し、
-上のpublic directoryとstaticFile名を一致させる。
-E_FONTでは[入力・解決URLと修復手順](REFERENCE-ERRORS.md)を確認する。
+Studio, still, and render commands build first.
+Install the browser and runtime libraries that Remotion CLI needs.
+Without an explicit local Chrome path, Remotion can fetch Headless Shell.
+EmptyScene needs no font. For text through direct CLI commands, run `npm run prepare:assets` first.
+Match the public directory and `staticFile()` name.
+Use [font diagnosis](REFERENCE-ERRORS.md#font-diagnostics) for input URLs, resolved URLs, and recovery.
 
-## 選択した書き出しと検証
+<a id="選択した書き出しと検証"></a>
 
-16GB hostではChrome/build/renderを重ねない。stillは逐次実行する。
-例のframe80を必要とする場合：
+## Selected exports and validation
+
+On the 16GB host, run Chrome, builds, and rendering in sequence. Run stills one at a time.
+For frame 80 of the example, use these commands:
 
 ```sh
 npm run build
 npm run prepare:assets
 npm exec -- remotion still examples/index.tsx LyricsDemo artifacts/remotion/stage07/example.png --frame=80 --public-dir=.cache/remotion/fonts --browser-executable=/usr/bin/google-chrome
-npm exec -- remotion render examples/index.tsx LyricsDemo artifacts/remotion/stage07/example.mp4 --public-dir=.cache/remotion/fonts --browser-executable=/usr/bin/google-chrome
+npm exec -- remotion render examples/index.tsx LyricsDemo artifacts/remotion/stage07/example.mp4 --concurrency=1 --public-dir=.cache/remotion/fonts --browser-executable=/usr/bin/google-chrome
 ```
 
-`npm run still`/`render`はEmptySceneをartifacts/remotion/still.png、empty.mp4へ出力する。
-`JIZURA_BROWSER`はoptional harnessのChrome path、`JIZURA_STUDIO_URL`は稼働Studio URLを指定する。
-個別動画検証harnessはsystem ffmpeg/ffprobeも必要。外部consumerはnpm registry/cacheが必要で、
-`JIZURA_NPM_CACHE`でcacheを指定できる。描画consumerは別途font/旧report等を要求するためTESTINGを読む。
+For video commands, set render concurrency explicitly.
+The example render command uses `--concurrency=1`.
+`npm run still` writes EmptyScene to `artifacts/remotion/still.png`.
+`npm run render` writes it to `artifacts/remotion/empty.mp4`. Pass `-- --concurrency=1` on this host.
+
+`JIZURA_BROWSER` sets the optional harness Chrome path.
+`JIZURA_STUDIO_URL` sets the URL of a running Studio.
+Video harnesses need system ffmpeg/ffprobe.
+External consumers need npm registry access or a cache. Set `JIZURA_NPM_CACHE` to choose that cache.
+Drawing consumers also need fonts and sometimes historical reports. Read [Testing](TESTING.md#consumer-drawings).
 
 ```sh
 npm run test:effect -- --effect=slideLeft
 npm run validate:effect -- --case=slideLeft --stills-only
 ```
 
-新effectを通常CIへ全件描画として追加しない。対象case/batchは[TESTING](TESTING.md)、
-技術完了・個別比較・catalog掲載引継ぎは[PORTING](PORTING.md)と
-[記録template](PORT-REVIEW-TEMPLATE.md)。人間へのレビュー依頼/回答待ちは完了条件ではない。
+Keep new effect drawing checks selected by case or batch. Do not add exhaustive rendering to routine CI.
+Use [Porting](PORTING.md) and the [record template](PORT-REVIEW-TEMPLATE.md) for technical completion and listing handoff.
+Human review requests and replies are separate from technical completion.
 
-文書のみならlocal links/anchorsと`git diff --check`、README例の型確認を行う。
-build path変更なら通常check/legacy/spikeを行う。型/mock、実font/Chrome、PNG比較、
-Remotion render/Studio/Player、consumer、人間の採用判断を別の証拠として記録する。
-MP4の圧縮差をPNG一致と混同しない。旧fixture/baselineを成功のために更新しない。
+For documentation changes, make sure that local links, fragments, and examples remain accurate.
+Run `git diff --check` and typecheck public examples.
+For build path changes, run routine, legacy, and prototype checks.
+Record type/mocks, real fonts/Chrome, PNG comparisons, render/Studio/Player, consumers, and human approval as separate evidence.
+Lossy MP4 differences do not establish PNG equality. Preserve existing fixtures and baselines.
 
-## 作業記録と生成物
+<a id="作業記録と生成物"></a>
 
-`artifacts/`は再生成可能な作業出力で、テストの恒久的な入力置場にはしない。
-bundle、preview、Player build、decode途中のframesは確認後に削除できる。
-比較元として指定したrunの画像/入力/結果、catalogの参照動画、未解決問題の観測画像は、
-必要な確認が終わるまで保持する。古い生成reportを使う任意consumer/Studio比較では、
-削除後に対応するworkspace描画を再実行してから比較する（[TESTING](TESTING.md)）。
+## Work records and artifacts
 
-タスクの範囲・状態・引き継ぎは[GitHub Issues](https://github.com/paithiov909/remotion-jizura/issues)を使う。
-実行command、観測結果、証拠の範囲、残るリスクはIssueコメントまたはPR本文へ残す。
-文書には現在の契約・手順・制約を記載し、実施ログやbatchメモを追加しない。
-監査JSON/要約はignored作業ファイルで、[Issue保存・復元手順](effect-audits/README.md#issueへの保存と復元)に従う。
+`artifacts/` holds reproducible work output. Do not use it for permanent test inputs.
+After inspection, bundles, previews, Player builds, and intermediate decoded frames can be deleted.
+Keep comparison inputs/results, catalog movies, and unresolved-problem images until the required comparisons finish.
+If an optional consumer or Studio check needs a deleted report, rerun its workspace drawing harness first.
+
+[GitHub Issues](https://github.com/paithiov909/remotion-jizura/issues) own scope, status, and handoff.
+Record commands, observed results, evidence limits, and risks in Issue comments or pull requests.
+Guides describe current contracts and procedures. Keep run logs and batch histories in Issues.
+Audit JSON and summaries are ignored work files.
+Use the [Issue archive procedure](effect-audits/README.md#issue-archives) to save and restore them.

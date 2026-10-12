@@ -1,17 +1,22 @@
-# remotion-jizura 文書案内
+<a id="remotion-jizura-文書案内"></a>
 
-- [利用開始](../../README.md)：導入、Composition、フォント、effect指定。
-- [API](API.md)：現在の公開契約と分野別reference。[公開入口](../../src/index.ts)と[公開型](../../src/types.ts)に正確なexportと型を定義。
-- [開発](DEVELOPMENT.md)：setup、Player/Studio、pack、生成物の保存先。
-- [検証](TESTING.md)：通常契約、公開consumer、対象指定の個別検証。
-- [移植](PORTING.md)：追加手順、比較条件、技術完了と掲載の受け渡し。
-- [batch実行](BATCH-WORKFLOW.md)：対象と共通拡張の依存をIssueで追い、実装・掲載を順次進める手順。
-- [監査](effect-audits/README.md)：固定manifest/schema、source調査、結果の保存・復元。
+# remotion-jizura documentation
 
-タスクの範囲・状態・結果・引き継ぎは[GitHub Issues](https://github.com/paithiov909/remotion-jizura/issues)で管理します。
-作業を始めるときは担当Issueと、その対象に必要な現行reference/sourceを参照してください。
-変更ファイル、実行した確認、観測結果、残るリスクはIssueコメントまたはPR本文へ記録します。
-文書は現在のAPI・手順・制約が変わった場合に更新し、タスク履歴や状態表を追加しません。
+Use these guides for the current package and contributor procedures:
 
-過去の完了済みタスク・計画・検証記録の原文は[履歴資料一覧](https://github.com/paithiov909/remotion-jizura/issues/36)のpermalinkから参照できます。
-過去資料の手順・状態は保存時点のもので、現在の開発には上記の現行ガイドと担当Issueを使ってください。
+- Read the [package README](../../README.md) for installation, a Composition, fonts, and effect selection.
+- Read the [API guide](API.md) for shared contracts and the reference map. The [public entry](../../src/index.ts) and [public types](../../src/types.ts) own exports and signatures.
+- Read [Development](DEVELOPMENT.md) for setup, Player, Studio, packaging, and output paths.
+- Read [Testing](TESTING.md) for routine contracts, external package checks, and selected effect comparisons.
+- Read [Porting](PORTING.md) for effect additions, comparison conditions, technical completion, and site handoff.
+- Read [Batch workflow](BATCH-WORKFLOW.md) for selection, shared capability dependencies, implementation, and listing.
+- Read [Source audits](effect-audits/README.md) for the fixed manifest, source investigation, and result archives.
+- Read the [site guide](../../site/README.md) for listed demos, English sources, and Japanese translation review.
+
+[GitHub Issues](https://github.com/paithiov909/remotion-jizura/issues) own task scope, status, results, and handoff.
+Before work, read the assigned Issue and the current references and sources that its scope needs.
+Record changed files, commands, observed results, evidence limits, and remaining risks in the Issue or pull request.
+Update guides when current contracts or procedures change. Keep task histories and status tables in Issues.
+
+The [historical document index](https://github.com/paithiov909/remotion-jizura/issues/36) links to archived tasks, plans, and evidence.
+Those records describe their saved source and environment. Use current guides and the assigned Issue for new work.
