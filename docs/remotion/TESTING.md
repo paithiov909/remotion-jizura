@@ -26,13 +26,23 @@ It also contains `effects.test.mjs`, `custom.test.mjs`, `image-effects.test.mjs`
 Node uses mocked fonts and measurement stubs. A few representative contracts cover the shared renderer.
 The `no-legacy.mjs` module hook rejects direct and indirect old reference imports.
 
-CI runs routine checks, the zero-drawing consumer, retained legacy/prototype checks, and pack dry-run.
+CI runs routine checks, the zero-drawing consumer, documentation links, translations, site structure, retained legacy/prototype checks, and pack dry-run.
 The legacy app retains its own tests. These do not restore old comparisons to routine Remotion tests.
 
 Individual assertions live in `effects-individual.test.mjs`, `batch-individual.test.mjs`, `catalog-individual.test.mjs`, and `image-effects-individual.test.mjs`.
 They also live in `text-individual.test.mjs` and `scene-plan-individual.test.mjs`.
 `port.test.mjs` belongs to the individual harness.
 Do not run these files through a root glob. The selected runner chooses test names and catalog IDs.
+
+## Documentation links
+
+Run `npm run check:docs` from the repository root.
+The command inspects local links in current documentation and root, example, and site READMEs.
+The command checks paths, explicit HTML anchors, heading fragments, and link references.
+It checks protected source paths as link targets without changing those files.
+It ignores code blocks and external URLs. It does not fetch fonts, prepare media, or render.
+Heading fragments retain Japanese compatibility anchors and use numbered suffixes for repeated headings.
+Failure fixtures run with the same command. Export coverage and generated documents are outside this check.
 
 <a id="対象選択"></a>
 

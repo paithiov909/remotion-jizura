@@ -164,7 +164,7 @@ async function media(args) {
   try {
     for (const demo of pending) {
       console.log(`Rendering ${demo.key}`);
-      const common = {serveUrl, browserExecutable, chromiumOptions, puppeteerInstance: browser, logLevel: 'error'};
+      const common = {serveUrl, browserExecutable, chromiumOptions, puppeteerInstance: browser, concurrency: 1, logLevel: 'error'};
       const composition = await selectComposition({...common, id: assetStem(demo.key).replaceAll('.', '-')});
       await renderStill({...common, composition, frame: demo.frame, imageFormat: 'png', output: path.join(publicDir, demo.poster)});
       if (demo.movie) {

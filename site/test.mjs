@@ -3,6 +3,8 @@ import {readFile, writeFile, mkdir, stat, readdir} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {sourceHref} from './links.mjs';
 import {openBrowser} from '@remotion/renderer';
 import {demos, routes} from './manifest.mjs';
 import {search, pageNumber} from './search.mjs';
@@ -24,6 +26,10 @@ await assert.rejects(validateMedia({...built, demos: [{...built.demos[0], poster
 for (const demo of built.demos) {
   assert.equal(built.media[demo.key].fingerprint, fingerprint(built, demo));
   assert.notEqual(fingerprint(built, {...demo, frame: demo.frame + 1}), built.media[demo.key].fingerprint, 'Changed representative frame must invalidate media');
+  for (const asset of [demo.poster, demo.movie].filter(Boolean)) {
+    const bytes = await readFile(path.join(output, asset));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), built.media[demo.key].assets[asset], `Built media hash mismatch: ${asset}`);
+  }
   const poster = await readFile(path.join(output, demo.poster));
   assert.equal(poster.readUInt32BE(16), 640); assert.equal(poster.readUInt32BE(20), 360);
   if (demo.movie) {
@@ -60,7 +66,7 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const host = `http://127.0.0.1:${server.address().port}`;
 await mkdir(reportDir, {recursive: true});
 let browser;
-const report = {base, sourceRevision: built.sourceRevision, staticPages: 0, checkedLinks: 0, previews: [], failures: [],
+const report = {base, sourceRevision: built.sourceRevision, staticPages: 0, checkedLinks: 0, previews: [], bilingualPages: [], failures: [],
   browsers: {chrome: null, otherEngine: 'Not exercised by this runner; Firefox/WebKit playback remains unverified.'}};
 try {
   const links = new Set();
@@ -117,9 +123,9 @@ try {
   await page.evaluate(() => document.querySelector('[data-locale-switch]').click());
   await waitFor(() => document.documentElement.lang === 'en', 'language switch');
   assert.ok(page.url().includes('q=no-such-motion') && page.url().includes('group=enter') && page.url().includes('origin=builtin'));
-  for (const demo of built.demos) {
-    console.log(`Checking ${demo.key}`);
-    await goto(`ja/catalog/${demo.key}/`); await initialNetwork();
+  for (const locale of ['ja', 'en']) for (const demo of built.demos) {
+    console.log(`Checking ${locale}/${demo.key}`);
+    await goto(`${locale}/catalog/${demo.key}/`); await initialNetwork();
     assert.equal(await page.evaluate(() => document.querySelectorAll('[data-live-demo]').length), 0);
     await page.evaluate(() => document.querySelector('.play-button').click());
     if (demo.mode === 'player') {
@@ -150,7 +156,45 @@ try {
     assert.equal(await page.evaluate(() => document.querySelectorAll('[data-live-demo]').length), 1);
     if (demo.mode === 'player') assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').filter(item => /\/player--[^/]*\.js/.test(item.name)).length), 1, 'Only the selected demo module should load');
     assert.equal(await page.evaluate(() => document.querySelectorAll('[role=alert]').length), 0);
-    report.previews.push({key: demo.key, mode: demo.mode, initialLoadDeferred: true, playbackAndSeek: true});
+    report.previews.push({locale, key: demo.key, mode: demo.mode, initialLoadDeferred: true, playbackAndSeek: true});
+  }
+  // Capture every bilingual home, catalog, and current detail page for agent review.
+  // DOM correspondence is browser evidence. Screenshots require separate visual inspection.
+  for (const route of routes().filter(item => ['home', 'catalog', 'detail'].includes(item.kind))) {
+    await goto(route.path); await initialNetwork();
+    await page.evaluate(async () => {
+      document.querySelectorAll('img').forEach(image => {image.loading = 'eager';});
+      await Promise.all([...document.images].map(image => image.decode()));
+      await document.fonts.ready;
+      window.scrollTo(0, 0);
+    });
+    const demo = built.demos.find(item => item.key === route.key);
+    if (demo) {
+      const actual = await page.evaluate(() => ({
+        name: document.querySelector('h1').textContent,
+        description: document.querySelector('.detail-heading > p:not(.eyebrow):not(.detail-badges)').textContent,
+        requirements: [...document.querySelectorAll('.detail-columns section:first-child ul:first-of-type li')].map(item => item.textContent),
+        limitations: [...document.querySelectorAll('.detail-columns section:first-child ul:nth-of-type(2) li')].map(item => item.textContent),
+        note: document.querySelectorAll('.detail-columns section:first-child h2').length === 3 ? document.querySelector('.detail-columns section:first-child > p:last-of-type').textContent : null,
+        inputs: JSON.parse(document.querySelector('.input-values').textContent),
+        code: document.querySelector('.code-block code').textContent,
+        parameters: [...document.querySelectorAll('tbody tr')].map(row => ({key: row.querySelector('code').textContent, description: row.querySelector('td p').textContent})),
+        sources: [...document.querySelectorAll('.detail-section ul a')].map(link => link.href),
+      }));
+      assert.deepEqual(actual, {
+        name: demo.name[route.locale], description: demo.description[route.locale],
+        requirements: demo.conditions[route.locale], limitations: demo.constraints[route.locale],
+        note: demo.note?.[route.locale] ?? null, inputs: demo.input, code: demo.code,
+        parameters: Object.entries(demo.metadata.parameters).map(([key, value]) => ({key, description: value.description[route.locale]})),
+        sources: demo.metadata.provenance.sources.map(source => sourceHref(source, built.sourceRevision)),
+      }, route.path);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `Desktop overflow: ${route.path}`);
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    const screenshot = await page._client().send('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, clip: {x: 0, y: 0, width: 1280, height, scale: 1}});
+    const file = `${base === '/' ? 'root' : 'subpath'}-review-${route.path.replaceAll('/', '-')}.png`;
+    await writeFile(path.join(reportDir, file), Buffer.from(screenshot.value.data, 'base64'));
+    report.bilingualPages.push({path: route.path, screenshot: file, canonicalFields: !!demo});
   }
   // Recover from a real video HTTP error and from a real font fetch failure.
   for (const suffix of ['image--io.jizura.sliceGlitch.mp4', 'NotoSansJP.ttf']) {

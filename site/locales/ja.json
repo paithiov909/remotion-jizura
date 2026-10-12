@@ -1064,7 +1064,7 @@
     "sourceHash": "970be0c036283267671bf8eb779a9fe06b25cd4342734ef242a6efb472ce5a39"
   },
   "demos/image/dev.remotion.effects.blur/note": {
-    "text": "このデモは生成済み動画を再生します。ぼかしの半径は0〜12ピクセルで変化します。",
-    "sourceHash": "d384c6b0b90a869050284187f82521e5943301826ecc4fcbd2dca187989e9978"
+    "text": "このデモは生成済み動画を再生します。再生に WebGL2 や HtmlInCanvas は不要です。ぼかしの半径は0〜12ピクセルで変化します。",
+    "sourceHash": "1e6b994f4ef11dc4daa41a9acdd6c9d9576df6fec84b100fb6d9d81258c41d4c"
   }
 }

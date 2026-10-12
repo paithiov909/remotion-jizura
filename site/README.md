@@ -128,6 +128,9 @@ They do not depend on `localhost` or `/catalog-media`.
 `site:check` checks types, listing identities, translations, parameters, code, and sources without fonts or rendering.
 `site:test` inspects all HTML/links, Player/video, deferred requests, search/language, failures/retries, phone width, and keyboard behavior in Chrome.
 Its reports and screenshots use ignored `artifacts/remotion/catalog-site-tests/`.
+It tests every current demo in both languages and compares browser text, fixed inputs, code, and source links with shared data.
+It also checks the hashes of copied media and captures every home, catalog, and detail page for visual inspection.
+Inspect the `root-review-*.png` or `subpath-review-*.png` images separately from automated browser results.
 A media/font failure keeps the poster and permits retry.
 A failed demo module load recovers through page reload.
 Firefox/WebKit are not automated. Record any separate browser inspection in the pull request.
