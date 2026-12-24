@@ -17,6 +17,16 @@ const translations = JSON.parse(await readFile(translationFile, 'utf8'));
 const messages = messagesFor(metadata, demos);
 const stamp = source => Object.fromEntries(Object.entries(source).map(([key, text]) => [key, {text: `訳 ${text}`, sourceHash: sourceHash(text)}]));
 
+test('blur lists every installed implementation, including the default backend', async () => {
+  // Load after Vite initializes NODE_ENV so JSX and React DOM use the same build.
+  const {blur} = await import('@remotion/effects/blur');
+  const {definition} = blur({radius: 1});
+  const entry = metadata.find(item => item.id === definition.type);
+  const listed = entry.backend.split(' / ');
+  assert.ok(listed.includes(definition.backend));
+  assert.deepEqual(listed.sort(), Object.keys(definition.implementations ?? {[definition.backend]: true}).sort());
+});
+
 // Deliberate failure fixtures stay separate from current-site acceptance.
 test('failure fixtures report every missing, empty, and stale message key', () => {
   const source = {'ui/missing': 'Missing', 'ui/empty': 'Empty', 'ui/stale': 'Stale'};

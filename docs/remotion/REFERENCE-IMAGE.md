@@ -55,7 +55,7 @@ The prototype uses Remotion 4 and Chrome 149 or later with the HTML-in-Canvas fl
 A regular JIZURA canvas inside one wrapper does not require nesting support.
 Remotion 4.0.532 rejects nested wrappers. For nested captures, see the [Remotion browser and rendering requirements](https://www.remotion.dev/docs/html-in-canvas#nested-html-in-canvas).
 This integration does not promise portable processing of all DOM content.
-The comparison harness uses pixelDensity 1, software WebGL2 through swangle for blur, and Canvas2D for slice.
+The comparison harness uses pixelDensity 1, Chromium with swangle and automatic backend selection for blur, and Canvas2D for slice.
 
 The Scene's existing wait handles cover fonts and the first Canvas draw.
 HtmlInCanvas handles capture, effect-chain processing, and paint readiness.

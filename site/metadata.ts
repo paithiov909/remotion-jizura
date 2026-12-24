@@ -1,3 +1,4 @@
+import type {SiteEntry} from './types.js';
 import {getEffectCatalog, type CatalogEntry, type CatalogParameter, type EffectMetadata} from 'remotion-jizura';
 import {blur} from '@remotion/effects/blur';
 import {offsetLines, glyphWave, boxRule} from '../examples/custom/effects.tsx';
@@ -23,19 +24,23 @@ function caller(metadata: EffectMetadata): CatalogEntry {
 // This call obtains the installed descriptor. The value is not a demo input or
 // a runtime default. Runtime radius is required even when the editor has a default.
 const standard = blur({radius: 0}).definition;
-if (standard.backend !== 'webgl2') throw new Error('Expected a WebGL2 blur descriptor');
+// Older descriptors expose only backend. The renderer selects the actual
+// implementation at runtime, independently of this build-time inventory.
+const backends = 'implementations' in standard && standard.implementations
+  ? Object.keys(standard.implementations)
+  : [standard.backend];
 const radius = standard.schema.radius;
 if (radius.type !== 'number') throw new Error('Expected a numeric blur radius schema');
-const blurEntry: CatalogEntry = {
+const blurEntry: SiteEntry = {
   group: 'image', id: standard.type, name: 'Standard blur', kind: 'image', origin: 'standard-image',
   description: 'Apply the Remotion Gaussian blur to the whole image.',
-  status: 'implemented', autoSelect: false, backend: standard.backend,
-  conditions: ['Import @remotion/effects/blur', 'WebGL2', 'Remotion CanvasImage or HtmlInCanvas',
+  status: 'implemented', autoSelect: false, backend: backends.join(' / '),
+  conditions: ['Import @remotion/effects/blur', 'Support for at least one listed backend', 'Remotion CanvasImage or HtmlInCanvas',
     'HtmlInCanvas requires a supported Chrome version and the HTML-in-Canvas flag'],
   constraints: ['This factory belongs to @remotion/effects. It is not a Cut effect declaration.',
     `Radius is a required finite number at runtime. The range ${radius.min} to ${radius.max} and default ${radius.default} are editor hints.`,
     'The editor range does not restrict runtime input. The installed factory checks radius but does not validate the optional boolean flags.',
-    'Fixed drawing evidence uses software WebGL2 with swangle.'],
+    'Remotion selects the rendering backend based on the environment and renderer settings.'],
   provenance: {description: 'source', sources: ['site/metadata.ts', '@remotion/effects/blur'], evidence: ['docs/remotion/10-remotion-effects.md']},
   parameters: imageParameters(standard.schema, 'editor', {
     radius: {description: 'The blur radius. Pass a finite number at runtime. Nonpositive values preserve the input.', unit: 'px', required: true},
@@ -45,6 +50,6 @@ const blurEntry: CatalogEntry = {
 };
 // Site facts derive from package definitions, caller factories, and the blur descriptor.
 // The site manifest owns demo inputs, media, and translations.
-export const metadata: readonly CatalogEntry[] = Object.freeze([
+export const metadata: readonly SiteEntry[] = Object.freeze([
   ...getEffectCatalog(), caller(offsetLines.metadata), caller(glyphWave.metadata), caller(boxRule.metadata), blurEntry,
 ]);

@@ -135,7 +135,7 @@ Individual evidence uses stage09/10/13. A result file records only the most rece
 | --- | --- |
 | `effect-browser.mjs` | `--all`: 283 fixed initial comparisons and real exports. `JIZURA_EFFECT_COMPARE_ONLY=1` also requires `--all` |
 | `custom-browser.mjs` | `--all`: caller definitions, 22 PNGs, fixed font, Chrome |
-| `image-effects-browser.mjs` | `--all`: native/standard blur, 45 PNGs, video, 1080p, software WebGL2 |
+| `image-effects-browser.mjs` | `--all`: native/standard blur, 45 PNGs, video, 1080p, Chromium with swangle |
 | `image-effects-studio.mjs` | `--all`: running Studio, source save, separate bundle PNGs |
 | `canvas-browser.mjs` / `frame-browser.mjs` / `scene-browser.mjs` | Fixed shared renderer suites outside routine CI. Real fonts/Chrome/ffmpeg. Scene compares all 120 frames. Existing entries need no selector |
 | `studio-validation.mjs` | Common Studio drawing checks outside routine CI. Requires a running Studio and `scene-browser.mjs` results |

@@ -1,12 +1,12 @@
 # Native image effects
 
 `ImageEffects` wraps JIZURA in Remotion's public `HtmlInCanvas`, combining
-standard WebGL2 `blur()` with Canvas2D `sliceGlitch()` in an ordinary `effects`
+standard `blur()` with Canvas2D `sliceGlitch()` in an ordinary `effects`
 array. Scene/Cut props stay unchanged. The same slice factory runs on
 `CanvasImage` using a caller-authored SVG, independent of lyrics and fonts.
 
 Use Chrome 149+ with `chrome://flags/#canvas-draw-element` enabled for Studio. Remotion enables it for rendering. The browser harness uses
-`{gl: 'swangle'}` for software WebGL2 blur, and `pixelDensity={1}`. Keep one
+`{gl: 'swangle'}` for Chromium, and `pixelDensity={1}`. Keep one
 `HtmlInCanvas` wrapper so the example works without nesting support.
 
 ```sh

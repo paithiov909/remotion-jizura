@@ -3,7 +3,9 @@ export type Locale = 'ja' | 'en';
 export type Route = {locale: Locale; kind: 'home' | 'catalog' | 'group' | 'detail'; path: string; group?: string; key?: string};
 type Localized = Record<Locale, string>;
 type LocalizedParameter<T = CatalogParameter> = T extends CatalogParameter ? Omit<T, 'description'> & {description: Localized} : never;
-type SiteMetadata = Omit<CatalogEntry, 'name' | 'description' | 'conditions' | 'constraints' | 'parameters'> & {
+// External effects can expose multiple implementations in the site catalog.
+export type SiteEntry = Omit<CatalogEntry, 'backend'> & {backend: string};
+type SiteMetadata = Omit<SiteEntry, 'name' | 'description' | 'conditions' | 'constraints' | 'parameters'> & {
   parameters: Record<string, LocalizedParameter>;
 };
 export type Demo = {

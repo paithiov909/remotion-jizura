@@ -36,5 +36,5 @@ export const rights = 'Original text written for this site. Code and demos: MIT.
 export const demoNotes = {
   'layout/center': 'This demo disables subtitles and the underline.',
   'image/io.jizura.sliceGlitch': 'This demo plays a rendered video. Playback does not require the image effect runtime.',
-  'image/dev.remotion.effects.blur': 'This demo plays a rendered video. Playback does not require WebGL2 or HtmlInCanvas. The blur radius varies from 0 to 12 pixels.',
+  'image/dev.remotion.effects.blur': 'This demo plays a rendered video. Playback does not run the blur effect or require HtmlInCanvas. The blur radius varies from 0 to 12 pixels.',
 };
