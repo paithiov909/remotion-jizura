@@ -7,14 +7,14 @@ array. Scene/Cut props stay unchanged. The same slice factory runs on
 
 Use Chrome 149+ with `chrome://flags/#canvas-draw-element` enabled for Studio. Remotion enables it for rendering. The browser harness uses
 `{gl: 'swangle'}` for software WebGL2 blur, and `pixelDensity={1}`. Keep one
-HtmlInCanvas wrapper: nesting is rejected by the pinned Remotion 4.0.532.
+`HtmlInCanvas` wrapper so the example works without nesting support.
 
 ```sh
 npm run studio -- --port=3110 --no-open
 ```
 
 Choose `ImageEffects` in Studio. Browse the [site catalog](../../site/README.md) for fixed effect demos.
-The fixed font is required for lyrics/scene. `@remotion/effects@4.0.532` is an
+The fixed font is required for lyrics/scene. `@remotion/effects` is an
 example dev dependency. A caller using standard blur installs it separately.
 The packed library imports only its existing peers, including `remotion`.
 

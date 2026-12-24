@@ -1,3 +1,4 @@
+import {installedVersion} from './dependency-versions.mjs';
 import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 const targetIds = ['lyrics', 'image', 'scene'];
 const args = process.argv.slice(2);
@@ -21,7 +22,7 @@ await mkdir(path.join(consumer,'public'),{recursive:true});
 const assetsDir = await prepareComparisonAssets();
 for (const file of ['NotoSansJP.ttf','OFL.txt']) await cp(path.join(assetsDir, file),path.join(consumer,'public',file));
 // Only the caller example imports this dev dependency. The package uses its peers.
-execFileSync('npm',['install','--save-dev','--save-exact','@remotion/effects@4.0.532','--cache','/tmp/jizura-remotion-npm-cache','--prefer-offline','--fetch-retries=0','--fetch-timeout=15000','--no-audit','--no-fund'],{cwd:consumer,stdio:'pipe'});
+execFileSync('npm',['install','--save-dev','--save-exact',`@remotion/effects@${installedVersion('remotion')}`,'--cache','/tmp/jizura-remotion-npm-cache','--prefer-offline','--fetch-retries=0','--fetch-timeout=15000','--no-audit','--no-fund'],{cwd:consumer,stdio:'pipe'});
 await cp(path.join(repo,'examples/image-effects/ImageEffects.tsx'),path.join(consumer,'ImageEffects.tsx'));
 await cp(path.join(repo,'tests/image-effects-types.tsx'),path.join(consumer,'image-effects-types.tsx'));
 await writeFile(path.join(consumer,'image-entry.tsx'),`import {Composition,registerRoot} from 'remotion';

@@ -1,3 +1,4 @@
+import {installedVersion} from './dependency-versions.mjs';
 import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 // Install an actual tarball in a directory outside the repository. No workspace
 // symlinks, tsconfig paths or repository node_modules are used by this consumer.
@@ -6,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {readFile, writeFile, mkdir, mkdtemp, cp, realpath, lstat, readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-// The pinned Remotion CLI brings this parser; it is only a test dependency.
+// The Remotion CLI brings this parser; it is only a test dependency.
 import {parse} from '@babel/parser';
 const args = process.argv.slice(2);
 const frameArg = args.find(a => a.startsWith('--frames='));
@@ -25,9 +26,9 @@ const files = pack.files.map(f => f.path);
 for (const file of files) assert.ok(file === 'README.md' || file === 'LICENSE' || file === 'package.json' || /^dist\/.*\.(js|d\.ts)$/.test(file), `Unexpected packed file ${file}`);
 const consumer = await mkdtemp(path.join(tmpdir(), 'jizura-stage16-consumer-'));
 const manifest = {name: 'jizura-external-consumer', private: true, type: 'module', dependencies: {
-  'remotion-jizura': `file:${path.join(packDir, pack.filename)}`, react: '19.3.0', 'react-dom': '19.3.0', remotion: '4.0.532',
-}, devDependencies: {'@remotion/player': '4.0.532', '@remotion/bundler': '4.0.532', '@remotion/renderer': '4.0.532',
-  '@types/react': '19.3.0', '@types/react-dom': '19.3.0', typescript: '7.0.2'}};
+  'remotion-jizura': `file:${path.join(packDir, pack.filename)}`, react: installedVersion('react'), 'react-dom': installedVersion('react-dom'), remotion: installedVersion('remotion'),
+}, devDependencies: {'@remotion/player': installedVersion('remotion'), '@remotion/bundler': installedVersion('remotion'), '@remotion/renderer': installedVersion('remotion'),
+  '@types/react': installedVersion('@types/react'), '@types/react-dom': installedVersion('@types/react-dom'), typescript: installedVersion('typescript')}};
 if (!renderFrames.length && !args.includes('--prepare-render')) for (const name of ['@remotion/player','@remotion/bundler','@remotion/renderer']) delete manifest.devDependencies[name];
 await writeFile(path.join(consumer, 'package.json'), JSON.stringify(manifest, null, 2));
 const install = execFileSync('npm', ['install', '--cache', cache, '--prefer-offline', '--fetch-retries=0', '--fetch-timeout=15000', '--no-audit', '--no-fund'], {cwd: consumer, encoding: 'utf8'});

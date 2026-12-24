@@ -1,3 +1,4 @@
+import {installedVersion} from './dependency-versions.mjs';
 import {prepareComparisonAssets} from '../scripts/prepare-assets.mjs';
 import {explicitSuite} from './explicit-suite.mjs';
 explicitSuite('image-effects-browser.mjs');
@@ -54,7 +55,7 @@ try {
     await writeFile(file, Buffer.from(im.png.split(',')[1], 'base64')); expected.set(`${im.variant}/${im.frame}`, rgba(file));
   }
   const images = report.images.map(({png, ...record}) => record); delete report.images;
-  report.environment = {node: process.version, browser: await page.evaluate(() => navigator.userAgent), remotion: '4.0.532', react: '19.3.0', effects: '4.0.532',
+  report.environment = {node: process.version, browser: await page.evaluate(() => navigator.userAgent), remotion: installedVersion('remotion'), react: installedVersion('react'), effects: installedVersion('@remotion/effects'),
     width: 640, height: 360, fps: 24, pixelDensity: 1, previewDPR: 2, chromiumOptions, fontSHA256: hash(font)};
   console.log(`Player: ${images.length} samples, alpha/seek/order/remount/Sequence passed`);
   // Keep preview evidence even if a later export fails.

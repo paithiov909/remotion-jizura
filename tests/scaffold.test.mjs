@@ -1,12 +1,23 @@
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createElement} from 'react';
-import {renderToStaticMarkup} from 'react-dom/server';
+import {renderToReadableStream, renderToStaticMarkup} from 'react-dom/server';
 import * as api from '../dist/index.js';
-import {Internals} from 'remotion';
+import {Player} from '@remotion/player';
 import {prepareSceneFromProps} from '../dist/react/collect-cuts.js';
 const config = {width: 640, height: 360, fps: 24};
 const isError = (code, path) => e => e instanceof api.JizuraError && e.code === code && e.path === path;
+
+test('Remotion packages resolve to one version in the lockfile', () => {
+  const {packages} = JSON.parse(readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'));
+  const version = packages['node_modules/remotion'].version;
+  for (const [path, pkg] of Object.entries(packages)) {
+    if (/(^|\/)node_modules\/(remotion|@remotion\/[^/]+)$/.test(path)) {
+      assert.equal(pkg.version, version, path);
+    }
+  }
+});
 
 test('root exposes only the public contract and imports without DOM access', () => {
   assert.deepEqual(Object.keys(api).sort(), ['JizuraScene', 'JizuraCut', 'JizuraError', 'defineLayoutEffect', 'defineMotionEffect', 'defineDecorEffect', 'resolveScene', 'sliceGlitch', 'getEffectCatalog', 'searchEffects', 'parseLines', 'center', 'pop', 'wipe', 'drift', 'breathe', 'kasumi', 'checkerStrip','mixed','slideLeft','shrink','jitter','brackets','spin','fadeStagger','waveIn','wave','orbitSmall','dangle'].sort());
@@ -32,18 +43,27 @@ test('Scene requires Remotion context and standalone Cut fails', () => {
   assert.throws(() => renderToStaticMarkup(createElement(api.JizuraCut, {text: '朝'})), isError('E_CHILD', 'children'));
 });
 
-// Minimal React context fixture, not Studio/Player, browser or pixel evidence.
 function inComposition(child) {
-  return createElement(Internals.CompositionManager.Provider, {value: {
-    compositions: [{id: 'test', ...config, durationInFrames: 60, defaultProps: {}}],
-    canvasContent: {type: 'composition', compositionId: 'test'},
-  }}, createElement(Internals.CanUseRemotionHooksProvider, null,
-    createElement(Internals.TimelineContext.Provider, {value: {frame: {test: 0}}}, child)));
+  return createElement(Player, {
+    component: () => child,
+    compositionWidth: config.width,
+    compositionHeight: config.height,
+    fps: config.fps,
+    durationInFrames: 60,
+  });
 }
-test('Scene runs the resolver and renders a font-pending canvas without SSR DOM access', () => {
+test('Scene runs the resolver and renders a font-pending canvas without SSR DOM access', async () => {
   const empty = renderToStaticMarkup(inComposition(createElement(api.JizuraScene, {durationInFrames: 24})));
   assert.match(empty, /<canvas[^>]*width="640"[^>]*height="360"/);
   const scene = props => inComposition(createElement(api.JizuraScene, {durationInFrames: 24}, createElement(api.JizuraCut, props)));
-  assert.throws(() => renderToStaticMarkup(scene({text: '朝', enter: 'bad'})), isError('E_EFFECT', 'cuts[0].enter'));
+  // Player wraps the scene in Suspense, which can hide errors in static markup.
+  const errors = [];
+  const stream = await renderToReadableStream(scene({text: '朝', enter: 'bad'}), {
+    onError: error => { errors.push(error); },
+  });
+  await stream.allReady;
+  await stream.cancel();
+  assert.equal(errors.length, 1);
+  assert.ok(isError('E_EFFECT', 'cuts[0].enter')(errors[0]));
   assert.match(renderToStaticMarkup(scene({text: '朝'})), /data-jizura-ready="false"/);
 });

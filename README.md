@@ -8,17 +8,17 @@ Split text into timed Cuts, choose text layouts, entrances, holds, exits and dec
 The package is not published to npm.
 Use the [development guide](docs/remotion/DEVELOPMENT.md#local-tarball) to make a tarball from a repository checkout that you can access.
 
-Install the tarball in your Remotion application with the versions below.
+Install the tarball in your Remotion application using the peer ranges below.
 These peer dependencies are packages that your application supplies.
 
 ```sh
-npm install /absolute/path/to/remotion-jizura-0.1.0-alpha.0.tgz react@19.3.0 react-dom@19.3.0 remotion@4.0.532
+npm install /absolute/path/to/remotion-jizura-0.1.0-alpha.0.tgz react@^19.3.0 react-dom@^19.3.0 remotion@^4.0.532
 # Optional web preview:
-npm install @remotion/player@4.0.532
+npm install @remotion/player@"$(node -p "require('remotion').VERSION")"
 ```
 
 Use Node.js and npm versions that the dependencies support.
-The React, React DOM, and Remotion versions above are the supported combination.
+If your app already supplies compatible peers, install only the tarball.
 For additional `@remotion/*` packages, use matching versions.
 
 Read [docs/remotion/API.md](docs/remotion/API.md) for the detailed API reference.

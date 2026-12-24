@@ -12,7 +12,9 @@ A fixture is a fixed input for a comparison.
 
 Use installed Node.js and npm versions that the dependencies support.
 The project does not pin these tools. CI uses the latest Node release.
-Use the root lockfile with React/React DOM `19.3.0` and Remotion packages `4.0.532`.
+Use `npm ci` with the committed root lockfile. Peer ranges describe compatible host versions.
+Update the Remotion packages together with `npm update remotion @remotion/cli @remotion/effects @remotion/player`.
+Run the checks below and commit the updated lockfile. Raise the peer minimum only when a required API or fix warrants it.
 
 ```sh
 npm ci

@@ -51,8 +51,9 @@ With a colored Scene background, capture includes that fill.
 DOM and backgrounds outside the wrapper remain outside processing.
 Combined processing of multiple Scenes or arbitrary DOM is not guaranteed.
 
-The prototype uses Remotion 4.0.532 and Chrome 149 or later with the HTML-in-Canvas flag.
-The installed implementation rejects nested HtmlInCanvas wrappers.
+The prototype uses Remotion 4 and Chrome 149 or later with the HTML-in-Canvas flag.
+A regular JIZURA canvas inside one wrapper does not require nesting support.
+Remotion 4.0.532 rejects nested wrappers. For nested captures, see the [Remotion browser and rendering requirements](https://www.remotion.dev/docs/html-in-canvas#nested-html-in-canvas).
 This integration does not promise portable processing of all DOM content.
 The comparison harness uses pixelDensity 1, software WebGL2 through swangle for blur, and Canvas2D for slice.
 
@@ -80,7 +81,7 @@ export const GlitchedImage = () => {
 };
 ```
 
-Import standard blur from `@remotion/effects@4.0.532`, separately from remotion-jizura.
+Import standard blur from `@remotion/effects`, using the same version as remotion.
 Read its installed descriptor for defaults and editor bounds.
 The [site adapter](../../site/metadata.ts) distinguishes its required runtime input from editor hints.
 Do not treat a dependency's editor defaults or ranges as slice input rules.
