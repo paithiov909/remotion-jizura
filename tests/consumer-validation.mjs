@@ -21,7 +21,12 @@ const repo = path.resolve(import.meta.dirname, '..'), out = path.join(repo, 'art
 const cache = process.env.JIZURA_NPM_CACHE ?? path.join(tmpdir(), 'jizura-remotion-npm-cache');
 await mkdir(out, {recursive: true});
 const packDir = path.join(out, 'pack'); await mkdir(packDir, {recursive: true});
-const pack = JSON.parse(execFileSync('npm', ['pack', '--pack-destination', packDir, '--json', '--cache', cache], {cwd: repo, encoding: 'utf8'}))[0];
+const packed = JSON.parse(execFileSync('npm', ['pack', '--pack-destination', packDir, '--json', '--cache', cache], {cwd: repo, encoding: 'utf8'}));
+// npm 11 returns an array, npm 12 keys the results by package name.
+const results = Object.values(packed);
+assert.equal(results.length, 1, 'Expected exactly one packed package');
+const [pack] = results;
+assert.equal(pack.name, 'remotion-jizura');
 const files = pack.files.map(f => f.path);
 for (const file of files) assert.ok(file === 'README.md' || file === 'LICENSE' || file === 'package.json' || /^dist\/.*\.(js|d\.ts)$/.test(file), `Unexpected packed file ${file}`);
 const consumer = await mkdtemp(path.join(tmpdir(), 'jizura-stage16-consumer-'));
