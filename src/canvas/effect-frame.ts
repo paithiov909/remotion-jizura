@@ -6,7 +6,7 @@ import {layoutGlyphs, type Box, type CutGeometry} from './geometry.js';
 import {fontCSS} from './fonts.js';
 import {GlyphCache} from './glyphs.js';
 import {applyMotion, driftPiece, PID, type ItemMotion} from '../effects/motion.js';
-import {drawCheckerStrip, drawKasumi, drawRings, drawScope, drawBrackets, type DecorBag, type DecorEnv} from '../effects/decor.js';
+import {drawSeigaiha, drawCheckerStrip, drawKasumi, drawRings, drawScope, drawBrackets, type DecorBag, type DecorEnv} from '../effects/decor.js';
 import {fail} from '../core/validation.js';
 import {E, DEG, lerp} from '../effects/math.js';
 
@@ -83,7 +83,7 @@ export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeomet
   const bb = work.box ?? fallback;
   const env: DecorEnv = {ctx, W: canvas.width, H: canvas.height, sc: cut.style.palette, lt: work.state.evaluationSeconds!, ltb: work.state.evaluationSeconds!, pOut: work.state.pOut, pass: 'main'};
   const decor = (layer: 'back' | 'front') => {
-    for (const effect of cut.decor) if (effect.layer === layer) {
+    for (const effect of cut.decor) if (effect.layer === layer && (effect.customKey !== undefined || effect.id !== 'seigaiha')) {
       const p = {...effect.params, seed: effect.seed} as DecorBag;
       ctx.save(); try {const custom = customRuntime(effect);
         if (custom?.draw) {
@@ -103,6 +103,9 @@ export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeomet
     try {pass(ctx);} finally {ctx.restore();}
   }
   fixed(passes?.background);
+  for (const effect of cut.decor) {
+    if (effect.id === 'seigaiha' && effect.customKey === undefined) fixed(() => drawSeigaiha(env, Boolean(effect.params.right)));
+  }
   ctx.save();
   try {
     passes?.transformContent?.(ctx);

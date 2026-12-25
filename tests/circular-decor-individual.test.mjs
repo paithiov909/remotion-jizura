@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {drawRings, drawScope} from '../dist/effects/decor.js';
+import {drawSeigaiha, drawRings, drawScope} from '../dist/effects/decor.js';
 
 const box = {x0: 80, x1: 560, y0: 140, y1: 220};
 function sample(id, lt, seed = 0, pOut = 0, bounds = box) {
@@ -35,4 +35,18 @@ for (const id of ['rings', 'reticle', 'radar']) test(id + ' marker geometry and 
       assert.notDeepEqual(marks, sample(id, 2));
     }
   }
+});
+
+test('seigaiha repeats every two radii and reverses without state', () => {
+  function arcs(lt, right) {
+    const paths = [];
+    const ctx = {beginPath() {}, moveTo() {}, arc(...args) {paths.push(args);}, stroke() {}};
+    drawSeigaiha({W: 200, H: 100, ctx, sc: {fg: '#ffffff', accent: '#ffff00', bg: '#000000'}, lt}, right);
+    return paths;
+  }
+  const initial = arcs(0, true);
+  assert.deepEqual([...new Set(initial.map(a => a[2]))], [2.25,4.5,6.75,9]);
+  assert.equal(initial[1][0] - initial[0][0], 18);
+  assert.equal(arcs(1,true)[0][0] + arcs(1,false)[0][0], 2 * initial[0][0]);
+  assert.deepEqual(arcs(2 / 0.45, true), initial);
 });

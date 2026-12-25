@@ -100,7 +100,7 @@ const cornerDecor = {
     low: {type: 'boolean', default: {kind: 'fixed', value: false}, usage: 'effective', description: 'Prefer the lower half.'},
   },
 } as const;
-export const circularDefinitions = freeze([
+export const circularDefinitions = freeze<BuiltinDefinition[]>([
   {...circularDecor, id: 'rings', name: 'Orbital rings',
     description: 'Trace arcs around the text with bright markers moving in alternating directions.',
     constraints: ['The radius is limited by the shorter canvas side. Arcs can cross long lines of text.'],
@@ -110,4 +110,8 @@ export const circularDefinitions = freeze([
     description: 'Contract a segmented sight around a fixed point while its outer markers turn in reverse.'},
   {...cornerDecor, id: 'radar', name: 'Radar sweep',
     description: 'Sweep a beam around a circular grid. Seeded dots glow and fade as the beam passes.'},
+  {...circularDecor, id: 'seigaiha', layer: 'back', name: 'Seigaiha waves',
+    description: 'Drift staggered rows of nested wave crests behind the text.',
+    constraints: ['The pattern stays in screen space and restarts with each Cut.'],
+    parameters: {right: {...cornerDecor.parameters.right, description: 'Move the waves to the right.'}}},
 ] satisfies BuiltinDefinition[]);

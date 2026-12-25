@@ -208,3 +208,30 @@ export function drawScope(env: DecorEnv, bb: Box, p: DecorBag, id: 'radar' | 're
     arc(env, px, py, width * (1.5 + 1.8 * glow), 0, turn, sc.fg, opacity * glow, 0);
   }
 }
+
+// End each arc where it meets the next row, without erasing the Scene fill.
+export function drawSeigaiha(env: DecorEnv, right: boolean) {
+  const {W, H, ctx, lt} = env;
+  const radius = Math.max(4, Math.min(W, H) * 0.09);
+  const drift = (right ? 1 : -1) * ((lt * 0.45) % 2);
+  const distance = Math.hypot(1, 0.5);
+  ctx.strokeStyle = ACC(env);
+  ctx.globalAlpha = 0.23;
+  ctx.lineWidth = Math.max(1, radius * 0.055);
+  ctx.beginPath();
+  for (const scale of [0.25, 0.5, 0.75, 1]) {
+    const intersection = (scale ** 2 + distance ** 2 - 1) / (2 * scale * distance);
+    const half = Math.atan2(1, -0.5) - Math.acos(intersection);
+    const start = -Math.PI / 2 - half, end = -Math.PI / 2 + half;
+    const r = scale * radius;
+    for (let row = 0; row <= 2 * H / radius + 2; row++) {
+      const y = row * radius / 2;
+      for (let i = -2; i <= W / (2 * radius) + 2; i++) {
+        const x = (2 * i + (row & 1) + drift) * radius;
+        ctx.moveTo(x + r * Math.cos(start), y + r * Math.sin(start));
+        ctx.arc(x, y, r, start, end);
+      }
+    }
+  }
+  ctx.stroke();
+}

@@ -2,7 +2,7 @@ export {JizuraScene} from './react/JizuraScene.js';
 export {JizuraCut} from './react/JizuraCut.js';
 export {JizuraError} from './core/error.js';
 export {parseLines} from './core/text.js';
-export {center, pop, wipe, drift, breathe, kasumi, checkerStrip, mixed, slideLeft, shrink, scatter, jitter, brackets, rings, reticle, radar, spin, fadeStagger, waveIn, wave, orbitSmall, dangle} from './effects/declarations.js';
+export {center, pop, wipe, drift, breathe, kasumi, checkerStrip, mixed, slideLeft, shrink, scatter, jitter, brackets, rings, reticle, radar, seigaiha, spin, fadeStagger, waveIn, wave, orbitSmall, dangle} from './effects/declarations.js';
 export type * from './types.js';
 
 export {defineLayoutEffect, defineMotionEffect, defineDecorEffect} from './effects/custom.js';

@@ -126,7 +126,7 @@ test('pilot input acceptance preserves numeric limits, types, ignored fields and
 test('pilot catalog keeps fixed and seeded defaults distinct and publishes only frozen discovery data', () => {
   const catalog = api.getEffectCatalog();
   assert.deepEqual(catalog.map(e => e.id), ['center', 'pop', 'wipe', 'drift', 'breathe', 'kasumi', 'checkerStrip',
-    'io.jizura.sliceGlitch', 'mixed', 'slideLeft', 'spin', 'fadeStagger', 'waveIn', 'shrink', 'scatter', 'jitter', 'wave', 'orbitSmall', 'dangle', 'brackets', 'rings', 'reticle', 'radar']);
+    'io.jizura.sliceGlitch', 'mixed', 'slideLeft', 'spin', 'fadeStagger', 'waveIn', 'shrink', 'scatter', 'jitter', 'wave', 'orbitSmall', 'dangle', 'brackets', 'rings', 'reticle', 'radar','seigaiha']);
   const frozenData = value => {
     assert.notEqual(typeof value, 'function');
     if (value && typeof value === 'object') {assert.ok(Object.isFrozen(value)); Object.values(value).forEach(frozenData);}
