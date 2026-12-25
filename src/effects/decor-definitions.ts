@@ -120,4 +120,14 @@ export const circularDefinitions = freeze<BuiltinDefinition[]>([
     constraints: ['The wave background stays fixed in screen space. Large zooms can crop text.'],
     parameters: {zoom: {type: 'number', min: 1, max: 2, unit: 'ratio', default: {kind: 'fixed', value: 1.021},
       usage: 'effective', description: 'Final scale relative to the first frame. A single frame keeps its original size.'}}},
+  {...circularDecor, id: 'handheld', layer: 'back', name: 'Handheld camera',
+    sources: ['src/effects/decor-definitions.ts', 'src/effects/camera.ts', 'src/canvas/effect-frame.ts'],
+    description: 'Combine slow drift and small tremors to move and tilt text and decorations together.',
+    constraints: ['The background stays in screen space. Leave room around the text for movement.'],
+    parameters: {
+      amount: {type: 'number', min: 0, max: 3, unit: 'ratio', default: {kind: 'fixed', value: 1},
+        usage: 'effective', description: 'Strength of the shake, tilt and slight enlargement. Zero disables all three.'},
+      speed: {type: 'number', min: 0.25, max: 3, unit: 'ratio', default: {kind: 'fixed', value: 1},
+        usage: 'effective', description: 'Playback speed of the seeded camera movement.'},
+    }},
 ] satisfies BuiltinDefinition[]);

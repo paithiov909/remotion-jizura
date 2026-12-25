@@ -1,3 +1,4 @@
+import {handheldPose} from '../dist/effects/camera.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {evaluateCamera} from '../dist/index.js';
@@ -21,4 +22,22 @@ test('camera seeks independently and rejects invalid inputs', () => {
   assert.deepEqual([24,0,12,24].map(i => at(i).matrix[4]), [1,0,0.5,1]);
   assert.throws(() => evaluateCamera({...frame,fps: 0}, () => ({})), RangeError);
   assert.throws(() => evaluateCamera(frame, () => ({x: NaN})), RangeError);
+});
+
+test('handheld is bounded, reversible and independent of frame rate', () => {
+  const at = (localFrame, amount = 1, speed = 1, seed = 7, fps = 24) =>
+    evaluateCamera({...frame,localFrame,seed,fps}, t => handheldPose(t, amount, speed)).matrix;
+  const sample = at(12);
+  assert.notDeepEqual(sample, at(12,1,1,8));
+  assert.deepEqual(sample, at(6,1,2));
+  assert.deepEqual(sample, at(24,1,1,7,48));
+  assert.deepEqual(at(4,0), [1,0,0,1,0,0]);
+  assert.deepEqual(at(12), sample);
+  for (let i=0; i<240; i++) {
+    const [a,b,c,d,e,f] = at(i);
+    assert.ok(Math.abs(a*320+c*180+e-320) <= 640*0.007);
+    assert.ok(Math.abs(b*320+d*180+f-180) <= 360*0.009);
+    assert.ok(Math.abs(Math.atan2(b,a)) <= 0.7*Math.PI/180);
+    assert.ok(Math.abs(Math.hypot(a,b)-1.012)<1e-12);
+  }
 });

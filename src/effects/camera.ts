@@ -1,3 +1,5 @@
+import {lerp, rs} from './math.js';
+
 export type CameraFrame = {
   localFrame: number; durationInFrames: number; fps: number;
   width: number; height: number; seed: number;
@@ -26,4 +28,20 @@ export function evaluateCamera(frame: CameraFrame,
     y + ((1 - d) * height - b * width) / 2] as const;
   if (!matrix.every(Number.isFinite)) throw new RangeError('Invalid camera pose');
   return {matrix, style: {transformOrigin: '0 0', transform: 'matrix(' + matrix.join(',') + ')'}};
+}
+
+/** Sample each axis independently so seeking never depends on previous frames. */
+export function handheldPose({width, height, seconds, seed}: CameraFrame & {seconds: number},
+  amount: number, speed: number): CameraPose {
+  if (amount === 0) return {};
+  const noise = (channel: number, frequency: number) => {
+    const t = seconds * speed * frequency, i = Math.floor(t), f = t - i;
+    return lerp(rs(seed, channel, i), rs(seed, channel, i + 1), f * f * (3 - 2 * f));
+  };
+  const scale = 1 + 0.012 * amount;
+  return {
+    x: (0.7 * noise(0, 1.1) + 0.3 * noise(1, 2.9)) * width * 0.007 * amount,
+    y: (0.7 * noise(2, 0.9) + 0.3 * noise(3, 3.3)) * height * 0.009 * amount,
+    rotation: noise(4, 0.8) * 0.7 * amount, scaleX: scale, scaleY: scale,
+  };
 }

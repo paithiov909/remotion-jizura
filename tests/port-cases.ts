@@ -63,6 +63,8 @@ export const portCases: readonly PortCase[] = [
   c('jitter-high', 'jitter', 'Upper displacement bound on portrait/multiline text.', {jitterAmount: 4, width: 360, height: 640, text: '朝ABC\n*希望*かな'}),
   c('jitter-zero', 'jitter', 'Zero motion amount; invariant hold geometry.', {jitterAmount: 0}),
   c('jitter-quantized', 'jitter', 'Same/adjacent quantized steps, reverse seeks and parallel.', {motionFps: 12, seed: 4294967295, extraFrames: [7, 8, 9, 10], parallel: true}),
+  c('handheld', 'handheld', 'Shake text and brackets over screen-space waves.', {text: '揺れる*街*', legacy: false, video: true, seed: 1234, extraFrames: [1, 14, 29]}),
+  c('handheld-short', 'handheld', 'Transparent portrait shake.', {text: '夜空', legacy: false, width: 360, height: 640, duration: 5, background: null, extraFrames: [1, 2, 4]}),
   c('pushIn', 'pushIn', 'Zoom brackets and text over screen-space waves.', {legacy: false, video: true, extraFrames: [1, 14, 29]}),
   c('pushIn-short', 'pushIn', 'Transparent portrait push.', {legacy: false, width: 360, height: 640, duration: 5, background: null, extraFrames: [1, 2, 4]}),
   c('seigaiha', 'seigaiha', 'Fixed wave field moving right.', {legacy: false, video: true, extraFrames: [4, 12, 21, 27]}),

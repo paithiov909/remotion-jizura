@@ -6,7 +6,7 @@ import {layoutGlyphs, type Box, type CutGeometry} from './geometry.js';
 import {fontCSS} from './fonts.js';
 import {GlyphCache} from './glyphs.js';
 import {applyMotion, driftPiece, PID, type ItemMotion} from '../effects/motion.js';
-import {evaluateCamera} from '../effects/camera.js';
+import {evaluateCamera, handheldPose} from '../effects/camera.js';
 import {drawSeigaiha, drawCheckerStrip, drawKasumi, drawRings, drawScope, drawBrackets, type DecorBag, type DecorEnv} from '../effects/decor.js';
 import {fail} from '../core/validation.js';
 import {E, DEG, lerp} from '../effects/math.js';
@@ -83,8 +83,9 @@ export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeomet
   const fallback: Box = work.cut!.geometry.box ?? {x0: canvas.width * 0.35, x1: canvas.width * 0.65, y0: canvas.height * 0.4, y1: canvas.height * 0.6, cx: canvas.width / 2, cy: canvas.height / 2};
   const bb = work.box ?? fallback;
   const env: DecorEnv = {ctx, W: canvas.width, H: canvas.height, sc: cut.style.palette, lt: work.state.evaluationSeconds!, ltb: work.state.evaluationSeconds!, pOut: work.state.pOut, pass: 'main'};
+  const isCamera = (id: string) => id === 'pushIn' || id === 'handheld';
   const decor = (layer: 'back' | 'front') => {
-    for (const effect of cut.decor) if (effect.layer === layer && (effect.customKey !== undefined || (effect.id !== 'seigaiha' && effect.id !== 'pushIn'))) {
+    for (const effect of cut.decor) if (effect.layer === layer && (effect.customKey !== undefined || (effect.id !== 'seigaiha' && !isCamera(effect.id)))) {
       const p = {...effect.params, seed: effect.seed} as DecorBag;
       ctx.save(); try {const custom = customRuntime(effect);
         if (custom?.draw) {
@@ -111,11 +112,12 @@ export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeomet
   try {
     passes?.transformContent?.(ctx);
     for (const effect of cut.decor) {
-      if (effect.id !== 'pushIn' || effect.customKey !== undefined) continue;
+      if (!isCamera(effect.id) || effect.customKey !== undefined) continue;
       const camera = evaluateCamera({width: canvas.width, height: canvas.height, fps: plan.prepared.fps,
         localFrame: work.state.localFrame!, durationInFrames: cut.durationInFrames, seed: effect.seed},
-        ({progress}) => {
-          const scale = 1 + (Number(effect.params.zoom) - 1) * progress;
+        time => {
+          if (effect.id === 'handheld') return handheldPose(time, Number(effect.params.amount), Number(effect.params.speed));
+          const scale = 1 + (Number(effect.params.zoom) - 1) * time.progress;
           return {scaleX: scale, scaleY: scale};
         });
       ctx.transform(...camera.matrix);
