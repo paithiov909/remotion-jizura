@@ -14,7 +14,7 @@ Write GitHub Issues, PRs and handoffs in Japanese. Keep repository documentation
 1. Read the parent, recent comments, open work, dependencies and PRs. Compare their revisions with the
    checkout and local changes. Run the reconciliation below. Investigate mismatches before claiming keys.
    Resume unfinished deliveries first, including missing demos. Avoid duplicating work on other branches.
-2. Rank pending keys by new visual expression, reuse, validation cost and how many effects a small
+2. Apply the capability review below. Rank pending keys by new visual expression, reuse, validation cost and how many effects a small
    extension unlocks. Prefer a coherent small group or one complex effect. Recheck feasibility using
    current APIs and the legacy lookup rules in AGENTS.md. A historical classification is advisory.
 3. Create a Japanese work Issue covering selection through public verification. Record keys, visual intent,
@@ -25,10 +25,39 @@ Write GitHub Issues, PRs and handoffs in Japanese. Keep repository documentation
    combine variants as presets, or skip redundant or unsuitable effects with a recorded reason.
    Record each preset and its inputs in the work Issue. Exact pixels and parameter parity are optional.
    Keep deterministic rendering, public compatibility, regression checks and useful demos mandatory.
-5. Open a separate Issue for reusable capabilities with concrete consumers and acceptance cases.
+5. Reuse or open a separate Issue for reusable capabilities with concrete consumers and acceptance cases.
    If blocked, record the prerequisite and retry condition, then continue independent work.
    Escalate only affected decisions involving breaking changes, rights, cost or missing authority.
    Do not infer permission to push, merge, publish or schedule runs from this procedure.
+
+## Select shared capabilities autonomously
+
+Treat shared rendering and Remotion integration work as part of every unrestricted continuation.
+After unfinished deliveries, check the capability queue and ordinary batch count in #68.
+Review the queue when requested there, after two ordinary deliveries, or sooner when several
+keys share a blocker. Count completed work batches once across sessions, regardless of key count.
+Before a fourth ordinary batch, take the best feasible extension. If none is feasible, record
+why and when to retry, then continue independent work. Reset the count after the extension and
+its representative delivery or a documented review with no feasible extension.
+
+1. Compare open capability Issues with current sources and pending keys across groups, including
+   treat, bg, cam, fx and trans. Estimate which keys become feasible, the visual variety gained,
+   dependencies, regression risk and validation effort. Include older deferred work. Update #68
+   with the count, decision, active links and next review trigger. Reprioritize as evidence changes.
+2. Choose the smallest reusable change with a concrete example. Compare existing package paths,
+   caller composition and native Remotion APIs for ease of use and reuse. For camera motion,
+   try deterministic frame evaluation with explicit inputs on arbitrary React content and compare
+   Canvas placement, background isolation and blur before choosing a hook, Cut prop or wrapper.
+   Keep native image effects and transition presentations usable independently of Cut declarations.
+3. Link the capability Issue and a representative delivery Issue both ways. Queue examples are
+   tentative. Claim only selected keys under the normal ledger rules. Record acceptance cases
+   and test the extension separately, including unchanged output when unused. Follow the checks
+   below and record files, revision, results, limitations and newly feasible keys. If existing
+   APIs suffice, document the example and close the redundant proposal.
+4. Continue directly into the representative port, catalog and publication checks. Revisit dependent
+   blocked rows against the tracked revision. Infrastructure alone earns no port or publication
+   credit. Keep unfinished examples visible at handoff. Proceed autonomously within AGENTS.md
+   authority and isolate decisions needing approval, including substantial infrastructure changes.
 
 <a id="仕様と台帳"></a>
 
