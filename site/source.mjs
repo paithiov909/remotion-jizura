@@ -16,7 +16,6 @@ export function demoSource(demo, customSource = '') {
   const lines = [
     `import {${[...imports].join(', ')}} from 'remotion-jizura';`,
     `import {staticFile${image ? ', HtmlInCanvas, useCurrentFrame' : ''}} from 'remotion';`,
-    ...(demo.id === 'dev.remotion.effects.blur' ? ["import {blur} from '@remotion/effects/blur';"] : []),
     ...(custom ? ['', definition] : []),
     '',
     `// Composition / Player: ${config.width} × ${config.height}, ${config.fps} fps, ${config.durationInFrames} frames.`,
@@ -35,9 +34,7 @@ export function demoSource(demo, customSource = '') {
     '  );',
   ];
   if (image) {
-    const effect = demo.id === 'io.jizura.sliceGlitch'
-      ? `sliceGlitch({...${JSON.stringify(demo.params)}, frame, fps: 24})`
-      : 'blur({radius: 6 - 6 * Math.cos(frame / 96 * Math.PI * 2)})';
+    const effect = `sliceGlitch({...${JSON.stringify(demo.params)}, frame, fps: 24})`;
     lines.push(`  return <HtmlInCanvas width={640} height={360} pixelDensity={1} effects={[${effect}]}>{scene}</HtmlInCanvas>;`);
   } else lines.push('  return scene;');
   lines.push('};', '');

@@ -17,11 +17,13 @@ const translations = JSON.parse(await readFile(translationFile, 'utf8'));
 const messages = messagesFor(metadata, demos);
 const stamp = source => Object.fromEntries(Object.entries(source).map(([key, text]) => [key, {text: `訳 ${text}`, sourceHash: sourceHash(text)}]));
 
-test('blur lists every installed implementation, including the default backend', async () => {
+test('standard blur keeps development metadata without a public demo', async () => {
   // Load after Vite initializes NODE_ENV so JSX and React DOM use the same build.
   const {blur} = await import('@remotion/effects/blur');
   const {definition} = blur({radius: 1});
   const entry = metadata.find(item => item.id === definition.type);
+  assert.ok(!demos.some(demo => demo.id === definition.type));
+  assert.ok(!routes().some(route => route.path.includes(definition.type)));
   const listed = entry.backend.split(' / ');
   assert.ok(listed.includes(definition.backend));
   assert.deepEqual(listed.sort(), Object.keys(definition.implementations ?? {[definition.backend]: true}).sort());
@@ -94,7 +96,7 @@ test('current listed site has complete translations and shared structural facts'
   assert.equal(checkTranslations(messages, translations), Object.keys(messages).length);
   for (const [key, value] of Object.entries(translations)) assert.deepEqual(Object.keys(value), ['text', 'sourceHash'], key);
 });
-test('demo input failure fixtures reject incorrect types, input bounds, missing radius, and unknown fields', () => {
+test('demo input failure fixtures reject incorrect types, input bounds, and unknown fields', () => {
   const example = (key) => {
     const demo = demos.find(entry => entry.key === key);
     return localizedDemo(demo, metadata.find(entry => `${entry.group}/${entry.id}` === key));
@@ -103,10 +105,7 @@ test('demo input failure fixtures reject incorrect types, input bounds, missing 
   assert.throws(() => validateDemoInputs(invalid('hold/jitter', {amount: '1'})), /Invalid demo input/);
   assert.throws(() => validateDemoInputs(invalid('layout/mixed', {mode: 'missing'})), /Invalid demo input/);
   assert.throws(() => validateDemoInputs(invalid('image/io.jizura.sliceGlitch', {bands: 0})), /Invalid demo input/);
-  assert.throws(() => validateDemoInputs(invalid('image/dev.remotion.effects.blur', {})), /Missing demo input/);
   assert.throws(() => validateDemoInputs(invalid('hold/jitter', {unknown: 1})), /Unknown demo parameter/);
-  // Standard blur's editor bounds are not runtime input limits.
-  assert.doesNotThrow(() => validateDemoInputs(invalid('image/dev.remotion.effects.blur', {radius: [-1, 101]})));
 });
 test('bilingual search keeps normalization, AND tokens, filters, order, and pagination', () => {
   const entries = demos.map(demo => localizedDemo(demo, metadata.find(entry => `${entry.group}/${entry.id}` === demo.key)));
@@ -130,7 +129,6 @@ test('routes and source links support both URL bases without listing all impleme
   for (const base of ['/', '/remotion-jizura/']) {
     assert.equal(basePath(base), base); assert.ok(routes().every(route => (base + route.path).startsWith(base)));
   }
-  assert.equal(sourceHref('@remotion/effects/blur', 'commit'), 'https://www.remotion.dev/docs/effects/blur');
   assert.equal(sourceHref('src/catalog.ts', 'commit'), 'https://github.com/paithiov909/remotion-jizura/blob/commit/src/catalog.ts');
 });
 test('every listed route renders localized text and canonical facts without browser, media, or fonts', async () => {

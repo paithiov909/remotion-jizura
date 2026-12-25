@@ -81,7 +81,27 @@ export const GlitchedImage = () => {
 };
 ```
 
-Import standard blur from `@remotion/effects`, using the same version as remotion.
-Read its installed descriptor for defaults and editor bounds.
-The [site adapter](../../site/metadata.ts) distinguishes its required runtime input from editor hints.
-Do not treat a dependency's editor defaults or ranges as slice input rules.
+## Remotion blur
+
+Remotion supplies `blur()` through `@remotion/effects`. Match its version to `remotion`.
+This integration example stays outside the public motion catalog.
+Pass a finite radius in pixels to the factory. The editor range and default are hints.
+
+Wrap an existing 640 × 360 scene to vary the blur radius from 0 to 12 pixels and back over 96 frames.
+
+```tsx
+import type {ReactNode} from 'react';
+import {HtmlInCanvas, useCurrentFrame} from 'remotion';
+import {blur} from '@remotion/effects/blur';
+
+export const BlurredScene = ({children}: {children: ReactNode}) => {
+  const frame = useCurrentFrame();
+  const radius = 6 - 6 * Math.cos(frame / 96 * Math.PI * 2);
+  return <HtmlInCanvas width={640} height={360} pixelDensity={1}
+    effects={[blur({radius})]}>{children}</HtmlInCanvas>;
+};
+```
+
+Check the rendered frames on the target browser. If automatic backend selection produces
+blank frames, try `preferredEffectBackend: 'webgl2'` in the Remotion renderer options.
+See the [combined example](../../examples/image-effects/ImageEffects.tsx) for ordering blur and `sliceGlitch()`.

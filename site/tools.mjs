@@ -99,14 +99,10 @@ export function validateDemoInputs(demo) {
   for (const [key, value] of Object.entries(demo.params)) {
     const field = demo.metadata.parameters[key];
     assert.ok(field, `Unknown demo parameter: ${demo.key}/${key}`);
-    const values = demo.id === 'dev.remotion.effects.blur' && key === 'radius' ? value : [value];
-    assert.ok(Array.isArray(values) && values.length, `Invalid demo input: ${demo.key}/${key}`);
-    for (const item of values) {
-      const valid = field.type === 'number' ? typeof item === 'number' && Number.isFinite(item) &&
-        (field.bounds === 'editor' || (item >= field.min && item <= field.max && (!field.exclusiveMax || item < field.max))) &&
-        (!field.integer || Number.isSafeInteger(item)) : field.type === 'boolean' ? typeof item === 'boolean' : field.values.includes(item);
-      assert.ok(valid, `Invalid demo input: ${demo.key}/${key}`);
-    }
+    const valid = field.type === 'number' ? typeof value === 'number' && Number.isFinite(value) &&
+      (field.bounds === 'editor' || (value >= field.min && value <= field.max && (!field.exclusiveMax || value < field.max))) &&
+      (!field.integer || Number.isSafeInteger(value)) : field.type === 'boolean' ? typeof value === 'boolean' : field.values.includes(value);
+    assert.ok(valid, `Invalid demo input: ${demo.key}/${key}`);
   }
   for (const [key, field] of Object.entries(demo.metadata.parameters))
     if (field.required) assert.ok(Object.hasOwn(demo.params, key), `Missing demo input: ${demo.key}/${key}`);
@@ -128,7 +124,7 @@ export async function validateMedia(data) {
       assert.equal(digest(bytes), record.assets[name], `Media hash mismatch: ${name}`);
     }
   }
-  return records;
+  return Object.fromEntries(data.demos.map(({key}) => [key, records[key]]));
 }
 export function selection(args) {
   assert.equal(args.length, 1, 'Use exactly --all or --key=group/id,...');
@@ -182,7 +178,6 @@ async function media(args) {
 }
 async function pages(data, base) {
   const {copy, groupNames} = await import('./copy.ts');
-  await validateMedia(data);
   await build({configFile: false, logLevel: 'warn', publicDir: false,
     build: {ssr: path.join(repo, 'site/prerender.tsx'), outDir: path.join(cache, 'server'), emptyOutDir: true,
       rolldownOptions: {external: externals, output: {entryFileNames: 'prerender.mjs'}}}});
@@ -208,11 +203,19 @@ async function pages(data, base) {
 }
 async function siteBuild(base, dev = false) {
   const data = await prepare(dev);
+  const media = await validateMedia(data);
   const fontDir = await prepareComparisonAssets();
-  await cp(fontDir, path.join(publicDir, 'media'), {recursive: true});
-  await cp(path.join(repo, 'site/favicon.svg'), path.join(publicDir, 'favicon.svg'));
+  // A warm media cache can contain demos that are no longer listed.
+  const assets = path.join(cache, 'listed-assets');
+  await rm(assets, {recursive: true, force: true});
+  await cp(fontDir, path.join(assets, 'media'), {recursive: true});
+  await cp(path.join(repo, 'site/favicon.svg'), path.join(assets, 'favicon.svg'));
+  for (const demo of data.demos) {
+    for (const name of [demo.poster, demo.movie].filter(Boolean))
+      await cp(path.join(publicDir, name), path.join(assets, name));
+  }
   const {root, inputs} = await pages(data, base);
-  const options = {configFile: false, logLevel: 'warn', root, base, publicDir, resolve: {alias: {'#site-data': path.join(cache, 'data.json')}},
+  const options = {configFile: false, logLevel: 'warn', root, base, publicDir: assets, resolve: {alias: {'#site-data': path.join(cache, 'data.json')}},
     server: {host: '127.0.0.1', fs: {allow: [repo]}},
     build: {outDir: output, emptyOutDir: true, sourcemap: false, license: {fileName: 'dependencies.txt'}, rolldownOptions: {input: inputs}}};
   if (dev) {const server = await createServer(options); await server.listen(); server.printUrls(); return;}
@@ -222,7 +225,7 @@ async function siteBuild(base, dev = false) {
     await cp(path.join(repo, name), path.join(output, name));
   }
   await writeFile(path.join(output, '.nojekyll'), '');
-  await writeFile(path.join(output, 'build.json'), JSON.stringify({base, ...data, media: await validateMedia(data)}, null, 2));
+  await writeFile(path.join(output, 'build.json'), JSON.stringify({base, ...data, media}, null, 2));
   console.log(`Site build: ${Object.keys(inputs).length} static pages at ${output} (base=${base}).`);
 }
 async function main() {

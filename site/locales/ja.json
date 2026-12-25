@@ -339,10 +339,6 @@
     "text": "利用側の独自定義",
     "sourceHash": "e94ad3908e0a0af38ab35a0de14f7409cbc8c8bbd6910434bb137d4a87f01601"
   },
-  "origins/standard-image": {
-    "text": "Remotion標準",
-    "sourceHash": "87b7721bfbda099e7c46c25051c236d403d2dcf42bc702df97da592b8f46c0f3"
-  },
   "groups/layout": {
     "text": "配置",
     "sourceHash": "a511909161e1b84fb81b52028fc2ce79525a96b40ccda823caa4a66ee64772b5"
@@ -1006,66 +1002,6 @@
   "demos/image/io.jizura.sliceGlitch/note": {
     "text": "このデモは生成済み動画を再生します。再生に画像 effect の実行環境は不要です。",
     "sourceHash": "f886d38e6b6922af2c7a51046414f9dd9510323738d3e0925b5a75a8d5047d25"
-  },
-  "effects/image/dev.remotion.effects.blur/name": {
-    "text": "標準ぼかし",
-    "sourceHash": "52dee982ba6b6c61fcdf721e6df48cb9b7311727288de67d87126903d69f9145"
-  },
-  "effects/image/dev.remotion.effects.blur/description": {
-    "text": "画像全体に Remotion のガウスぼかしを適用します。",
-    "sourceHash": "9e2aeaacf788219569f4368138d77e8d50169c14a75778ff6db5b46ca57402d7"
-  },
-  "effects/image/dev.remotion.effects.blur/conditions/0": {
-    "text": "@remotion/effects/blur の import",
-    "sourceHash": "e55034c1e6955f539f3fce689eb095363a723b1eab08ea4a85d4857e957fcab1"
-  },
-  "effects/image/dev.remotion.effects.blur/conditions/1": {
-    "text": "記載のバックエンドのうち少なくとも1つに対応していること",
-    "sourceHash": "e19684017d8325078aa776346f67cd5414d71f6cb761c3cb23ca7ff9f7a711f0"
-  },
-  "effects/image/dev.remotion.effects.blur/conditions/2": {
-    "text": "Remotion の CanvasImage または HtmlInCanvas",
-    "sourceHash": "fd75e17a0fc2c235d60604ce25a22db4f3b86bd125740b1a9d17c230dd32b472"
-  },
-  "effects/image/dev.remotion.effects.blur/conditions/3": {
-    "text": "HtmlInCanvas には対応する Chrome と HTML-in-Canvas フラグが必要です。",
-    "sourceHash": "64afba5822e341811b1da131577781141ca1a2616d07e95fc4256981cae467ec"
-  },
-  "effects/image/dev.remotion.effects.blur/constraints/0": {
-    "text": "この factory は @remotion/effects のものです。Cut の effect 宣言ではありません。",
-    "sourceHash": "cd50d39ca4a793d4f30c43b90f69f9e26b390d53dede12d9e28642613849d14e"
-  },
-  "effects/image/dev.remotion.effects.blur/constraints/1": {
-    "text": "radius は実行時に必須の有限数です。0〜100の範囲と既定値40は editor 用の目安です。",
-    "sourceHash": "904d26558c852cbf90974434819a948f7ae81ae609c8c1acf37d09f4388f30d3"
-  },
-  "effects/image/dev.remotion.effects.blur/constraints/2": {
-    "text": "editor の範囲は実行時の入力を制限しません。導入済みの factory は radius を検証しますが、省略可能な boolean フラグは検証しません。",
-    "sourceHash": "16ee8a7f7bf61b720544918e36bcfcfa1317d5a27ea4ac1bc4806716864964b3"
-  },
-  "effects/image/dev.remotion.effects.blur/constraints/3": {
-    "text": "Remotion は実行環境とレンダラーの設定に応じて描画バックエンドを選択します。",
-    "sourceHash": "f0dbc5ca43ad3f4391e2ce4ad85a4e3469506f5c1b381f9423aa08ad3937dba6"
-  },
-  "effects/image/dev.remotion.effects.blur/parameters/disabled/description": {
-    "text": "無効化",
-    "sourceHash": "75081b593d15cf6e631971bc6768723f593b88b172477e40ae7d363e4829816d"
-  },
-  "effects/image/dev.remotion.effects.blur/parameters/radius/description": {
-    "text": "ぼかしの半径。実行時に有限数を渡してください。0以下では入力を保ちます。",
-    "sourceHash": "e478f3aa574b67259d281f681bf54244b961aa06867356ece6dfbb7d48f1957f"
-  },
-  "effects/image/dev.remotion.effects.blur/parameters/horizontal/description": {
-    "text": "横方向のぼかしを適用します。",
-    "sourceHash": "a76c605ddcb0f8ed4338b245e4cecc7e6391c3ea729c714abaf510f20115067b"
-  },
-  "effects/image/dev.remotion.effects.blur/parameters/vertical/description": {
-    "text": "縦方向のぼかしを適用します。",
-    "sourceHash": "970be0c036283267671bf8eb779a9fe06b25cd4342734ef242a6efb472ce5a39"
-  },
-  "demos/image/dev.remotion.effects.blur/note": {
-    "text": "このデモは生成済み動画を再生します。再生時にぼかし処理は行わず、HtmlInCanvas も不要です。ぼかしの半径は0〜12ピクセルで変化します。",
-    "sourceHash": "a01fc626a9e153c66bc3277bef776dd7fa1c7a1e30e4a420505d9b66a8fbd2de"
   },
   "ui/sceneIntro": {
     "text": "remotion-jizura では、2種類のコンポーネントを使ってモーションを宣言できます。",

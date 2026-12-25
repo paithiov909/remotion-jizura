@@ -28,7 +28,7 @@ export const ui = {
   backend: 'Backend', autoSelect: 'Automatic selection', catalogEyebrow: 'MOTION CATALOG', sceneEyebrow: 'SCENE & CUT',
   japanese: 'Japanese', english: 'English',
 };
-export const originNames = {'builtin': 'Package · text / decoration', 'native-image': 'Package · image', 'caller-example': 'Caller-defined example', 'standard-image': 'Remotion standard'};
+export const originNames = {'builtin': 'Package · text / decoration', 'native-image': 'Package · image', 'caller-example': 'Caller-defined example'};
 export const groupNames = {layout: 'Layout', enter: 'Entrance', hold: 'Hold', exit: 'Exit', decor: 'Decoration', image: 'Image'};
 
 export const rights = 'Original text written for this site. Code and demos: MIT. Font: OFL.';
@@ -36,5 +36,4 @@ export const rights = 'Original text written for this site. Code and demos: MIT.
 export const demoNotes = {
   'layout/center': 'This demo disables subtitles and the underline.',
   'image/io.jizura.sliceGlitch': 'This demo plays a rendered video. Playback does not require the image effect runtime.',
-  'image/dev.remotion.effects.blur': 'This demo plays a rendered video. Playback does not run the blur effect or require HtmlInCanvas. The blur radius varies from 0 to 12 pixels.',
 };

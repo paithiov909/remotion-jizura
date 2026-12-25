@@ -5,7 +5,8 @@ type Localized = Record<Locale, string>;
 type LocalizedParameter<T = CatalogParameter> = T extends CatalogParameter ? Omit<T, 'description'> & {description: Localized} : never;
 // External effects can expose multiple implementations in the site catalog.
 export type SiteEntry = Omit<CatalogEntry, 'backend'> & {backend: string};
-type SiteMetadata = Omit<SiteEntry, 'name' | 'description' | 'conditions' | 'constraints' | 'parameters'> & {
+type SiteMetadata = Omit<SiteEntry, 'origin' | 'name' | 'description' | 'conditions' | 'constraints' | 'parameters'> & {
+  origin: keyof typeof import('./messages.mjs').originNames;
   parameters: Record<string, LocalizedParameter>;
 };
 export type Demo = {

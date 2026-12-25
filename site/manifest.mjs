@@ -4,7 +4,7 @@ export const text = '文字が動く、*景色*が変わる';
 export const sceneSeed = 20261011;
 export const font = {family: 'Noto Sans JP', weight: 700, file: 'NotoSansJP.ttf'};
 export const groups = ['layout', 'enter', 'hold', 'exit', 'decor', 'image'];
-export const origins = ['builtin', 'native-image', 'caller-example', 'standard-image'];
+export const origins = ['builtin', 'native-image', 'caller-example'];
 const entry = (group, id, params = {}, frame = 40) => ({
   key: `${group}/${id}`, group, id, mode: group === 'image' ? 'video' : 'player', params, frame,
   input: {text, seed: sceneSeed, effectSeed: 1234, params}, example: 'single',
@@ -26,7 +26,6 @@ export const demos = [
   entry('hold', 'example.glyphWave', {amplitude: 12, cycles: 0.8}),
   entry('decor', 'example.boxRule', {thickness: 4, accent: true}),
   entry('image', 'io.jizura.sliceGlitch', {amount: 0.65, displacement: 0.05, bands: 18, rate: 12, seed: 1234}),
-  entry('image', 'dev.remotion.effects.blur', {radius: [0, 12]}),
 ];
 
 export const assetStem = key => key.replace('/', '--');

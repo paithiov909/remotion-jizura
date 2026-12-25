@@ -58,7 +58,7 @@ Media generation is not a prerequisite for routine package checks or CI.
 
 The [site manifest](manifest.mjs) selects listed demos.
 Listing does not mean publication to a public URL.
-The current listing contains 17 demos. Other package implementations remain unlisted.
+The current listing contains 16 demos. Other package implementations remain unlisted.
 A package implementation needs no Japanese translation or media until it is selected for site listing.
 
 1. Add a stable `group/id` to `manifest.mjs`, with fixed inputs/parameters, representative frame, media mode, and example intent.
@@ -66,7 +66,7 @@ A package implementation needs no Japanese translation or media until it is sele
    Use `player` for ordinary browser execution and `video` for special requirements such as HtmlInCanvas.
    Current demos are single-effect examples.
 2. Read implementation facts from `getEffectCatalog()` through [metadata.ts](metadata.ts).
-   Caller examples and standard blur come from the [site adapter](metadata.ts).
+   The [site adapter](metadata.ts) adds caller examples. Standard blur remains a [development example](../docs/remotion/REFERENCE-IMAGE.md#remotion-blur) outside the listing.
    Change shared English facts at their owning definition, then inspect the derived site view.
    Keep URLs, media, and translations outside package metadata. Read dependency descriptors for image schemas.
 3. Use [source.mjs](source.mjs) to generate the executable demo and displayed code together.
