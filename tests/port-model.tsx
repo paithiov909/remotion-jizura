@@ -1,7 +1,7 @@
 import React from 'react';
 import {CanvasImage, HtmlInCanvas, staticFile, useCurrentFrame} from 'remotion';
 import {blur} from '@remotion/effects/blur';
-import {JizuraScene, JizuraCut, center, pop, wipe, drift, breathe, kasumi, checkerStrip, sliceGlitch, mixed, slideLeft, shrink, scatter, jitter, brackets,
+import {JizuraScene, JizuraCut, center, pop, wipe, drift, breathe, kasumi, checkerStrip, sliceGlitch, mixed, slideLeft, shrink, scatter, jitter, brackets, rings, reticle, radar,
   spin, fadeStagger, waveIn, wave, orbitSmall, dangle, defineLayoutEffect, type JizuraCutProps, type JizuraSceneProps} from 'remotion-jizura';
 import {offsetLines, glyphWave, boxRule} from '../examples/custom/effects.tsx';
 import {imageSource} from '../examples/image-effects/ImageEffects.tsx';
@@ -45,6 +45,12 @@ export function portInputs(spec: PortCase, edit = false, fontSrc = '/NotoSansJP.
   if (p === 'shrink' || p === 'batch' || p === 'mixed-breathe-shrink') cut.exit = shrink({seed: spec.seed});
   if (p === 'shrink' || p === 'mixed-breathe-shrink') cut.hold = breathe({seed: spec.seed});
   if (p === 'jitter' || p === 'batch') cut.hold = jitter({seed: spec.seed, params: {amount: spec.jitterAmount ?? 1}});
+  if (p === 'rings' || p === 'reticle' || p === 'radar') {
+    cut.decor = [p === 'rings' ? rings({seed: spec.seed, params: {n: spec.decor?.n ?? 2}})
+      : (p === 'reticle' ? reticle : radar)({seed: spec.seed, params: {right: true, low: false}})];
+    if (spec.enter) cut.enter = pop({seed: spec.seed});
+    if (spec.exit) cut.exit = shrink({seed: spec.seed});
+  }
   if (p === 'brackets' || p === 'brackets-pop' || p === 'batch') cut.decor = [brackets({seed: spec.seed, params: {pad: 18, stroke: 2.2, accent: false, ...spec.brackets}})];
   if (p === 'brackets-pop') {cut.enter = pop({seed: spec.seed}); if (spec.exit) cut.exit = shrink({seed: spec.seed});}
   if (p === 'brackets') cut.exit = shrink({seed: spec.seed});

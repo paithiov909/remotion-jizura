@@ -1,4 +1,4 @@
-// checkerStrip/kasumi/brackets and their drawing dependencies.
+// Built-in Canvas decorations and shared drawing helpers.
 import type {Box} from '../canvas/geometry.js';
 import type {ResolvedStyle} from '../core/style.js';
 import {E, clamp, r, contrast, lum, lerp} from './math.js';
@@ -131,4 +131,80 @@ export function drawBrackets(env: DecorEnv, box: Box | null, p: DecorBag): void 
   const ctx = env.ctx; ctx.strokeStyle = p.accent ? env.sc.accent : env.sc.fg; ctx.lineWidth = p.stroke as number;
   ctx.lineJoin = 'miter'; ctx.lineCap = 'butt';
   for (const points of geo.corners) {ctx.beginPath(); ctx.moveTo(points[0][0], points[0][1]); for (const [x, y] of points.slice(1)) ctx.lineTo(x, y); ctx.stroke();}
+}
+
+const turn = 2 * Math.PI;
+function arc(env: DecorEnv, x: number, y: number, radius: number, start: number, length: number, color: string, alpha: number, width: number) {
+  const {ctx} = env;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, start, start + length);
+  ctx.globalAlpha = alpha;
+  if (width === 0) {
+    ctx.fillStyle = color;
+    ctx.fill();
+  } else {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+export function drawRings(env: DecorEnv, bb: Box, p: Pick<DecorBag, 'seed' | 'n'>) {
+  const {W, H, lt, sc} = env;
+  const open = E.outExpo(lt / 0.5) * outE(env);
+  if (open <= 0) return;
+  const x = (bb.x0 + bb.x1) / 2, y = (bb.y0 + bb.y1) / 2;
+  const side = Math.min(W, H), gap = side * 0.053;
+  const inner = Math.min(Math.max(bb.x1 - bb.x0, bb.y1 - bb.y0) * 0.55 + side * 0.05, side * 0.45 - (p.n - 1) * gap);
+  for (let k = 0; k < p.n; k++) {
+    const radius = inner + k * gap;
+    const angle = turn * (r(p.seed, k, 2) + lt * (k % 2 ? -14 : 10) / 360);
+    const span = turn * open * (0.55 + 0.45 * r(p.seed, k, 3));
+    arc(env, x, y, radius, angle, span, sc.fg, 0.65 * open, Math.max(1, 2 * U(env)));
+    const marker = angle + Math.min(span, turn / 9);
+    arc(env, x + radius * Math.cos(marker), y + radius * Math.sin(marker), Math.max(3, 7 * U(env)), 0, turn, ACC(env), open, 0);
+  }
+}
+
+export function drawScope(env: DecorEnv, bb: Box, p: DecorBag, id: 'radar' | 'reticle') {
+  const {lt, sc} = env;
+  if (lt <= 0 || outE(env) <= 0) return;
+  const size = Math.min(env.W, env.H) * 0.105;
+  const spot = cornerSpot(env, getBB(env, bb), size * 2.4, size * 2.4, p);
+  const {cx: x, cy: y} = spot;
+  const opacity = outE(env) * (spot.ok ? 1 : 0.35) * clamp(lt / 0.12);
+  const width = Math.max(1, U(env) * 1.8), accent = ACC(env);
+  const phase = r(p.seed, 0, 4) * turn;
+  const point = (angle: number, radius: number): Point => [x + radius * Math.cos(angle), y + radius * Math.sin(angle)];
+  const line = (angle: number, a: number, b: number, color: string, alpha: number) =>
+    stroke(env, [point(angle, a), point(angle, b)], color, width, opacity * alpha);
+  if (id === 'reticle') {
+    const lock = E.outExpo(lt / 0.6);
+    const radius = size * (1.5 - 0.72 * lock);
+    const spin = phase + turn * ((1 - lock) * 140 + lt * 16) / 360;
+    for (let k = 0; k < 4; k++) {
+      const angle = k * turn / 4;
+      arc(env, x, y, radius, spin + angle, turn * 0.155, sc.fg, opacity, width * 1.6);
+      line(angle, radius * 0.74, radius * 1.16, sc.fg, 0.9);
+    }
+    arc(env, x, y, radius * 0.62, -turn / 4, turn * lock, sc.fg, opacity * 0.5, width);
+    for (let k = 0; k < 3; k++) {
+      const angle = phase + turn * (k / 3 - lt / 12);
+      stroke(env, [point(angle - 0.09, radius * 1.42), point(angle, radius * 1.22), point(angle + 0.09, radius * 1.42)], accent, width * 2, opacity);
+    }
+    arc(env, x, y, width * 2.5, 0, turn, accent, opacity, 0);
+    return;
+  }
+  const radius = size * E.outExpo(lt / 0.5);
+  for (const scale of [1, 2 / 3, 1 / 3]) arc(env, x, y, radius * scale, 0, turn, sc.fg, opacity * 0.45, width);
+  for (let k = 0; k < 36; k++) line(turn * k / 36, k % 9 ? radius : 0, radius * (k % 3 ? 1.05 : 1.12), sc.fg, 0.55);
+  const sweep = phase + turn * lt / 2.4;
+  for (let k = 14; k >= 0; k--) line(sweep - k * 0.055, 0, radius, accent, k ? 0.35 * (1 - k / 15) : 1);
+  for (let i = 0; i < 6; i++) {
+    const angle = r(p.seed, i, 1) * turn;
+    const elapsed = ((sweep - angle) % turn + turn) % turn;
+    const glow = Math.exp(-elapsed / 1.22);
+    const [px, py] = point(angle, radius * (0.2 + 0.7 * r(p.seed, i, 2)));
+    arc(env, px, py, width * (1.5 + 1.8 * glow), 0, turn, sc.fg, opacity * glow, 0);
+  }
 }

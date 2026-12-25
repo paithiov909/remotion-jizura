@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {drawRings, drawScope} from '../dist/effects/decor.js';
+
+const box = {x0: 80, x1: 560, y0: 140, y1: 220};
+function sample(id, lt, seed = 0, pOut = 0, bounds = box) {
+  const paths = [];
+  const ctx = {beginPath() {}, moveTo() {}, lineTo() {}, arc(...args) {this.args = args;},
+    stroke() {}, fill() {paths.push([...this.args, this.globalAlpha]);}};
+  const env = {W: 640, H: 360, ctx, sc: {fg: '#ffffff', accent: '#ffff00', bg: '#000000'}, lt, pOut};
+  const p = {seed, right: true, low: false, n: 4};
+  if (id === 'rings') drawRings(env, bounds, p);
+  else drawScope(env, bounds, p, id);
+  return paths;
+}
+for (const id of ['rings', 'reticle', 'radar']) test(id + ' marker geometry and exit', () => {
+  const marks = sample(id, 1);
+  assert.equal(marks.length, {rings: 4, reticle: 1, radar: 6}[id]);
+  assert.deepEqual(sample(id, 0), []);
+  assert.deepEqual(sample(id, 2, 0, 1), []);
+  assert.deepEqual(sample(id, 1), marks);
+  if (id === 'rings') {
+    const next = sample(id, 2);
+    marks.forEach(([x,y], k) => {
+      assert.ok(Math.hypot(x-320, y-180) <= 162.00001);
+      const cross = (x-320)*(next[k][1]-180) - (y-180)*(next[k][0]-320);
+      assert.equal(Math.sign(cross), k % 2 ? -1 : 1);
+    });
+  } else {
+    assert.ok(marks.every(([x,y]) => x > 320 && y < 140));
+    const full = sample(id, 1, 0, 0, {x0: 0, y0: 0, x1: 640, y1: 360});
+    assert.ok(full.every(m => m.at(-1) <= 0.35));
+    if (id === 'radar') {
+      assert.notDeepEqual(marks, sample(id, 1, 1234));
+      assert.notDeepEqual(marks, sample(id, 2));
+    }
+  }
+});

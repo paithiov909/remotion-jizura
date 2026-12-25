@@ -63,6 +63,10 @@ export const portCases: readonly PortCase[] = [
   c('jitter-high', 'jitter', 'Upper displacement bound on portrait/multiline text.', {jitterAmount: 4, width: 360, height: 640, text: '朝ABC\n*希望*かな'}),
   c('jitter-zero', 'jitter', 'Zero motion amount; invariant hold geometry.', {jitterAmount: 0}),
   c('jitter-quantized', 'jitter', 'Same/adjacent quantized steps, reverse seeks and parallel.', {motionFps: 12, seed: 4294967295, extraFrames: [7, 8, 9, 10], parallel: true}),
+  ...['rings', 'reticle', 'radar'].flatMap(id => [
+    c(id, id, 'Arc motion, exit fade and seed replay.', {legacy: false, exit: 8, video: true, seed: 1234, extraFrames: [4, 12, 21, 27]}),
+    c(id + '-short', id, 'Portrait, hidden enter, transparent short Cut.', {legacy: false, text: '朝', duration: 9, width: 360, height: 640, enter: 3, exit: 3, background: null, decor: {n: 4}, extraFrames: [1, 3, 6, 8]}),
+  ]),
   c('brackets', 'brackets', 'Current box, original defaults, front layer and closing.', {exit: 8, video: true}),
   c('brackets-low', 'brackets-pop', 'Null box at hidden enter and low pad/stroke, transparent.', {enter: 6, background: null, brackets: {pad: 0, stroke: 0.5, accent: false}}),
   c('brackets-high', 'brackets-pop', 'High pad/stroke on portrait and moving current box.', {enter: 6, exit: 8, width: 360, height: 640, text: '朝\n*希望*の朝だ', brackets: {pad: 64, stroke: 12, accent: true}}),

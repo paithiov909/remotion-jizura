@@ -6,7 +6,7 @@ import {layoutGlyphs, type Box, type CutGeometry} from './geometry.js';
 import {fontCSS} from './fonts.js';
 import {GlyphCache} from './glyphs.js';
 import {applyMotion, driftPiece, PID, type ItemMotion} from '../effects/motion.js';
-import {drawCheckerStrip, drawKasumi, drawBrackets, type DecorBag, type DecorEnv} from '../effects/decor.js';
+import {drawCheckerStrip, drawKasumi, drawRings, drawScope, drawBrackets, type DecorBag, type DecorEnv} from '../effects/decor.js';
 import {fail} from '../core/validation.js';
 import {E, DEG, lerp} from '../effects/math.js';
 
@@ -89,7 +89,12 @@ export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeomet
         if (custom?.draw) {
           const result = custom.draw(Object.freeze({...frameContext(plan.prepared, work, effect), ctx, box: work.box ? Object.freeze({...work.box}) : null}));
           if (result !== undefined) fail('E_EFFECT', `decor.${effect.id}.draw`, 'Custom decor draw must return void synchronously.');
-        } else if (effect.id === 'kasumi') drawKasumi(env, bb, p); else if (effect.id === 'checkerStrip') drawCheckerStrip(env, bb, p); else if (effect.id === 'brackets') drawBrackets(env, work.box, p);} finally {ctx.restore();}
+        } else if (effect.id === 'kasumi') drawKasumi(env, bb, p);
+        else if (effect.id === 'checkerStrip') drawCheckerStrip(env, bb, p);
+        else if (effect.id === 'brackets') drawBrackets(env, work.box, p);
+        else if (effect.id === 'rings') drawRings(env, bb, p);
+        else if (effect.id === 'reticle' || effect.id === 'radar') drawScope(env, bb, p, effect.id);
+      } finally {ctx.restore();}
     }
   };
   decor('back');

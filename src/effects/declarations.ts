@@ -1,7 +1,7 @@
 import type {
   CenterParams, DecorParams, EffectOptions, NoParams, CenterEffect, PopEffect,
   WaveParams, OrbitSmallParams, DangleParams, WaveEffect, OrbitSmallEffect, DangleEffect, SpinEffect, FadeStaggerEffect, WaveInEffect, WipeEffect, DriftEffect, BreatheEffect, KasumiEffect, CheckerStripEffect,
-  MixedParams, MixedEffect, SlideLeftEffect, ShrinkEffect, ScatterEffect, JitterParams, JitterEffect, BracketsParams, BracketsEffect,
+  MixedParams, MixedEffect, SlideLeftEffect, ShrinkEffect, ScatterEffect, JitterParams, JitterEffect, RingsParams, RingsEffect, ReticleParams, ReticleEffect, RadarParams, RadarEffect, BracketsParams, BracketsEffect,
 } from '../types.js';
 import {builtinDefinitions} from './builtin-definitions.js';
 import {resolveBuiltinParams, validateBuiltinParams, type BuiltinDefinition} from './definition.js';
@@ -21,7 +21,7 @@ export type ResolvedEffect = Readonly<{
 // Candidate order/weights remain the API v1 equal-probability selection.
 export const CANDIDATES = freeze({layout: ['center'], enter: ['pop', 'wipe'], exit: ['drift'], hold: ['breathe'], decor: ['kasumi', 'checkerStrip']});
 // Accepted IDs are separate from the unchanged automatic candidate list.
-export const SUPPORTED = freeze({layout: ['center', 'mixed'], enter: ['pop', 'wipe', 'slideLeft', 'spin', 'fadeStagger', 'waveIn'], exit: ['drift', 'shrink', 'scatter'], hold: ['breathe', 'jitter', 'wave', 'orbitSmall', 'dangle'], decor: ['kasumi', 'checkerStrip', 'brackets']});
+export const SUPPORTED = freeze({layout: ['center', 'mixed'], enter: ['pop', 'wipe', 'slideLeft', 'spin', 'fadeStagger', 'waveIn'], exit: ['drift', 'shrink', 'scatter'], hold: ['breathe', 'jitter', 'wave', 'orbitSmall', 'dangle'], decor: ['kasumi', 'checkerStrip', 'brackets', 'rings', 'reticle', 'radar']});
 function builtinDefinition(group: Group, id: string): BuiltinDefinition {
   const definition = builtinDefinitions.find(definition => definition.group === group && definition.id === id);
   if (!definition) throw new Error(`Missing built-in definition: ${group}/${id}`);
@@ -61,6 +61,9 @@ export function shrink(o?: EffectOptions<NoParams>): ShrinkEffect {return factor
 export function scatter(o?: EffectOptions<NoParams>): ScatterEffect {return factory('exit', 'scatter', o) as ScatterEffect;}
 export function jitter(o?: EffectOptions<JitterParams>): JitterEffect {return factory('hold', 'jitter', o) as JitterEffect;}
 export function brackets(o?: EffectOptions<BracketsParams>): BracketsEffect {return factory('decor', 'brackets', o) as BracketsEffect;}
+export function rings(o?: EffectOptions<RingsParams>): RingsEffect {return factory('decor', 'rings', o) as RingsEffect;}
+export function reticle(o?: EffectOptions<ReticleParams>): ReticleEffect {return factory('decor', 'reticle', o) as ReticleEffect;}
+export function radar(o?: EffectOptions<RadarParams>): RadarEffect {return factory('decor', 'radar', o) as RadarEffect;}
 export function spin(o?: EffectOptions<NoParams>): SpinEffect {return factory('enter', 'spin', o) as SpinEffect;}
 export function fadeStagger(o?: EffectOptions<NoParams>): FadeStaggerEffect {return factory('enter', 'fadeStagger', o) as FadeStaggerEffect;}
 export function waveIn(o?: EffectOptions<NoParams>): WaveInEffect {return factory('enter', 'waveIn', o) as WaveInEffect;}

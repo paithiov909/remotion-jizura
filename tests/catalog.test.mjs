@@ -5,7 +5,7 @@ import {SUPPORTED} from '../dist/effects/declarations.js';
 import {validateCatalog} from './catalog-validation.mjs';
 const catalog = api.getEffectCatalog();
 test('package catalog covers every automatic candidate and separates native image execution', () => {
-  assert.equal(validateCatalog(catalog), 20);
+  assert.equal(validateCatalog(catalog), 23);
   assert.deepEqual(catalog.filter(e => e.origin === 'builtin').map(e => `${e.group}/${e.id}`).sort(),
     Object.entries(SUPPORTED).flatMap(([group, ids]) => ids.map(id => `${group}/${id}`)).sort());
   assert.equal(catalog.filter(e => e.autoSelect).length, 7);

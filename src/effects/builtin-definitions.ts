@@ -1,6 +1,6 @@
 import {centerDefinition} from '../canvas/center-definition.js';
 import {mixedDefinition} from '../canvas/mixed-definition.js';
-import {bracketsDefinition, kasumiDefinition, checkerStripDefinition} from './decor-definitions.js';
+import {circularDefinitions, bracketsDefinition, kasumiDefinition, checkerStripDefinition} from './decor-definitions.js';
 import {motionDefinitions} from './motion-definitions.js';
 import {freeze} from '../core/validation.js';
 import type {BuiltinDefinition} from './definition.js';
@@ -11,5 +11,5 @@ export const builtinDefinitions: readonly BuiltinDefinition[] = freeze([
   centerDefinition, motion('pop'), motion('wipe'), motion('drift'), motion('breathe'),
   kasumiDefinition, checkerStripDefinition, mixedDefinition, motion('slideLeft'),
   motion('spin'), motion('fadeStagger'), motion('waveIn'), motion('shrink'), motion('scatter'), motion('jitter'),
-  motion('wave'), motion('orbitSmall'), motion('dangle'), bracketsDefinition,
+  motion('wave'), motion('orbitSmall'), motion('dangle'), bracketsDefinition, ...circularDefinitions,
 ]);

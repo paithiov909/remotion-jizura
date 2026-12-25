@@ -85,3 +85,29 @@ export const checkerStripDefinition = freeze({
   }])),
   seededParams: sharedDecorSeededParams,
 } satisfies BuiltinDefinition);
+
+const circularDecor = {
+  group: 'decor', autoSelect: false, layer: 'front', parameterOrder: 'schema',
+  conditions: ['A Cut inside JizuraScene', 'A loaded font and Canvas 2D'],
+  sources: ['src/effects/decor-definitions.ts', 'src/effects/decor.ts'],
+  evidence: ['docs/remotion/REFERENCE-EFFECTS.md'],
+} as const;
+const cornerDecor = {
+  ...circularDecor,
+  constraints: ['Other corners are tried to avoid the text. The mark dims if every corner overlaps.'],
+  parameters: {
+    right: {type: 'boolean', default: {kind: 'fixed', value: true}, usage: 'effective', description: 'Prefer the right side.'},
+    low: {type: 'boolean', default: {kind: 'fixed', value: false}, usage: 'effective', description: 'Prefer the lower half.'},
+  },
+} as const;
+export const circularDefinitions = freeze([
+  {...circularDecor, id: 'rings', name: 'Orbital rings',
+    description: 'Trace arcs around the text with bright markers moving in alternating directions.',
+    constraints: ['The radius is limited by the shorter canvas side. Arcs can cross long lines of text.'],
+    parameters: {n: {type: 'number', min: 1, max: 4, integer: true, unit: 'count', default: {kind: 'fixed', value: 2},
+      usage: 'effective', description: 'Number of rotating arcs.'}}},
+  {...cornerDecor, id: 'reticle', name: 'Target lock',
+    description: 'Contract a segmented sight around a fixed point while its outer markers turn in reverse.'},
+  {...cornerDecor, id: 'radar', name: 'Radar sweep',
+    description: 'Sweep a beam around a circular grid. Seeded dots glow and fade as the beam passes.'},
+] satisfies BuiltinDefinition[]);
