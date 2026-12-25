@@ -29,7 +29,9 @@ class ErrorBoundary extends React.Component {
 
 function context(child, frame = 0) {
   return <Internals.CompositionManager.Provider value={{compositions: [{id: 'test', ...config, durationInFrames: 120, defaultProps: {}}], canvasContent: {type: 'composition', compositionId: 'test'}}}>
-    <Internals.CanUseRemotionHooksProvider><Internals.TimelineContext.Provider value={{frame: {test: frame}}}>{child}</Internals.TimelineContext.Provider></Internals.CanUseRemotionHooksProvider>
+    <Internals.VideoProvider>
+      <Internals.CanUseRemotionHooksProvider><Internals.TimelineContext.Provider value={{frame: {test: frame}}}>{child}</Internals.TimelineContext.Provider></Internals.CanUseRemotionHooksProvider>
+    </Internals.VideoProvider>
   </Internals.CompositionManager.Provider>;
 }
 async function waitReady(host, count = 1) {
