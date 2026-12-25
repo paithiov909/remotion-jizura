@@ -3,6 +3,8 @@
 Draw lyric motion on a [Remotion](https://www.remotion.dev/) canvas.
 Split text into timed Cuts, choose text layouts, entrances, holds, exits and decoration, and reproduce the same frame from fixed inputs and seeds.
 
+Browse the Japanese and English [motion catalog](https://paithiov909.github.io/remotion-jizura/). See the [Pages guide](site/README.md#github-pages) for updates.
+
 ## Install the local alpha
 
 The package is not published to npm.

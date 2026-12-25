@@ -93,7 +93,7 @@ Package records contain no visual, route, movie, or preview URLs.
 Use the site to browse effects. Use [Studio](DEVELOPMENT.md#comparison-font-and-preview) to play and adjust development examples.
 The [fixed workbench inputs](../../examples/review/README.md) support drawing checks independently of the site.
 
-No public site URL is provided.
+Browse the [motion catalog](https://paithiov909.github.io/remotion-jizura/).
 The [package site](../../site/README.md) contains English and Japanese introductions and fixed demos.
 Text demos load the Player after a playback action.
 HtmlInCanvas image demos use generated video.

@@ -15,4 +15,4 @@ export type Demo = {
   poster: string; movie?: string; metadata: SiteMetadata; note?: Localized;
   conditions: Record<Locale, readonly string[]>; constraints: Record<Locale, readonly string[]>;
 };
-export type SiteData = {version: string; sourceRevision: string; sourceFingerprint: string; demos: Demo[]};
+export type SiteData = {dev?: boolean;version: string; sourceRevision: string; sourceFingerprint: string; demos: Demo[]};

@@ -46,7 +46,7 @@ Runtime code and public types do not import retained legacy code, examples, or t
 The [site guide](../../site/README.md) describes static package pages and motion demos.
 `site:media` generates media separately. `site:build` writes ignored `artifacts/remotion/catalog-site/`.
 The static site does not need Player middleware or historical drawing reports.
-A public URL is not available.
+See the [motion catalog](https://paithiov909.github.io/remotion-jizura/) and [Pages workflow](../../site/README.md#github-pages).
 
 ## Local tarball
 
@@ -64,7 +64,7 @@ It does not include detailed guides or examples.
 Use the [package README](../../README.md#install-the-local-alpha) to install it with exact peers in another application.
 Use `npm pack --dry-run` to inspect its contents.
 Packing does not publish a release.
-GitHub source is private. Assigned Issues own Pages and npm publication.
+The Pages workflow does not publish npm packages.
 
 <a id="比較フォントとpreview"></a>
 

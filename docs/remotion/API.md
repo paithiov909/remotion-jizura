@@ -4,7 +4,7 @@ This guide introduces the public root ESM import for `0.1.0-alpha.0`.
 ESM is the JavaScript module format that the package exports.
 The [public entry](../../src/index.ts) and its exported types own exact signatures and fields.
 Use the [package README](../../README.md) for installation and Composition registration.
-The package is not published to npm. A public catalog URL is not available.
+The package is not published to npm. Browse the [motion catalog](https://paithiov909.github.io/remotion-jizura/).
 
 ## Reference map
 

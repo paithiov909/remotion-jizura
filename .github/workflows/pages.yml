@@ -1,0 +1,61 @@
+name: Catalog Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run site:check
+      - name: Prepare browser and video checks
+        run: |
+          google-chrome --version
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+      # Exact matches only. Never restore removed demos into Vite's public directory.
+      - uses: actions/cache@v5
+        with:
+          path: |
+            .cache/catalog-site/media.json
+            .cache/catalog-site/public/media
+          key: catalog-v1-${{ hashFiles('src/**', 'examples/custom/**', 'site/manifest.mjs', 'site/source.mjs', 'site/tools.mjs', 'scripts/prepare-assets.mjs', 'package-lock.json') }}
+      - run: npm run site:media -- --all
+      - run: npm run site:build -- --base=/remotion-jizura/
+      - run: npm run site:test
+      - name: Exclude local validation metadata
+        run: rm artifacts/remotion/catalog-site/build.json
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: artifacts/remotion/catalog-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

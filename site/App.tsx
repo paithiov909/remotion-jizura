@@ -117,6 +117,6 @@ export function App({data, route, base}: {data: SiteData; route: Route; base: st
         <section className="category-section"><h2>{t.categories}</h2><p>{t.categoriesBody}</p><Categories locale={locale} base={base} /></section>
       </> : route.kind === 'detail' && demo ? <Detail demo={demo} locale={locale} base={base} revision={data.sourceRevision} /> : <Catalog data={data} route={route} base={base} onQueryChange={setQuery} />}
     </main>
-    <footer className="site-footer"><div><a className="brand" href={`${base}${locale}/`}>remotion-jizura</a><p lang="en">{copy.en.footer}</p></div><div><a href={repo}>{t.github} ↗</a><p>{t.notice} <a href={`${base}media/OFL.txt`}>OFL</a></p></div></footer>
+    <footer className="site-footer"><div><a className="brand" href={`${base}${locale}/`}>remotion-jizura</a><p lang="en">{copy.en.footer}</p></div><div><a href={repo}>{t.github} ↗</a><p>{t.notice} <a href={`${base}media/OFL.txt`}>OFL</a> · <a href={data.dev ? `${repo}/blob/main/THIRD_PARTY_NOTICES.md` : `${base}dependencies.txt`}>{t.thirdParty}</a></p></div></footer>
   </>;
 }

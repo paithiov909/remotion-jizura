@@ -7,7 +7,7 @@ Text/decor/caller demos load Player and fonts after a visitor presses Play.
 HtmlInCanvas image demos serve generated MP4s. They do not execute in the visitor's browser.
 The home page pairs a two-Cut Scene with its code and a Player that loads on demand.
 Categories and search results use still images. Japanese is the initial language.
-A public URL is not available. Pages deployment is separate work.
+The [motion catalog](https://paithiov909.github.io/remotion-jizura/) uses the repository subpath on GitHub Pages.
 
 <a id="clean-checkoutから生成"></a>
 
@@ -137,5 +137,24 @@ A failed demo module load recovers through page reload.
 Firefox/WebKit are not automated. Record any separate browser inspection in the pull request.
 This proves site viewing/serving only. It does not prove legacy pixel equality or rendering in every environment.
 
-For publication, connect media generation and static output to a Pages artifact workflow authorized by its Issue.
-Build commands do not change repository visibility, configure/deploy Pages, or publish npm packages.
+## GitHub Pages
+
+Set Settings → Pages → Build and deployment → Source to **GitHub Actions**.
+Allow deployments from `main` in the `github-pages` environment.
+[Catalog Pages](../.github/workflows/pages.yml) runs on pushes to `main` in the public repository.
+To retry after configuration changes, select Actions → Catalog Pages → Run workflow on `main`.
+
+The build job runs the clean checkout sequence above with `--base=/remotion-jizura/`.
+It reuses an exact media cache when available. The media command checks fingerprints and
+hashes and renders missing or changed demos sequentially. Delete the Actions cache starting
+with `catalog-v1-` to force regeneration on the next run.
+Only the tested static directory is uploaded after removing the local `build.json` report.
+It includes the project and JIZURA licenses, third-party notices, Vite license,
+bundled dependency licenses (`dependencies.txt`) and Noto Sans JP with its OFL.
+Only the deploy job has Pages and OIDC write permissions. No custom token is required.
+
+After deployment, record the Actions run URL, commit SHA and deployment URL in the Issue.
+Open the deployment URL, switch languages, search the catalog, open and reload a detail URL,
+and check posters, Player playback, MP4 playback, example code and external source links.
+Check the network panel for failed requests under the repository subpath.
+To roll back, revert the offending change on `main`, push and verify the new deployment.

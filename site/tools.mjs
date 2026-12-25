@@ -53,7 +53,7 @@ export async function extractTranslations(metadata = undefined) {
   console.log(`Site messages: ${Object.keys(messages).length} entries at ${file}. Translations were not changed.`);
   return file;
 }
-export async function prepare() {
+export async function prepare(dev = false) {
   const metadata = await loadMetadata();
   await translationCheck(metadata);
   const customSource = await readFile(path.join(repo, 'examples/custom/effects.tsx'), 'utf8');
@@ -77,7 +77,7 @@ export async function prepare() {
     validateDemoInputs(demo);
     for (const source of demo.metadata.provenance.sources) if (!source.startsWith('https://')) await access(source.startsWith('@') ? fileURLToPath(import.meta.resolve(source)) : path.join(repo, source));
   }
-  const data = {version, sourceRevision, sourceFingerprint, demos: entries};
+  const data = {...(dev ? {dev} : {}), version, sourceRevision, sourceFingerprint, demos: entries};
   const modules = path.join(cache, 'demos');
   await rm(modules, {recursive: true, force: true}); await mkdir(modules, {recursive: true});
   for (const demo of entries) await writeFile(path.join(modules, demo.module), demo.code);
@@ -207,16 +207,20 @@ async function pages(data, base) {
   return {root: pageRoot, inputs};
 }
 async function siteBuild(base, dev = false) {
-  const data = await prepare();
+  const data = await prepare(dev);
   const fontDir = await prepareComparisonAssets();
   await cp(fontDir, path.join(publicDir, 'media'), {recursive: true});
   await cp(path.join(repo, 'site/favicon.svg'), path.join(publicDir, 'favicon.svg'));
   const {root, inputs} = await pages(data, base);
   const options = {configFile: false, logLevel: 'warn', root, base, publicDir, resolve: {alias: {'#site-data': path.join(cache, 'data.json')}},
     server: {host: '127.0.0.1', fs: {allow: [repo]}},
-    build: {outDir: output, emptyOutDir: true, sourcemap: false, rolldownOptions: {input: inputs}}};
+    build: {outDir: output, emptyOutDir: true, sourcemap: false, license: {fileName: 'dependencies.txt'}, rolldownOptions: {input: inputs}}};
   if (dev) {const server = await createServer(options); await server.listen(); server.printUrls(); return;}
   await build(options);
+  await cp(path.join(repo, 'node_modules/vite/LICENSE.md'), path.join(output, 'LICENSE.vite.txt'));
+  for (const name of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'legacy/jizura/LICENSE']) {
+    await cp(path.join(repo, name), path.join(output, name));
+  }
   await writeFile(path.join(output, '.nojekyll'), '');
   await writeFile(path.join(output, 'build.json'), JSON.stringify({base, ...data, media: await validateMedia(data)}, null, 2));
   console.log(`Site build: ${Object.keys(inputs).length} static pages at ${output} (base=${base}).`);
