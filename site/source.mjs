@@ -1,4 +1,4 @@
-import {config, text, sceneSeed, font} from './manifest.mjs';
+import {config, sceneSeed, font} from './manifest.mjs';
 
 // These declarations generate BOTH executable demos and their displayed source.
 export function demoSource(demo, customSource = '') {
@@ -25,7 +25,7 @@ export function demoSource(demo, customSource = '') {
     `    <JizuraScene durationInFrames={96} seed={${sceneSeed}} background="#172c36"`,
     '      font={{family: \'Noto Sans JP\', weight: 700, src: fontSrc}}',
     '      style={{fontSize: 54, palette: {fg: \'#F7F8F2\', accent: \'#A4E0CF\', accent2: \'#F2BF83\'}, emphasisColor: \'#F2BF83\'}}>',
-    `      <JizuraCut text=${JSON.stringify(text)} seed={1234} from={0} durationInFrames={96}`,
+    `      <JizuraCut text=${JSON.stringify(demo.input.text)} seed={1234} from={0} durationInFrames={96}`,
     `        enterDurationInFrames={${demo.group === 'enter' ? 24 : 0}} exitDurationInFrames={${demo.group === 'exit' ? 24 : 0}}`,
     `        layout={${demo.group === 'layout' ? call : `center({seed: 1234, params: ${JSON.stringify(layoutParams)}})`}}`,
     `        enter={${demo.group === 'enter' ? call : 'null'}} hold={${demo.group === 'hold' ? call : 'null'}}`,

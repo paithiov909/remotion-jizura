@@ -5,9 +5,9 @@ export const sceneSeed = 20261011;
 export const font = {family: 'Noto Sans JP', weight: 700, file: 'NotoSansJP.ttf'};
 export const groups = ['layout', 'enter', 'hold', 'exit', 'decor', 'image'];
 export const origins = ['builtin', 'native-image', 'caller-example'];
-const entry = (group, id, params = {}, frame = 40) => ({
+const entry = (group, id, params = {}, frame = 40, sampleText = text) => ({
   key: `${group}/${id}`, group, id, mode: group === 'image' ? 'video' : 'player', params, frame,
-  input: {text, seed: sceneSeed, effectSeed: 1234, params}, example: 'single',
+  input: {text: sampleText, seed: sceneSeed, effectSeed: 1234, params}, example: 'single',
 });
 export const demos = [
   entry('layout', 'center', {sx: 1, track: 0.08, ox: 0, oy: 0, sub: false, under: false, accent: false}),
@@ -32,6 +32,7 @@ export const demos = [
   entry('decor', 'reticle', {right: true, low: false}),
   entry('decor', 'radar', {right: false, low: true}),
   entry('decor', 'seigaiha', {right: true}),
+  entry('decor', 'pushIn', {zoom: 1.3}, 60, '近づく*景色*'),
   entry('decor', 'brackets', {pad: 18, stroke: 2.2, accent: false}),
   entry('layout', 'example.offsetLines', {offset: -0.06}),
   entry('hold', 'example.glyphWave', {amplitude: 12, cycles: 0.8}),

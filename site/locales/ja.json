@@ -1350,5 +1350,29 @@
   "effects/decor/seigaiha/parameters/right/description": {
     "text": "波を右に流します。",
     "sourceHash": "fc375752344d0255c3c1a8fd2e2fc5a1e5ad6d0436d43a769a67e61d100f4c24"
+  },
+  "effects/decor/pushIn/name": {
+    "text": "ゆっくり寄る",
+    "sourceHash": "7c0d4c5d009b553e054925e62530b0e47a5b27567070bf9e1595334fa5b89c87"
+  },
+  "effects/decor/pushIn/description": {
+    "text": "画面の中心を基準に、文字と装飾を少しずつ拡大します。",
+    "sourceHash": "3c111c0f37accdef2aa57e2936562fd1a16203389b202df4dcd826afb7a82b36"
+  },
+  "effects/decor/pushIn/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/decor/pushIn/conditions/1": {
+    "text": "読み込み済みのフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/decor/pushIn/constraints/0": {
+    "text": "背景の青海波は拡大しません。倍率を上げると文字が画面からはみ出すことがあります。",
+    "sourceHash": "e112511a26f991fd9658d8ae4f95747a2b79bb310b0b1f90aa09cb80a3a3f61b"
+  },
+  "effects/decor/pushIn/parameters/zoom/description": {
+    "text": "最初のフレームに対する最後のフレームの倍率。1フレームだけの場合は元の大きさを保ちます。",
+    "sourceHash": "4fcd232133e5c3e051526718b68ef4891e75ca7f0106395d96b84cef3e8145d6"
   }
 }
