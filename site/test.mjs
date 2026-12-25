@@ -17,7 +17,10 @@ assert.deepEqual(built.demos.map(demo => demo.key), demos.map(demo => demo.key))
 assert.equal(search(built.demos, {q: 'ＰＯＰ'}).length, 1);
 assert.equal(search(built.demos, {q: '中央配置'}).length, 1);
 assert.equal(search(built.demos, {q: 'glyph wave', origin: 'caller-example'}).length, 1);
-assert.equal(search(built.demos, {group: 'enter', origin: 'builtin'}).length, 3);
+for (const group of ['enter', 'hold']) {
+  assert.deepEqual(search(built.demos, {group, origin: 'builtin'}).map(d => d.key),
+    demos.filter(d => d.group === group && !d.id.startsWith('example.')).map(d => d.key));
+}
 assert.equal(search(built.demos, {q: 'no-such-motion'}).length, 0);
 assert.equal(pageNumber('0', built.demos.length), 1); assert.equal(pageNumber('99', built.demos.length), Math.max(1, Math.ceil(built.demos.length / 12))); assert.equal(pageNumber('NaN', built.demos.length), 1);
 assert.throws(() => selection(['--key=unknown'])); assert.throws(() => selection([])); assert.throws(() => basePath('https://other/'));

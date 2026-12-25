@@ -1006,5 +1006,221 @@
   "ui/sceneIntro": {
     "text": "remotion-jizura では、2種類のコンポーネントを使ってモーションを宣言できます。",
     "sourceHash": "2bc81e41650da1e5ba158a3deb8d9216ca6279421f74bd3e7111fcd45872c022"
+  },
+  "effects/enter/spin/name": {
+    "text": "逐字スピン",
+    "sourceHash": "adedda69a2ef7a7591e119eef1f0e3000214d147b029db07a4082b7044831b26"
+  },
+  "effects/enter/spin/description": {
+    "text": "文字が順番に回転しながら大きくなり、くっきりと現れます。回転方向は seed で決まります。",
+    "sourceHash": "46d46e98e532d97c2bfe51c70c8962fde2cc75ae8c6407ae125dff4528360618"
+  },
+  "effects/enter/spin/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/enter/spin/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/enter/spin/constraints/0": {
+    "text": "各文字の開始時刻は入場時間の40%の範囲でずれます。回転は200度、倍率は0.15から始まり、outExpo で変化します。",
+    "sourceHash": "e5937286ab23464a67383be07374105e14ba7d967da08188fd9647db8d1aa3b0"
+  },
+  "effects/enter/spin/constraints/1": {
+    "text": "速さは Cut の入場時間で設定します。強度や速さを調整する公開 parameter はありません。",
+    "sourceHash": "7be9a9290ca474164e0986c753b2112ba8abca12016799456fd90d236b1f6868"
+  },
+  "effects/enter/spin/constraints/2": {
+    "text": "文字位置は空白を含み、各 item 内の行をまたいで続きます。mixed の各 item は1文字なので、全 item が同時に入場します。",
+    "sourceHash": "8bfdec8ec94f76d9d7a9bd65285ddb3a35e4bb948272c21d0cf488aee43325b8"
+  },
+  "effects/enter/spin/constraints/3": {
+    "text": "入場 motion は保持・退場 motion より先に実行します。縦書きと旧実装の audio、ghost、planner の動作には対応していません。",
+    "sourceHash": "c2cec60d6925757ffc42c6014f29b2d0e5a0f2c9740ff7600e45460fb5c99ab7"
+  },
+  "effects/enter/fadeStagger/name": {
+    "text": "時間差フェード",
+    "sourceHash": "e69b278db8bae282471faa17ea09ab490f2d5509b4d36483d6eec319abd65af4"
+  },
+  "effects/enter/fadeStagger/description": {
+    "text": "文字が少しずつ浮かび上がりながら、順番にフェードインします。",
+    "sourceHash": "ff606131b17ab788b6cc67640b4e6e6ffd5db906e75d4dbeb0eb5a90841704ff"
+  },
+  "effects/enter/fadeStagger/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/enter/fadeStagger/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/enter/fadeStagger/constraints/0": {
+    "text": "各文字の開始時刻は入場時間の62%の範囲でずれます。元の文字サイズの7%だけ下から上がり、不透明度は inOutSine で変化します。",
+    "sourceHash": "30d575d26d445cdb7fbf76da701789bfa5ebf3a02793cfe46239fe2d06c82f78"
+  },
+  "effects/enter/fadeStagger/constraints/1": {
+    "text": "速さは Cut の入場時間で設定します。強度や速さを調整する公開 parameter はありません。",
+    "sourceHash": "7be9a9290ca474164e0986c753b2112ba8abca12016799456fd90d236b1f6868"
+  },
+  "effects/enter/fadeStagger/constraints/2": {
+    "text": "文字位置は空白を含み、各 item 内の行をまたいで続きます。mixed の各 item は1文字なので、全 item が同時に入場します。",
+    "sourceHash": "8bfdec8ec94f76d9d7a9bd65285ddb3a35e4bb948272c21d0cf488aee43325b8"
+  },
+  "effects/enter/fadeStagger/constraints/3": {
+    "text": "入場 motion は保持・退場 motion より先に実行します。縦書きと旧実装の audio、ghost、planner の動作には対応していません。",
+    "sourceHash": "c2cec60d6925757ffc42c6014f29b2d0e5a0f2c9740ff7600e45460fb5c99ab7"
+  },
+  "effects/enter/waveIn/name": {
+    "text": "波打つ入場",
+    "sourceHash": "2f93a3e20de98891a3743a619d014fbf0569346b84d0c3dee7ca73a042760b87"
+  },
+  "effects/enter/waveIn/description": {
+    "text": "文字が順に現れ、上下の揺れと回転が次第に収まります。",
+    "sourceHash": "75f94b34089a9d124d8634ec03d6044e62651725d256eef0cb038dd9adf60ee2"
+  },
+  "effects/enter/waveIn/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/enter/waveIn/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/enter/waveIn/constraints/0": {
+    "text": "開始時の波の振幅は元の文字サイズの66%、回転の振幅は13度です。",
+    "sourceHash": "47d85e2b337d0de4189851b3f562bee14f0437ce92f510181c9fab0b022fc676"
+  },
+  "effects/enter/waveIn/constraints/1": {
+    "text": "速さは Cut の入場時間で設定します。強度や速さを調整する公開 parameter はありません。",
+    "sourceHash": "7be9a9290ca474164e0986c753b2112ba8abca12016799456fd90d236b1f6868"
+  },
+  "effects/enter/waveIn/constraints/2": {
+    "text": "文字位置は空白を含み、各 item 内の行をまたいで続きます。mixed の各 item は1文字なので、全 item が同時に入場します。",
+    "sourceHash": "8bfdec8ec94f76d9d7a9bd65285ddb3a35e4bb948272c21d0cf488aee43325b8"
+  },
+  "effects/enter/waveIn/constraints/3": {
+    "text": "入場 motion は保持・退場 motion より先に実行します。縦書きと旧実装の audio、ghost、planner の動作には対応していません。",
+    "sourceHash": "c2cec60d6925757ffc42c6014f29b2d0e5a0f2c9740ff7600e45460fb5c99ab7"
+  },
+  "effects/hold/wave/name": {
+    "text": "文字のウェーブ",
+    "sourceHash": "d9f52dbf354f156ca4bb413e65f3bb124acd511e4a678bbc8942183da4bcd3a8"
+  },
+  "effects/hold/wave/description": {
+    "text": "保持中、文字が上下に動きながら傾き、波を描き続けます。",
+    "sourceHash": "e24d904d28f996bb3a3ef1206565397a6ffb70b0e2a653cb4821494888c619ca"
+  },
+  "effects/hold/wave/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/hold/wave/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/hold/wave/constraints/0": {
+    "text": "波の位相は毎秒7ラジアン進み、文字ごとに0.75ラジアンずれます。上下の振幅は文字サイズの7%、回転の振幅は5度です。",
+    "sourceHash": "43092dfd59e4be131084831b1d689fc9ef494366f7d09ebe2eff1606edc6546d"
+  },
+  "effects/hold/wave/constraints/1": {
+    "text": "保持の強さに amount を掛けます。時間や seed による位相を変えずに動きの大きさを調整できます。",
+    "sourceHash": "790836b42b46b334a4a826761bd8b1dbb7a7ce9fbff0397b9602caadb0eaa20f"
+  },
+  "effects/hold/wave/constraints/2": {
+    "text": "mixed の各項目は文字インデックス0と項目固有の seed を使います。項目と文字の回転が重なります。",
+    "sourceHash": "7558143fac5e82c23a5d0bf170bc1595d82e0ea5035e095318ed719d732d5fe3"
+  },
+  "effects/hold/wave/constraints/3": {
+    "text": "縦書きと旧版の音声、ゴースト、プランナーの挙動には対応していません。",
+    "sourceHash": "5ab408c127e7ab58b5dec8a3cad1be5d8b59221ac3c016d0c8aacba263bd2d6e"
+  },
+  "effects/hold/wave/parameters/amount/description": {
+    "text": "移動量、半径、角度の倍率。0で動きを止めます。時間や seed による位相は変わりません。",
+    "sourceHash": "fd77acc05cdbdf26055d639b379e20cf95d70782a0a52d5daaca6a8f57f55114"
+  },
+  "effects/hold/orbitSmall/name": {
+    "text": "小さな円運動",
+    "sourceHash": "01d70456dffaca1be9d51d1a432aa4387fc4377d8a28d7da2a84f191ae25c64f"
+  },
+  "effects/hold/orbitSmall/description": {
+    "text": "文字が小さな円を描いて動きます。回る方向は項目の seed で決まります。",
+    "sourceHash": "0e0b5995218c1cef66f3160c681c4d2662e3f62133476bb68914695d2410aac3"
+  },
+  "effects/hold/orbitSmall/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/hold/orbitSmall/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/hold/orbitSmall/constraints/0": {
+    "text": "周期は1.7秒、半径は文字サイズの5%に強さを掛けた値です。位相は文字ごとに0.9ラジアンずれます。",
+    "sourceHash": "31fdc0b3fb2929bba45b806c991c9aae6f5cdee75e22b7ba7de47fe14e727e8e"
+  },
+  "effects/hold/orbitSmall/constraints/1": {
+    "text": "保持の強さと amount の積が0.01未満になると動きが止まります。",
+    "sourceHash": "6bc1720b4bacae32cd1de0981b613805ae6f9eb8addb6f3060e7d84359c731e8"
+  },
+  "effects/hold/orbitSmall/constraints/2": {
+    "text": "保持の強さに amount を掛けます。時間や seed による位相を変えずに動きの大きさを調整できます。",
+    "sourceHash": "790836b42b46b334a4a826761bd8b1dbb7a7ce9fbff0397b9602caadb0eaa20f"
+  },
+  "effects/hold/orbitSmall/constraints/3": {
+    "text": "mixed の各項目は文字インデックス0と項目固有の seed を使います。項目と文字の回転が重なります。",
+    "sourceHash": "7558143fac5e82c23a5d0bf170bc1595d82e0ea5035e095318ed719d732d5fe3"
+  },
+  "effects/hold/orbitSmall/constraints/4": {
+    "text": "縦書きと旧版の音声、ゴースト、プランナーの挙動には対応していません。",
+    "sourceHash": "5ab408c127e7ab58b5dec8a3cad1be5d8b59221ac3c016d0c8aacba263bd2d6e"
+  },
+  "effects/hold/orbitSmall/parameters/amount/description": {
+    "text": "移動量、半径、角度の倍率。0で動きを止めます。時間や seed による位相は変わりません。",
+    "sourceHash": "fd77acc05cdbdf26055d639b379e20cf95d70782a0a52d5daaca6a8f57f55114"
+  },
+  "effects/hold/dangle/name": {
+    "text": "ぶら下がる文字",
+    "sourceHash": "4b1db9d05c4a002716b673686b888d5040bd133ca94a1441a078f6e16dfe0107"
+  },
+  "effects/hold/dangle/description": {
+    "text": "文字の上端を支点に、seed で決まる位相で文字が揺れます。",
+    "sourceHash": "baaf0b0169c68b49a8ff2546cfda6aff9e0ca7e1432f080d79fb67fda5741092"
+  },
+  "effects/hold/dangle/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/hold/dangle/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/hold/dangle/constraints/0": {
+    "text": "振動数は seed に応じて毎秒0.5〜0.78回の範囲で決まります。その2.7倍の振動数の揺れも重なります。",
+    "sourceHash": "d13ba1f7893db438d9431fd94cf314f56053c8d46fb6e1cbfba1e0b9e34afc19"
+  },
+  "effects/hold/dangle/constraints/1": {
+    "text": "保持の強さと amount の積が0.01未満になると動きが止まります。",
+    "sourceHash": "6bc1720b4bacae32cd1de0981b613805ae6f9eb8addb6f3060e7d84359c731e8"
+  },
+  "effects/hold/dangle/constraints/2": {
+    "text": "支点は退場時の縮小前の item.size と item.sy から求めます。横書き用です。",
+    "sourceHash": "927a3f64249fbd229eb5417c630e6db47c14c1204b15352b6ab18b457f6e4f2f"
+  },
+  "effects/hold/dangle/constraints/3": {
+    "text": "保持の強さに amount を掛けます。時間や seed による位相を変えずに動きの大きさを調整できます。",
+    "sourceHash": "790836b42b46b334a4a826761bd8b1dbb7a7ce9fbff0397b9602caadb0eaa20f"
+  },
+  "effects/hold/dangle/constraints/4": {
+    "text": "mixed の各項目は文字インデックス0と項目固有の seed を使います。項目と文字の回転が重なります。",
+    "sourceHash": "7558143fac5e82c23a5d0bf170bc1595d82e0ea5035e095318ed719d732d5fe3"
+  },
+  "effects/hold/dangle/constraints/5": {
+    "text": "縦書きと旧版の音声、ゴースト、プランナーの挙動には対応していません。",
+    "sourceHash": "5ab408c127e7ab58b5dec8a3cad1be5d8b59221ac3c016d0c8aacba263bd2d6e"
+  },
+  "effects/hold/dangle/parameters/amount/description": {
+    "text": "移動量、半径、角度の倍率。0で動きを止めます。時間や seed による位相は変わりません。",
+    "sourceHash": "fd77acc05cdbdf26055d639b379e20cf95d70782a0a52d5daaca6a8f57f55114"
   }
 }

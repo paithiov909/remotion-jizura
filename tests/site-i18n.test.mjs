@@ -55,11 +55,15 @@ test('amount meanings have effect-specific translation keys and independent fres
     assert.equal(error.message, `stale: ${jitter}`); return true;
   });
 });
-test('unlisted untranslated implementations do not require translation or listing coverage', () => {
-  for (const id of ['spin', 'fadeStagger', 'waveIn', 'wave', 'orbitSmall', 'dangle']) {
-    const effect = metadata.find(entry => entry.id === id); assert.ok(effect);
-    assert.equal(Object.keys(translations).some(key => key.startsWith(`effects/${effect.group}/${id}/`)), false);
+test('listed entrance and hold motions have localized names and descriptions', () => {
+  for (const demo of ['enter/spin', 'enter/fadeStagger', 'enter/waveIn', 'hold/wave', 'hold/orbitSmall', 'hold/dangle']) {
+    for (const field of ['name', 'description']) {
+      const key = `effects/${demo}/${field}`;
+      assert.ok(messages[key] && translations[key].text);
+    }
   }
+});
+test('unlisted untranslated implementations do not require translation or listing coverage', () => {
   const extra = {...metadata[0], id: 'unlisted', name: 'Untranslated', description: 'New source'};
   assert.deepEqual(messagesFor([...metadata, extra], demos), messages);
   assert.equal(checkTranslations(messagesFor([...metadata, extra], demos), translations), Object.keys(messages).length);
