@@ -1,130 +1,88 @@
 <a id="小batchの実装掲載を続ける手順"></a>
 
-# Small batch implementation and site listing
+# Autonomous effect porting
 
-A batch is a small set of effects assigned together.
-[Issue #5](https://github.com/paithiov909/remotion-jizura/issues/5) owns the original classification summary.
-[Issue #9](https://github.com/paithiov909/remotion-jizura/issues/9) owns later selection, implementation specifications, status, and results.
-[Issue #10](https://github.com/paithiov909/remotion-jizura/issues/10) owns site listing status and results.
-Individual batch Issues are optional. Give each shared capability extension its own Issue, referenced by dependent batches.
-This guide describes procedures. Target lists and progress belong in Issues.
+Use the repository skill `$port-effects` or follow this guide from the root.
+[Issue #68](https://github.com/paithiov909/remotion-jizura/issues/68) owns the live index.
+[Issue #5](https://github.com/paithiov909/remotion-jizura/issues/5) owns the frozen classification.
+Write GitHub Issues, PRs and handoffs in Japanese. Keep repository documentation and code comments in English.
 
 <a id="選定実装掲載を繰り返す"></a>
 
-## Repeat selection, implementation, and listing
+## Resume and select
 
-Each cycle selects a small next batch, implements the assigned batch, and lists technically complete effects.
-Selection and implementation are separate assignments with fixed targets.
-The next selection does not need to wait for listing completion.
-Record selection reasons and specification changes in new #9 comments and its tracking table.
-Do not reopen #5 for repeated selection. Do not close parent #9/#10 when one batch finishes.
-If needed, create one continuing selection parent and link it from #9.
-
-Before selection, read previous results, unresolved conditions, current sources, and prerequisite commits.
-Compare completed and reserved keys to avoid duplicate selection.
-Compare low-dependency A effects, B effects enabled by accepted extensions, and C effects using standard Remotion features or extensions.
-Consider added expression, implementation/validation cost, helper reuse, and dependencies.
-Old classification alone does not prove current feasibility. Reinspect only the relevant source and capabilities.
-Keep original audits and summary corrections tied to their fixed snapshot.
-If choosing a new adaptation, classification, replacement, or consolidation, record its original-key mapping and differences in the new specification.
-
-Bound selection by batch count and new capability count, such as three batches and one capability.
-Define concrete users and a few fixed acceptance/regression cases before creating an extension Issue.
-Use `ready` only when the specification and prerequisites are complete. Use `blocked` for missing prerequisites.
-Keep unresolved API, adaptation, or validation questions in narrow investigation work.
-Do not add unassigned candidates during implementation.
-
-A selection request can use this form:
-
-```text
-Select at most three next porting batches. Do not implement or render.
-Read Issue #5, the latest #9 table, previous results, and current sources.
-Use about 3–6 effects per batch, or one complex effect.
-Compare added expression, implementation/validation cost, and existing helper reuse.
-Define at most one new shared capability.
-Record all keys, adaptations, public boundaries, parameters, dependencies,
-validation/completion conditions, and selection reasons in #9.
-Mark complete prerequisites ready and incomplete prerequisites blocked.
-Leave unresolved candidates for narrow investigation.
-```
+1. Read the parent, recent comments, open work, dependencies and PRs. Compare their revisions with the
+   checkout and local changes. Run the reconciliation below. Investigate mismatches before claiming keys.
+   Resume unfinished deliveries first, including missing demos. Avoid duplicating work on other branches.
+2. Rank pending keys by new visual expression, reuse, validation cost and how many effects a small
+   extension unlocks. Prefer a coherent small group or one complex effect. Recheck feasibility using
+   current APIs and the legacy lookup rules in AGENTS.md. A historical classification is advisory.
+3. Create a Japanese work Issue covering selection through public verification. Record keys, visual intent,
+   parameters, dependencies, planned mapping, focused checks and reasons. Claim keys in the parent
+   as in-progress before implementation. Re-read the parent before and after edits to preserve concurrent
+   updates. If GitHub is unavailable, avoid new claims and report unsynced work.
+4. Preserve the distinctive visual idea. Choose a suitable backend, simplify controls, approximate,
+   combine variants as presets, or skip redundant or unsuitable effects with a recorded reason.
+   Record each preset and its inputs in the work Issue. Exact pixels and parameter parity are optional.
+   Keep deterministic rendering, public compatibility, regression checks and useful demos mandatory.
+5. Open a separate Issue for reusable capabilities with concrete consumers and acceptance cases.
+   If blocked, record the prerequisite and retry condition, then continue independent work.
+   Escalate only affected decisions involving breaking changes, rights, cost or missing authority.
+   Do not infer permission to push, merge, publish or schedule runs from this procedure.
 
 <a id="仕様と台帳"></a>
 
-## Specifications and tracking tables
+## Reconcile the index
 
-The selection owner posts a specification comment in #9 and links its permalink from the tracking table.
-Use about 3–6 effects per batch, or one complex effect.
-A batchID differs from public factory names, catalog keys, and harness `--batch` values.
-Do not execute a selector that does not exist.
-Record these fields:
+Build the checkout, then supply the complete raw parent Issue body on stdin.
+Use the GitHub connector to export the body to a temporary file or use authenticated GitHub CLI:
 
-- Record batchID, every target key, audit slice/Issue, source revision, definition file/symbol, and line range.
-- Record original features, adaptation, public boundary, parameter meanings/defaults/bounds, and seed/clock ownership.
-- Record helpers, capability Issues, accepted commits/PRs, and acceptance checks. State when there are no dependencies.
-- Record individual formulas/geometry/endpoints/drawing cases, a few fixed shared regressions, and technical completion conditions.
-- Record listing group/ID, fixed demo inputs, single/combined example intent, media mode, and handoff conditions.
+```sh
+npm run build
+gh issue view 68 --repo paithiov909/remotion-jizura --json body --jq .body > /tmp/jizura-parent.md
+node scripts/port-status.mjs --all < /tmp/jizura-parent.md
+```
 
-| batchID / specification | All target keys | dependsOn / accepted commit | Implementation | Listing | Results and next work |
-| --- | --- | --- | --- | --- | --- |
-| Stable ID and permalink | Every key | None, or capability Issue and commit | ready / working / blocked / technical-complete | not-started / intake-ready / working / listed-awaiting-publish / published | Result permalink, PR, unresolved conditions |
+Omit `--all` for counts. The single fenced `ports` block has whitespace-separated rows:
 
-#9 owns implementation status. #10 owns listing status.
-For specification changes, post a new comment with the reason and update the reference.
-Record batchID and all keys with each update.
-One completion does not complete the other workflow.
-Hand technical completion to #10 as `intake-ready`.
-If listing is complete without a public URL, use `listed-awaiting-publish`.
-For reimplementation, distinguish the old listed revision from the new revision waiting for listing.
+```text
+STATE LISTING #ISSUE original/key other/key=public/id
+```
+
+- Omitted manifest keys are pending. Use one entry per original key. Default target equals the key.
+- Use `in-progress`, `blocked` or `skipped` with listing `-` and no target override.
+- Use `ported`, `adapted` or `merged` with `unlisted`, `listed-awaiting-publish` or `published`.
+  Multiple originals can share a target. Each target must appear in the package catalog.
+  Caller examples are outside this inventory. Keep rows compact and group identical statuses by Issue.
+- Check a proposed body against the matching revision before updating GitHub. Keep unmerged mappings
+  in the work Issue until they reach the tracked branch. Recheck the saved body against that branch.
+  The script compares the inventory, package and Japanese routes. It cannot verify live deployment,
+  visual fidelity, omitted decisions without a unique target, or Issue contents. Check those separately.
 
 <a id="複数batchを指定する"></a>
 
-## Assign several batches
+## Continue and hand off
 
-Fix the stage, ordered batchIDs, count limit, extension authorization, and end condition.
-These limits also apply to a continuing `/goal` assignment.
-One run owns either task 26 implementation or task 27 listing.
-Assign the other stage separately.
-Do not add unassigned batches, select all candidates, or implement every B/C extension first.
-
-Replace placeholders with real IDs and permalinks:
-
-```text
-Run task 26 through BATCH-WORKFLOW.md.
-Only implement <batch-A>, then <batch-B>, using <specification permalink>.
-Shared capability extension implementation is outside this assignment.
-Finish each batch's selected checks, agent visual inspection, #9 results,
-and #10 listing handoff before starting the next batch.
-Do not list effects on the site.
-Record missing prerequisites and next work. Continue assigned independent batches.
-Stop when every assigned batch is technically complete.
-```
-
-```text
-Run task 27 through BATCH-WORKFLOW.md.
-Only list keys in the handoff permalinks for <batch-A> and <batch-B>.
-Generate media, run site checks, and record #10 results for each batch in sequence.
-Publish only through the route and scope authorized by task 25.
-If no publication route is available, stop at listed-awaiting-publish.
-```
-
-On resumption, read current Issue tables/results, implementation commits, and checkout differences.
-A closed prerequisite Issue does not prove that required APIs and checks exist in the checkout.
-Separate independent-target completion from completion of all assigned targets.
-Keep failures visible. Continuing execution does not weaken end conditions.
-Technical completion, PR merge, and listing are separate states.
-Start a dependent batch from a commit containing the accepted prerequisite.
-If integrating a prerequisite PR first, record the base commit and PR dependency.
+After each delivery, update counts and active links in the parent. Add a dated Japanese comment with
+the revision, work Issue and verified Japanese detail links for newly published effects. Put the latest
+set at the top of the parent with a permalink to the comment. Keep prior announcements accessible.
+Only announce verified additions. Leave unpublished work open with the exact remaining step.
+Close delivered work after recording evidence. Record deferred keys separately so they remain visible.
+Continue selection without waiting for human approval. Respect explicit scope, time and resource limits.
+At a run boundary leave a safe restart point, including branch, commit, checks and unresolved risks.
+Keep optional feedback separate. Before scheduling, confirm repeated successful deliveries, a schedule,
+publication authority and a way to prevent overlapping runs.
 
 <a id="タスク26一つずつ実装する"></a>
 
-## Task 26: implement one batch at a time
+## Implement one group at a time
 
 1. Read [Porting](PORTING.md), [Testing](TESTING.md), and target references/sources.
    A is a conditional source judgment that no shared extension is required.
    It does not prove public-callback feasibility, implementation, or drawing.
    If adaptation loses the original features, return to narrow investigation. Do not classify uninvestigated work as D.
 2. Mark missing extensions `blocked`, with the required Issue/API/checks.
-   If an extension is explicitly assigned, complete it as a separate change and acceptance record before returning.
+   For a needed extension, complete it as a separate change and acceptance record before returning.
 3. Add executable sources and English shared definitions, factories, types, validation, exports, and focused cases/selectors.
    Read [shared source ownership](PORTING.md#addition-order-and-shared-sources).
    Inspect derived individual facts with `getEffectCatalog()` and resolved text/decor defaults with `resolveScene()`.
@@ -137,8 +95,8 @@ If integrating a prerequisite PR first, record the base commit and PR dependency
 5. View PNGs and sampled video frames. Separate formulas, real fonts, rendering, consumers, and visual evidence.
    Make sure that alpha/clear, reverse seeks, remount/cache recreation, short Cuts, endpoints, and intended changes behave as specified.
    Keep [Issue #11](https://github.com/paithiov909/remotion-jizura/issues/11) failures visible. Do not hide them through tolerances or baseline updates.
-6. Use the [record template](PORT-REVIEW-TEMPLATE.md) for #9 results and its tracking table.
-   Hand #10 the batchID, all keys, commit, public imports, metadata/reference links, fixed demo code/inputs, commands/results, limits, and agent viewing scope.
+6. Use the [record template](PORT-REVIEW-TEMPLATE.md) in the work Issue.
+   Record the work ID, all keys, commit, public imports, metadata/reference links, fixed demo code/inputs, commands/results, limits, and agent viewing scope.
    Technical completion does not wait for human viewing or a finished site.
 
 An unlisted implementation needs no Japanese translation or site media for package completion.
@@ -151,9 +109,9 @@ Track new implementations through Issues and commits. Design a separate version 
 
 <a id="タスク27技術完了した対象を掲載する"></a>
 
-## Task 27: list technically complete targets
+## List and publish technically complete targets
 
-1. Match #10 handoff records to implementation commits. Read public imports and current metadata.
+1. Match the work Issue records to implementation commits. Read public imports and current metadata.
    Do not generate media for incomplete effects.
 2. Follow the [site guide](../../site/README.md) for manifest-selected demos and English source ownership.
    Register fixed scalar inputs/seeds/fonts/time/dimensions, displayed code, example intent, and rights.
@@ -163,9 +121,9 @@ Track new implementations through Issues and commits. Design a separate version 
    If shared source changes invalidate other media, record affected keys and the required regeneration scope.
    Do not automatically publish old validation artifacts or rerun all original comparisons for listing.
 4. Inspect lists, details, code, search, playback, and shared URLs.
-   If authorized publication is available through #8, inspect the actual public URL.
+   When authorized, follow the Pages guide and verify the deployed revision, detail URLs and playback.
    Otherwise record `listed-awaiting-publish`. Site-only changes do not require every package check.
-5. Record batchID, all keys, commands, results, browser scope, URL/publication status, and limits in #10.
+5. Record batchID, all keys, commands, results, browser scope, URL/publication status, and limits in the same Issue.
    Hand drawing/API problems to focused fixes with inputs and frames. Keep unrelated core changes separate.
 
 On the 16GB host, run heavy Chrome, rendering, and builds in sequence with explicit render concurrency.
