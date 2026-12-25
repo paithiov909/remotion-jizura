@@ -31,6 +31,7 @@ export const demos = [
   entry('decor', 'rings', {n: 2}),
   entry('decor', 'reticle', {right: true, low: false}),
   entry('decor', 'radar', {right: false, low: true}),
+  entry('decor', 'seigaiha', {right: true}),
   entry('decor', 'brackets', {pad: 18, stroke: 2.2, accent: false}),
   entry('layout', 'example.offsetLines', {offset: -0.06}),
   entry('hold', 'example.glyphWave', {amplitude: 12, cycles: 0.8}),

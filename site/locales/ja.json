@@ -1326,5 +1326,29 @@
   "effects/decor/radar/parameters/low/description": {
     "text": "下側を優先します。",
     "sourceHash": "b5e064d5d8d392f8514829ff6d08ae2a2cf0993fcf5fe0340184304090605e77"
+  },
+  "effects/decor/seigaiha/name": {
+    "text": "青海波",
+    "sourceHash": "aeb160b89042c5d31519a962f5ba45f6fe5dc08999a0d67bf9c4f446cce2c193"
+  },
+  "effects/decor/seigaiha/description": {
+    "text": "幾重にも重なる波の弧を千鳥状に並べ、文字の背後で横に流します。",
+    "sourceHash": "3e7e3dbc8cb60d6a3a644ac10c5b0f5d03c8ca4e083faf1996d1686b1cd41737"
+  },
+  "effects/decor/seigaiha/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/decor/seigaiha/conditions/1": {
+    "text": "読み込み済みのフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/decor/seigaiha/constraints/0": {
+    "text": "模様は画面を基準に描かれ、Cut ごとに動きが最初から始まります。",
+    "sourceHash": "0e2431a1c432b5bd95cc99f1414082b3525a55c83e7385968b5adb0eaecafa10"
+  },
+  "effects/decor/seigaiha/parameters/right/description": {
+    "text": "波を右に流します。",
+    "sourceHash": "fc375752344d0255c3c1a8fd2e2fc5a1e5ad6d0436d43a769a67e61d100f4c24"
   }
 }
