@@ -1,6 +1,6 @@
 import {applyCustomMotions, frameContext} from './custom-frame.js';
 import {customRuntime} from '../effects/custom.js';
-import type {CanvasFrame, FrameItem} from './frame.js';
+import type {CanvasFrame, FrameItem, FramePasses} from './frame.js';
 import type {ScenePlan, PreparedCut} from '../core/scene-plan.js';
 import {layoutGlyphs, type Box, type CutGeometry} from './geometry.js';
 import {fontCSS} from './fonts.js';
@@ -77,7 +77,7 @@ function drawItem(canvas: HTMLCanvasElement, item: FrameItem, motion: ItemMotion
   } finally {ctx.restore();}
   if (motion.bar) {ctx.save(); ctx.fillStyle = work.cut!.prepared.style.palette.accent; ctx.fillRect(motion.bar.x - Math.max(4, item.size * 0.035), item.y - motion.bar.h / 2, Math.max(8, item.size * 0.07), motion.bar.h); ctx.restore();}
 }
-export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeometry>, work: CanvasFrame): void {
+export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeometry>, work: CanvasFrame, passes?: FramePasses): void {
   const cut = work.cut!.prepared, motions = prepareEffectItems(work, plan.prepared), ctx = canvas.getContext('2d')!;
   const fallback: Box = work.cut!.geometry.box ?? {x0: canvas.width * 0.35, x1: canvas.width * 0.65, y0: canvas.height * 0.4, y1: canvas.height * 0.6, cx: canvas.width / 2, cy: canvas.height / 2};
   const bb = work.box ?? fallback;
@@ -97,21 +97,32 @@ export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeomet
       } finally {ctx.restore();}
     }
   };
-  decor('back');
-  work.items.forEach((item, i) => drawItem(canvas, item, motions[i], work));
-  const item = work.items[0], p = cut.layout.params;
-  if (cut.layout.id === 'center' && cut.layout.customKey === undefined && work.box && item) {
-    if (p.sub && cut.lineText !== cut.text) {
-      const sub = work.cut!.geometry.subtitle!;
-      ctx.save(); ctx.globalAlpha = E.outCubic(work.state.pIn); ctx.font = fontCSS(sub.font, sub.size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = cut.style.palette.sub;
-      for (const g of sub.glyphs) ctx.fillText(g.ch, sub.x + g.x, work.box.y1 + plan.prepared.height * 0.07 + g.y); ctx.restore();
-    }
-    if (p.under) {
-      const e = E.outExpo(work.state.pIn * 1.2 - 0.2), o = E.inCubic(work.state.pOut);
-      if (e > 0 && o < 1) {ctx.save(); ctx.strokeStyle = cut.style.palette.accent; ctx.lineWidth = Math.max(2, work.cut!.geometry.items[0].size * 0.03); ctx.beginPath();
-        const y = work.box.y1 + work.cut!.geometry.items[0].size * 0.14;
-        ctx.moveTo(lerp(work.box.x0, work.box.x1, o), y); ctx.lineTo(lerp(work.box.x0, work.box.x1, e), y); ctx.stroke(); ctx.restore();}
-    }
+  function fixed(pass?: (context: CanvasRenderingContext2D) => void) {
+    if (!pass) return;
+    ctx.save();
+    try {pass(ctx);} finally {ctx.restore();}
   }
-  decor('front');
+  fixed(passes?.background);
+  ctx.save();
+  try {
+    passes?.transformContent?.(ctx);
+    decor('back');
+    work.items.forEach((item, i) => drawItem(canvas, item, motions[i], work));
+    const item = work.items[0], p = cut.layout.params;
+    if (cut.layout.id === 'center' && cut.layout.customKey === undefined && work.box && item) {
+      if (p.sub && cut.lineText !== cut.text) {
+        const sub = work.cut!.geometry.subtitle!;
+        ctx.save(); ctx.globalAlpha = E.outCubic(work.state.pIn); ctx.font = fontCSS(sub.font, sub.size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = cut.style.palette.sub;
+        for (const g of sub.glyphs) ctx.fillText(g.ch, sub.x + g.x, work.box.y1 + plan.prepared.height * 0.07 + g.y); ctx.restore();
+      }
+      if (p.under) {
+        const e = E.outExpo(work.state.pIn * 1.2 - 0.2), o = E.inCubic(work.state.pOut);
+        if (e > 0 && o < 1) {ctx.save(); ctx.strokeStyle = cut.style.palette.accent; ctx.lineWidth = Math.max(2, work.cut!.geometry.items[0].size * 0.03); ctx.beginPath();
+          const y = work.box.y1 + work.cut!.geometry.items[0].size * 0.14;
+          ctx.moveTo(lerp(work.box.x0, work.box.x1, o), y); ctx.lineTo(lerp(work.box.x0, work.box.x1, e), y); ctx.stroke(); ctx.restore();}
+      }
+    }
+    decor('front');
+  } finally {ctx.restore();}
+  fixed(passes?.overlay);
 }

@@ -1,8 +1,10 @@
+import {measureCenterCut} from '../dist/canvas/center.js';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {prepareScene, finalizeScene} from '../dist/core/scene-plan.js';
 import {evaluateFrame} from '../dist/core/frame.js';
-import {createCanvasFrame} from '../dist/canvas/frame.js';
+import {center, defineDecorEffect} from '../dist/index.js';
+import {drawFrame, createCanvasFrame} from '../dist/canvas/frame.js';
 import {measureStaticCut} from '../dist/canvas/geometry.js';
 
 const config = {width: 640, height: 360, fps: 24};
@@ -94,4 +96,33 @@ test('scratch item, glyph, font and box changes cannot accumulate in immutable p
   assert.deepEqual(createCanvasFrame(await finalizeScene(p, service), 30), first);
   assert.deepEqual(createCanvasFrame(plan, 60).items, []);
   assert.equal(createCanvasFrame(plan, 60).box, null);
+});
+
+test('fixed passes surround the entire transformed Cut and skip gaps', async () => {
+  const events = [], stack = [];
+  let shift = 0;
+  const mark = name => {events.push([name, shift]);};
+  const ctx = {
+    save() {stack.push(shift);}, restore() {shift = stack.pop();},
+    resetTransform() {shift = 0;}, clearRect() {mark('clear');},
+    translate(x) {shift += x;}, scale() {}, fillText(ch) {mark(ch);},
+    beginPath() {}, moveTo() {}, lineTo() {}, stroke() {mark('line');},
+  };
+  const decor = ['back', 'front'].map(layer => defineDecorEffect({
+    id: 'test.' + layer, name: layer, description: layer, tags: [], schema: {}, layer,
+    draw() {mark(layer);},
+  })());
+  const prepared = scene([{text: {text: 'A', source: {line: 0, cut: 0, lineText: 'BA'}, emphasis: []},
+    from: 2, durationInFrames: 50, layout: center({params: {sub: true, under: true}}), decor,
+    enter: null, hold: null, exit: null}], {background: null});
+  const plan = await finalizeScene(prepared, {prepareFonts() {}, measureCut: (c, s) => measureCenterCut(c, s, () => 1)});
+  const canvas = {...config, getContext: () => ctx};
+  drawFrame(canvas, plan, 25);
+  const baseline = events.splice(0);
+  assert.deepEqual(baseline.map(([name]) => name), ['clear','back','A','B','A','line','front']);
+  const passes = {background: () => mark('pattern'), transformContent: c => c.translate(20, 0), overlay: () => mark('flash')};
+  drawFrame(canvas, plan, 25, undefined, passes);
+  assert.deepEqual(events.splice(0), [['clear',0], ['pattern',0], ...baseline.slice(1).map(([name,x]) => [name,x+20]), ['flash',0]]);
+  drawFrame(canvas, plan, 1, undefined, passes);
+  assert.deepEqual(events, [['clear',0]]);
 });

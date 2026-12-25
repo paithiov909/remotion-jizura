@@ -22,14 +22,17 @@ export function createCanvasFrame(plan: ScenePlan<CutGeometry>, frame: number): 
   };
 }
 
+type CanvasPass = (ctx: CanvasRenderingContext2D) => void;
+export type FramePasses = {background?: CanvasPass; transformContent?: CanvasPass; overlay?: CanvasPass};
+
 // Internal synchronous entry; effects use owned scratch data and stateless layers.
 // No callback or mutable item belongs in ScenePlan.
 // The optional transform is used by development tests, not a public effect API.
 export function drawFrame(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeometry>, frame: number,
-  transform?: (work: CanvasFrame) => void): void {
+  transform?: (work: CanvasFrame) => void, passes?: FramePasses): void {
   const work = createCanvasFrame(plan, frame);
   drawEmptyFrame(canvas, plan.prepared.background, work.state.sceneActive);
   if (!work.cut) return;
   transform?.(work);
-  drawEffects(canvas, plan, work);
+  drawEffects(canvas, plan, work, passes);
 }
