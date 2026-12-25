@@ -1374,5 +1374,33 @@
   "effects/decor/pushIn/parameters/zoom/description": {
     "text": "最初のフレームに対する最後のフレームの倍率。1フレームだけの場合は元の大きさを保ちます。",
     "sourceHash": "4fcd232133e5c3e051526718b68ef4891e75ca7f0106395d96b84cef3e8145d6"
+  },
+  "effects/decor/handheld/name": {
+    "text": "手持ちカメラ",
+    "sourceHash": "4ce79ea29ad42b5fb2dc1098ae83c5be7476cc08affc80b8b4c9a2f17b072d28"
+  },
+  "effects/decor/handheld/description": {
+    "text": "ゆっくりした揺れと細かな振動を重ね、文字と装飾を一緒に動かしたり傾けたりします。",
+    "sourceHash": "6e3e7a50881cffa919948aa8b5b2d401dbd4560cd882deae1d9f74d9e461ccb7"
+  },
+  "effects/decor/handheld/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/decor/handheld/conditions/1": {
+    "text": "読み込み済みのフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/decor/handheld/constraints/0": {
+    "text": "背景はカメラの揺れに追従しません。文字が動く分の余白を取ってください。",
+    "sourceHash": "85891928c42ad346c7c49bf690c2463f6dbe8876ea28ab26ccd10245e37785fc"
+  },
+  "effects/decor/handheld/parameters/amount/description": {
+    "text": "揺れ、傾き、わずかな拡大の強さ。0 にするとすべて無効になります。",
+    "sourceHash": "d04ff07a94e6442c809a1f8306d1eeb2df92c0a1e36da42bb8ad2810eae4572a"
+  },
+  "effects/decor/handheld/parameters/speed/description": {
+    "text": "シードで決まるカメラの動きの再生速度。",
+    "sourceHash": "248f2fd0cdf9465bfcbb8c527fdf94f144d83321c63ef230b77f9177f7080419"
   }
 }
