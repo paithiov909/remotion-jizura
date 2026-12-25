@@ -26,7 +26,7 @@ export function prepareEffectItems(work: CanvasFrame, scene?: ScenePlan<CutGeome
   if (!work.cut) return [];
   const motions = work.items.map(item => {
     const base = {...item, glyphs: item.glyphs};
-    const motion = applyMotion(item, work.cut!.prepared, work.state);
+    const motion = applyMotion(item, work.cut!.prepared, work.state, scene?.width);
     if (base.size !== item.size || base.track !== item.track) remeasure(item, base, work.cut!.prepared);
     return motion;
   });

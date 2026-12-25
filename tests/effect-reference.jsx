@@ -74,7 +74,7 @@ export function drawReference(canvas, plan, frame) {
       return {...c, color: cut.emphasis.some(e => index >= e.start && index < e.end) ? cut.style.emphasisColor : it.color};
     }});
   };
-  for (const [group, id, effect] of [['ENTER', 'pop', cut.enter], ['ENTER', 'wipe', cut.enter], ['HOLD', 'breathe', cut.hold], ['EXIT', 'drift', cut.exit], ['ENTER', 'spin', cut.enter], ['ENTER', 'fadeStagger', cut.enter], ['ENTER', 'waveIn', cut.enter], ['ENTER', 'slideL', cut.enter], ['EXIT', 'shrink', cut.exit], ['HOLD', 'jitter', cut.hold], ['HOLD', 'wave', cut.hold], ['HOLD', 'orbitSmall', cut.hold], ['HOLD', 'dangle', cut.hold]]) {
+  for (const [group, id, effect] of [['ENTER', 'pop', cut.enter], ['ENTER', 'wipe', cut.enter], ['HOLD', 'breathe', cut.hold], ['EXIT', 'drift', cut.exit], ['ENTER', 'spin', cut.enter], ['ENTER', 'fadeStagger', cut.enter], ['ENTER', 'waveIn', cut.enter], ['ENTER', 'slideL', cut.enter], ['EXIT', 'scatter', cut.exit], ['EXIT', 'shrink', cut.exit], ['HOLD', 'jitter', cut.hold], ['HOLD', 'wave', cut.hold], ['HOLD', 'orbitSmall', cut.hold], ['HOLD', 'dangle', cut.hold]]) {
     const old = J[group][id].apply;
     J[group][id].apply = (env, it, ...args) => {it.seed = effect ? h(effect.seed, (it.mi ?? 0) + 1, 7) : 0; return old(['orbitSmall','dangle'].includes(id) ? {...env, fx: {...env.fx, motion: 0.7}} : env, it, ...(['wave','orbitSmall','dangle'].includes(id) ? [(args[0] ?? 0) * (effect?.params.amount ?? 1), ...args.slice(1)] : args));};
   }

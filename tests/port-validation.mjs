@@ -20,7 +20,7 @@ const flags = Object.fromEntries(process.argv.slice(2).map(arg => {
   return [match[1], match[2] ?? true];
 }));
 const effectPresets = {center: ['center'], pop: ['pop'], wipe: ['wipe'], drift: ['drift'], breathe: ['breathe'],
-  kasumi: ['kasumi'], checkerStrip: ['checker'], mixed: ['mixed'], slideLeft: ['slideLeft'], shrink: ['shrink'],
+  kasumi: ['kasumi'], checkerStrip: ['checker'], mixed: ['mixed'], slideLeft: ['slideLeft'], shrink: ['shrink'], scatter: ['scatter'],
   wave: ['wave'], orbitSmall: ['orbitSmall'], dangle: ['dangle'],
   spin: ['spin'], fadeStagger: ['fadeStagger'], waveIn: ['waveIn'],
   jitter: ['jitter'], brackets: ['brackets','brackets-pop'], offsetLines: ['custom'], glyphWave: ['custom'], boxRule: ['custom']};

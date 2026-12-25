@@ -25,6 +25,7 @@ export const demos = [
   entry('hold', 'dangle', {amount: 1}),
   entry('exit', 'drift', {}, 82),
   entry('exit', 'shrink', {}, 82),
+  entry('exit', 'scatter', {}, 86),
   entry('decor', 'kasumi', {n: 2, right: true, low: false, accent: true, corner: false, big: false, mode: 'count', from: 0, to: 96, v: 2, r: 0.4}),
   entry('decor', 'checkerStrip', {n: 2, right: true, low: false, accent: true, corner: false, big: false, mode: 'count', from: 0, to: 96, v: 2, r: 0.4}),
   entry('decor', 'brackets', {pad: 18, stroke: 2.2, accent: false}),

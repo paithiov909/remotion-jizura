@@ -10,6 +10,6 @@ const motion = (id: string) => motionDefinitions.find(definition => definition.i
 export const builtinDefinitions: readonly BuiltinDefinition[] = freeze([
   centerDefinition, motion('pop'), motion('wipe'), motion('drift'), motion('breathe'),
   kasumiDefinition, checkerStripDefinition, mixedDefinition, motion('slideLeft'),
-  motion('spin'), motion('fadeStagger'), motion('waveIn'), motion('shrink'), motion('jitter'),
+  motion('spin'), motion('fadeStagger'), motion('waveIn'), motion('shrink'), motion('scatter'), motion('jitter'),
   motion('wave'), motion('orbitSmall'), motion('dangle'), bracketsDefinition,
 ]);

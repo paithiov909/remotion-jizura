@@ -1,7 +1,7 @@
 import React from 'react';
 import {CanvasImage, HtmlInCanvas, staticFile, useCurrentFrame} from 'remotion';
 import {blur} from '@remotion/effects/blur';
-import {JizuraScene, JizuraCut, center, pop, wipe, drift, breathe, kasumi, checkerStrip, sliceGlitch, mixed, slideLeft, shrink, jitter, brackets,
+import {JizuraScene, JizuraCut, center, pop, wipe, drift, breathe, kasumi, checkerStrip, sliceGlitch, mixed, slideLeft, shrink, scatter, jitter, brackets,
   spin, fadeStagger, waveIn, wave, orbitSmall, dangle, defineLayoutEffect, type JizuraCutProps, type JizuraSceneProps} from 'remotion-jizura';
 import {offsetLines, glyphWave, boxRule} from '../examples/custom/effects.tsx';
 import {imageSource} from '../examples/image-effects/ImageEffects.tsx';
@@ -34,6 +34,7 @@ export function portInputs(spec: PortCase, edit = false, fontSrc = '/NotoSansJP.
   if (spec.motionMixed) cut.layout = mixed({seed: spec.seed, params: {mode: 'line', rotAmp: 6, smallK: 0.5, accentIdx: 2, ...spec.mixed, ...(edit ? {mode: 'stair', rotAmp: 0} : {})}});
   if (p === 'pop' || p === 'combined') cut.enter = pop({seed: spec.seed});
   if (p === 'wipe') cut.enter = wipe({seed: spec.seed});
+  if (p === 'scatter') {cut.exit = scatter({seed: spec.seed}); cut.hold = wave({seed: spec.seed});}
   if (p === 'drift' || p === 'combined') cut.exit = drift({seed: spec.seed});
   if (p === 'breathe' || p === 'combined') cut.hold = breathe({seed: spec.seed});
   if (p === 'kasumi' || p === 'combined') cut.decor = [kasumi({seed: spec.seed, params: {n: 2, right: false, ...spec.decor}})];

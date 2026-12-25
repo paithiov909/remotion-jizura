@@ -20,7 +20,7 @@ test('Remotion packages resolve to one version in the lockfile', () => {
 });
 
 test('root exposes only the public contract and imports without DOM access', () => {
-  assert.deepEqual(Object.keys(api).sort(), ['JizuraScene', 'JizuraCut', 'JizuraError', 'defineLayoutEffect', 'defineMotionEffect', 'defineDecorEffect', 'resolveScene', 'sliceGlitch', 'getEffectCatalog', 'searchEffects', 'parseLines', 'center', 'pop', 'wipe', 'drift', 'breathe', 'kasumi', 'checkerStrip','mixed','slideLeft','shrink','jitter','brackets','spin','fadeStagger','waveIn','wave','orbitSmall','dangle'].sort());
+  assert.deepEqual(Object.keys(api).sort(), ['JizuraScene', 'JizuraCut', 'JizuraError', 'defineLayoutEffect', 'defineMotionEffect', 'defineDecorEffect', 'resolveScene', 'sliceGlitch', 'getEffectCatalog', 'searchEffects', 'parseLines', 'center', 'pop', 'wipe', 'drift', 'breathe', 'kasumi', 'checkerStrip','mixed','slideLeft','shrink','scatter','jitter','brackets','spin','fadeStagger','waveIn','wave','orbitSmall','dangle'].sort());
 });
 test('empty Scene resolves dimensions, background and stage 03 settings', () => {
   const scene = prepareSceneFromProps({durationInFrames: 24}, config);

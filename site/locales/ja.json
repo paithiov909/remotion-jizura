@@ -1222,5 +1222,29 @@
   "effects/hold/dangle/parameters/amount/description": {
     "text": "移動量、半径、角度の倍率。0で動きを止めます。時間や seed による位相は変わりません。",
     "sourceHash": "fd77acc05cdbdf26055d639b379e20cf95d70782a0a52d5daaca6a8f57f55114"
+  },
+  "effects/exit/scatter/name": {
+    "text": "飛散",
+    "sourceHash": "5397aab6dde371e9847f2336ea50ff1e2c5c8b1c35646a1bff3ab29d5c91a50c"
+  },
+  "effects/exit/scatter/description": {
+    "text": "文字が一つずつ回転・拡大しながら、加速して飛び散り、消えていきます。",
+    "sourceHash": "dd5aaae2572deff87fede588ff8c36a083ec716ebcf2006e367af0adb02e8123"
+  },
+  "effects/exit/scatter/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/exit/scatter/conditions/1": {
+    "text": "読み込み済みフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/exit/scatter/constraints/0": {
+    "text": "文字ごとの遅れ、飛ぶ方向、回転はシードで決まります。移動距離はキャンバスの幅に比例します。",
+    "sourceHash": "fdad7ed4ed98c8372303b893e8e3cb2584ff8ba4275e90f7ca9b5332698ad2fb"
+  },
+  "effects/exit/scatter/constraints/1": {
+    "text": "速さは Cut の退場時間で設定します。公開 parameter はありません。",
+    "sourceHash": "a3b309a185f8bcbcf01c05a9e0503eeca147bb5619ef2a38ffaea90d3416e12b"
   }
 }

@@ -56,6 +56,8 @@ export const portCases: readonly PortCase[] = [
   c('slide-single', 'slideLeft', 'One glyph has no stagger.', {text: '*朝*', enter: 4}),
   c('slide-multiline', 'slideLeft', 'Multiple lines and original glyph traversal.', {text: '朝ABC\n*希望*かな', enter: 12, width: 360, height: 640}),
   c('batch-one-frame', 'batch', 'All new effects at D1: static text, no forced decor.', {text: '*朝*だ', duration: 1, enter: 0, exit: 0}),
+  c('scatter', 'scatter', 'Seeded exit combined with wave.', {exit: 18, seed: 1234, extraFrames: [12, 13, 23, 26, 30], video: true}),
+  c('scatter-short', 'scatter', 'Short transparent Cut with seed zero.', {duration: 7, exit: 4, background: null, extraFrames: [3, 4, 6, 7]}),
   c('shrink', 'shrink', 'Item-center shrink plus breathe spacing; exit start/mid/end.', {exit: 10, video: true}),
   c('jitter', 'jitter', 'Step-indexed motion and hold ramp.', {video: true, extraFrames: [7, 8, 9, 10]}),
   c('jitter-high', 'jitter', 'Upper displacement bound on portrait/multiline text.', {jitterAmount: 4, width: 360, height: 640, text: '朝ABC\n*希望*かな'}),

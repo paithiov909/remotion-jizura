@@ -7,7 +7,7 @@ const close = (actual, expected, label) => check(Math.abs(actual - expected) < 1
 export function batchGates(plan, work, motions) {
   if (!work.cut) return [];
   const effects = [work.cut.prepared.layout, work.cut.prepared.enter, work.cut.prepared.exit, work.cut.prepared.hold, ...work.cut.prepared.decor];
-  if (!effects.some(e => ['mixed','slideLeft','spin','fadeStagger','waveIn','wave','orbitSmall','dangle','shrink','jitter','brackets'].includes(e?.id))) return [];
+  if (!effects.some(e => ['mixed','slideLeft','spin','fadeStagger','waveIn','wave','orbitSmall','dangle','shrink','scatter','jitter','brackets'].includes(e?.id))) return [];
   const cut = work.cut.prepared, staticItems = work.cut.geometry.items, state = work.state;
   const J = referenceRuntime(cut.font), passed = [];
   close(state.step, Math.floor(state.evaluationSeconds * 24 + 1e-6), 'jitter step from quantized seconds');
@@ -100,6 +100,14 @@ export function batchGates(plan, work, motions) {
           close((expected.dy ?? 0) - hh * Math.cos(th), -hh, 'dangle fixed top pivot y');
         }
         passed.push(`${cut.hold.id} independent original strength/phase/index/pivot`);
+      }
+      if (state.applyExit && cut.exit?.id === 'scatter') {
+        const old = {seed: J.h(cut.exit.seed, (base.index ?? 0) + 1, 7), charFns: []};
+        J.EXIT.scatter.apply({W: plan.prepared.width}, old, state.pOut);
+        const expected = old.charFns[0](g.i) ?? {};
+        dx += expected.dx ?? 0; dy += expected.dy ?? 0; rotation += expected.rot ?? 0;
+        alpha *= expected.a ?? 1; scale *= expected.s ?? 1;
+        passed.push('scatter seeded exit and hold composition');
       }
       if (state.applyExit && cut.exit?.id === 'shrink') alpha *= 1 - state.pOut ** 6;
       // Only these cases use pop; its formula has its own prior reference gate.

@@ -7,7 +7,7 @@ import {measureCenterCut} from '../dist/canvas/center.js';
 import {measureMixedCut} from '../dist/canvas/mixed.js';
 import {createCanvasFrame} from '../dist/canvas/frame.js';
 import {prepareEffectItems} from '../dist/canvas/effect-frame.js';
-import {slideLeftChar, jitterChar} from '../dist/effects/motion.js';
+import {scatterChar, slideLeftChar, jitterChar} from '../dist/effects/motion.js';
 import installUtil from '../legacy/jizura/engine/util.ts';
 import installText from '../legacy/jizura/engine/text.ts';
 import installAnimation from '../legacy/jizura/effects/core/animation.ts';
@@ -55,5 +55,15 @@ test('shrink modifies full item size and spacing before glyph layout, matching o
     close(actual.x,base.x);close(actual.y,base.y);
     const total=4*old.size+3*old.track*old.size;
     actual.glyphs.forEach((g,i)=>close(g.x,-total/2+old.size/2+i*(old.size+old.track*old.size)));
+  }
+});
+
+test('scatter matches original delays, transforms and opacity', () => {
+  for (const seed of [0, 1234, -1]) for (const p of [0, 0.1, 0.5, 0.9, 1]) {
+    const item = {seed, charFns: []};
+    J.exit.scatter.apply({W: 640}, item, p);
+    for (let i = 0; i < 12; i++) {
+      assert.deepEqual(scatterChar(seed, i, p, 640), item.charFns[0](i) ?? {});
+    }
   }
 });

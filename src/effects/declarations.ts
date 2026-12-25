@@ -1,7 +1,7 @@
 import type {
   CenterParams, DecorParams, EffectOptions, NoParams, CenterEffect, PopEffect,
   WaveParams, OrbitSmallParams, DangleParams, WaveEffect, OrbitSmallEffect, DangleEffect, SpinEffect, FadeStaggerEffect, WaveInEffect, WipeEffect, DriftEffect, BreatheEffect, KasumiEffect, CheckerStripEffect,
-  MixedParams, MixedEffect, SlideLeftEffect, ShrinkEffect, JitterParams, JitterEffect, BracketsParams, BracketsEffect,
+  MixedParams, MixedEffect, SlideLeftEffect, ShrinkEffect, ScatterEffect, JitterParams, JitterEffect, BracketsParams, BracketsEffect,
 } from '../types.js';
 import {builtinDefinitions} from './builtin-definitions.js';
 import {resolveBuiltinParams, validateBuiltinParams, type BuiltinDefinition} from './definition.js';
@@ -21,7 +21,7 @@ export type ResolvedEffect = Readonly<{
 // Candidate order/weights remain the API v1 equal-probability selection.
 export const CANDIDATES = freeze({layout: ['center'], enter: ['pop', 'wipe'], exit: ['drift'], hold: ['breathe'], decor: ['kasumi', 'checkerStrip']});
 // Accepted IDs are separate from the unchanged automatic candidate list.
-export const SUPPORTED = freeze({layout: ['center', 'mixed'], enter: ['pop', 'wipe', 'slideLeft', 'spin', 'fadeStagger', 'waveIn'], exit: ['drift', 'shrink'], hold: ['breathe', 'jitter', 'wave', 'orbitSmall', 'dangle'], decor: ['kasumi', 'checkerStrip', 'brackets']});
+export const SUPPORTED = freeze({layout: ['center', 'mixed'], enter: ['pop', 'wipe', 'slideLeft', 'spin', 'fadeStagger', 'waveIn'], exit: ['drift', 'shrink', 'scatter'], hold: ['breathe', 'jitter', 'wave', 'orbitSmall', 'dangle'], decor: ['kasumi', 'checkerStrip', 'brackets']});
 function builtinDefinition(group: Group, id: string): BuiltinDefinition {
   const definition = builtinDefinitions.find(definition => definition.group === group && definition.id === id);
   if (!definition) throw new Error(`Missing built-in definition: ${group}/${id}`);
@@ -58,6 +58,7 @@ export function checkerStrip(o?: EffectOptions<DecorParams>): CheckerStripEffect
 export function mixed(o?: EffectOptions<MixedParams>): MixedEffect {return factory('layout', 'mixed', o) as MixedEffect;}
 export function slideLeft(o?: EffectOptions<NoParams>): SlideLeftEffect {return factory('enter', 'slideLeft', o) as SlideLeftEffect;}
 export function shrink(o?: EffectOptions<NoParams>): ShrinkEffect {return factory('exit', 'shrink', o) as ShrinkEffect;}
+export function scatter(o?: EffectOptions<NoParams>): ScatterEffect {return factory('exit', 'scatter', o) as ScatterEffect;}
 export function jitter(o?: EffectOptions<JitterParams>): JitterEffect {return factory('hold', 'jitter', o) as JitterEffect;}
 export function brackets(o?: EffectOptions<BracketsParams>): BracketsEffect {return factory('decor', 'brackets', o) as BracketsEffect;}
 export function spin(o?: EffectOptions<NoParams>): SpinEffect {return factory('enter', 'spin', o) as SpinEffect;}

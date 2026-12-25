@@ -1,6 +1,6 @@
 // Opt-in Node equations/geometry/endpoint checks. Routine tests use a separate list.
 import {spawnSync} from 'node:child_process';
-const effects = ['center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','jitter','brackets','sliceGlitch','spin','fadeStagger','waveIn','wave','orbitSmall','dangle','offsetLines','glyphWave','boxRule','blur'];
+const effects = ['center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','scatter','jitter','brackets','sliceGlitch','spin','fadeStagger','waveIn','wave','orbitSmall','dangle','offsetLines','glyphWave','boxRule','blur'];
 const args = process.argv.slice(2);
 const effectArg = args.find(a => a.startsWith('--effect='));
 const batchArg = args.find(a => a.startsWith('--batch='));
@@ -22,13 +22,13 @@ function run(files, pattern, effect) {
 }
 for (const id of selected.filter(id => ['spin','fadeStagger','waveIn'].includes(id))) run(['motion-enter-individual'], id, id);
 for (const id of selected.filter(id => ['wave','orbitSmall','dangle'].includes(id))) run(['motion-hold-individual'], id, id);
-const formula = {center:'center ', pop:'pop formulas', drift:'drift formulas|fragment polygons', mixed:'mixed measures', slideLeft:'slideLeft matches', shrink:'shrink modifies', jitter:'jitter matches'};
+const formula = {center:'center ', pop:'pop formulas', drift:'drift formulas|fragment polygons', mixed:'mixed measures', slideLeft:'slideLeft matches', scatter:'scatter matches', shrink:'shrink modifies', jitter:'jitter matches'};
 for (const id of selected) {
   console.log(`Individual Node target: ${id}`);
   run(['catalog-individual'],null,id);
   if (!['offsetLines','glyphWave','boxRule','blur'].includes(id)) run(['shared-definitions'],null,id);
   if (['mixed', 'kasumi', 'brackets'].includes(id)) run(['pilot-definitions'],null,id);
-  if (formula[id]) run([['mixed','slideLeft','shrink','jitter'].includes(id)?'batch-individual':'effects-individual'],formula[id],id);
+  if (formula[id]) run([['mixed','slideLeft','shrink','scatter','jitter'].includes(id)?'batch-individual':'effects-individual'],formula[id],id);
   if (id === 'sliceGlitch') run(['image-effects-individual'],null,id);
 }
 if (selected.some(id => ['offsetLines','glyphWave','boxRule','blur'].includes(id))) run(['development-catalog'],null,selected.filter(id => ['offsetLines','glyphWave','boxRule','blur'].includes(id)).join(','));

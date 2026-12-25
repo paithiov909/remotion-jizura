@@ -21,6 +21,13 @@ export function jitterChar(seed: number, step: number, i: number, size: number, 
   const a = size * MOTION.jitterSize * amt * amount;
   return a < MOTION.jitterThreshold ? {} : {dx: rs(seed | 0, step, i, 1) * a, dy: rs(seed | 0, step, i, 2) * a, rot: rs(seed | 0, step, i, 3) * MOTION.jitterDegrees * amt};
 }
+export function scatterChar(seed: number, i: number, p: number, width: number): CharTransform {
+  const q = clamp((p - r(seed, i, 51) * 0.35) / 0.65);
+  if (q === 0) return {};
+  const e = E.inCubic(q), angle = r(seed, i, 52) * TAU;
+  return {dx: Math.cos(angle) * width * 0.7 * e, dy: Math.sin(angle) * width * 0.45 * e,
+    rot: rs(seed, i, 53) * 540 * e, s: 1 + e * 0.8, a: 1 - q * q};
+}
 export function driftPiece(seed: number, ci: number, pj: number, size: number, elapsed: number, dur: number): PieceTransform | null {
   seed |= 0;
   const x = (elapsed - r(seed, ci, pj, 31) * dur * 0.3) / (dur * 0.7);
@@ -31,12 +38,12 @@ export function driftPiece(seed: number, ci: number, pj: number, size: number, e
     rot: rs(seed, ci, pj, 34) * 80 * e, s: 1 - 0.35 * e, st: 1 + e * 0.8, sdir: ang / DEG, a: 1 - e * e};
 }
 export type ItemMotion = {chars: CharTransform[]; clip?: [number, number]; bar?: {x: number; h: number}; driftSeed?: number};
-export function applyMotion(item: FrameItem, cut: PreparedCut, state: FrameState): ItemMotion {
+export function applyMotion(item: FrameItem, cut: PreparedCut, state: FrameState, width?: number): ItemMotion {
   const motion: ItemMotion = {chars: []};
   const seedFor = (effect: NonNullable<PreparedCut['hold']>) => itemSeed(effect.seed, item.index ?? 0);
   const combine = (next: CharTransform, i: number) => {
     const prev = motion.chars[i] ?? {};
-    motion.chars[i] = {...prev, dx: (prev.dx ?? 0) + (next.dx ?? 0), dy: (prev.dy ?? 0) + (next.dy ?? 0), rot: (prev.rot ?? 0) + (next.rot ?? 0), a: (prev.a ?? 1) * (next.a ?? 1)};
+    motion.chars[i] = {...prev, ...(next.s === undefined ? {} : {s: (prev.s ?? 1) * next.s}), dx: (prev.dx ?? 0) + (next.dx ?? 0), dy: (prev.dy ?? 0) + (next.dy ?? 0), rot: (prev.rot ?? 0) + (next.rot ?? 0), a: (prev.a ?? 1) * (next.a ?? 1)};
   };
   // Enter measures BEFORE breathe, as mainDraw does; glyphs are then re-laid out.
   if (state.applyEnter && cut.enter?.id === 'pop') motion.chars = item.glyphs.map(g => popChar(seedFor(cut.enter!), g.i, item.glyphs.length, state.pIn));
@@ -63,6 +70,10 @@ export function applyMotion(item: FrameItem, cut: PreparedCut, state: FrameState
     item.glyphs.forEach((g, i) => combine(cut.hold!.id === 'wave' ? waveChar(g.i, item.size, seconds, k)
       : cut.hold!.id === 'orbitSmall' ? orbitSmallChar(seedFor(cut.hold!), g.i, item.size, seconds, k)
       : dangleChar(seedFor(cut.hold!), g.i, item.size, item.sy, seconds, k), i));
+  }
+  if (state.applyExit && cut.exit?.id === 'scatter' && width !== undefined) {
+    const seed = seedFor(cut.exit);
+    item.glyphs.forEach((g, i) => combine(scatterChar(seed, g.i, state.pOut, width), i));
   }
   if (state.applyExit && cut.exit?.id === 'shrink') {
     const e = E.inCubic(state.pOut);
