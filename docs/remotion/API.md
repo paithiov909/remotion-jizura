@@ -107,6 +107,28 @@ Read [Effect composition](REFERENCE-EFFECTS.md#effect-composition) for layers an
 Use `getEffectCatalog()` for individual parameter meaning, bounds, defaults, requirements, and limitations.
 Use `resolveScene()` to inspect actual text/decor parameters after seed resolution.
 
+### Camera movement
+
+Use `decor={[pushIn({params: {zoom: 1.2}})]}` to enlarge a Cut's text and decorations together.
+The scene background and the seigaiha pattern stay in screen space. Leave room around the text.
+
+For arbitrary React children, import `evaluateCamera` from `remotion-jizura`.
+Apply the returned style to a composition-sized wrapper inside any existing transform.
+
+```tsx
+const camera = evaluateCamera(
+  {localFrame: frame, fps, durationInFrames, width, height, seed: 42},
+  ({progress}) => ({scaleX: 1 + 0.2 * progress, scaleY: 1 + 0.2 * progress}),
+);
+return <div style={{width, height, ...camera.style}}>{children}</div>;
+```
+
+The callback receives the input fields, elapsed seconds and progress from zero to one
+(zero for a single frame). Keep it deterministic. The matrix scales, shears along X,
+rotates around the frame center, then translates in pixels. Angles use degrees.
+For Canvas, call `ctx.transform(...camera.matrix)` between `save()` and `restore()`.
+
+
 <a id="独自effectとinspection"></a>
 
 ## Custom effects and inspection

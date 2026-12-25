@@ -114,4 +114,10 @@ export const circularDefinitions = freeze<BuiltinDefinition[]>([
     description: 'Drift staggered rows of nested wave crests behind the text.',
     constraints: ['The pattern stays in screen space and restarts with each Cut.'],
     parameters: {right: {...cornerDecor.parameters.right, description: 'Move the waves to the right.'}}},
+  {...circularDecor, id: 'pushIn', layer: 'back', name: 'Slow push-in',
+    sources: ['src/effects/decor-definitions.ts', 'src/effects/camera.ts', 'src/canvas/effect-frame.ts'],
+    description: 'Gradually enlarge the text and decorations around the center of the frame.',
+    constraints: ['The wave background stays fixed in screen space. Large zooms can crop text.'],
+    parameters: {zoom: {type: 'number', min: 1, max: 2, unit: 'ratio', default: {kind: 'fixed', value: 1.021},
+      usage: 'effective', description: 'Final scale relative to the first frame. A single frame keeps its original size.'}}},
 ] satisfies BuiltinDefinition[]);

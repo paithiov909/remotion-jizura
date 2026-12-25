@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {prepareScene, finalizeScene} from '../dist/core/scene-plan.js';
 import {evaluateFrame} from '../dist/core/frame.js';
-import {center, defineDecorEffect} from '../dist/index.js';
+import {center, pushIn, defineDecorEffect} from '../dist/index.js';
 import {drawFrame, createCanvasFrame} from '../dist/canvas/frame.js';
 import {measureStaticCut} from '../dist/canvas/geometry.js';
 
@@ -125,4 +125,23 @@ test('fixed passes surround the entire transformed Cut and skip gaps', async () 
   assert.deepEqual(events.splice(0), [['clear',0], ['pattern',0], ...baseline.slice(1).map(([name,x]) => [name,x+20]), ['flash',0]]);
   drawFrame(canvas, plan, 1, undefined, passes);
   assert.deepEqual(events, [['clear',0]]);
+});
+
+test('pushIn scales content only, including the last local frame', async () => {
+  for (const durationInFrames of [1,5]) {
+    const prepared = scene([{text: 'A', from: 2, durationInFrames, decor: [pushIn({params: {zoom: 1.5}})],
+      enter: null, hold: null, exit: null}], {background: null});
+    const plan = await finalizeScene(prepared, {prepareFonts() {}, measureCut: (c,s) => measureCenterCut(c,s,() => 1)});
+    let scale = 1;
+    const stack = [], seen = [];
+    const mark = () => {seen.push(scale);};
+    const ctx = {save() {stack.push(scale);}, restore() {scale = stack.pop();},
+      resetTransform() {}, clearRect() {}, translate() {}, scale() {}, fillText: mark,
+      transform(a,b,c,d,e,f) {
+        close(a,d); close(e,320*(1-a)); close(f,180*(1-a)); scale *= a;
+      }};
+    for (const i of [durationInFrames-1,0]) drawFrame({...config,getContext: () => ctx},plan,2+i,undefined,
+      {background: mark, transformContent: () => {scale *= 2;}, overlay: mark});
+    assert.deepEqual(seen,[1,durationInFrames === 1 ? 2 : 3,1,1,2,1]);
+  }
 });
