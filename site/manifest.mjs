@@ -34,6 +34,7 @@ export const demos = [
   entry('decor', 'seigaiha', {right: true}),
   entry('decor', 'pushIn', {zoom: 1.3}, 60, '近づく*景色*'),
   entry('decor', 'handheld', {amount: 2, speed: 1.5}, 40, '揺れる*街*'),
+  entry('decor', 'cropMarks', {big: true, accent: true}, 18, '印刷*見本*'),
   entry('decor', 'brackets', {pad: 18, stroke: 2.2, accent: false}),
   entry('layout', 'example.offsetLines', {offset: -0.06}),
   entry('hold', 'example.glyphWave', {amplitude: 12, cycles: 0.8}),

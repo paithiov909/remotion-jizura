@@ -1402,5 +1402,33 @@
   "effects/decor/handheld/parameters/speed/description": {
     "text": "シードで決まるカメラの動きの再生速度。",
     "sourceHash": "248f2fd0cdf9465bfcbb8c527fdf94f144d83321c63ef230b77f9177f7080419"
+  },
+  "effects/decor/cropMarks/name": {
+    "text": "トンボ",
+    "sourceHash": "f9cf3727b1abb4071fced56675d6d7db91f3f80ae780a1495bc25c2742ed1e5f"
+  },
+  "effects/decor/cropMarks/description": {
+    "text": "文字の四隅に時計回りで二重の裁ち線を描き、続いて位置合わせ用の十字を表示します。",
+    "sourceHash": "8632daa11572850c439032d63df1ddb7f72895b2c8b5d7929dd01277366c08f0"
+  },
+  "effects/decor/cropMarks/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/decor/cropMarks/conditions/1": {
+    "text": "読み込み済みのフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/decor/cropMarks/constraints/0": {
+    "text": "トンボは文字の範囲に合わせて動きます。画面の端では文字に重なることがあります。",
+    "sourceHash": "27bd796247af995421bc3a90d21057523754adb8aa8f67d32a53cbf3f2a11bdb"
+  },
+  "effects/decor/cropMarks/parameters/big/description": {
+    "text": "上下左右のすべてに十字を表示し、円を加えます。",
+    "sourceHash": "b8c181d110606b78116a9fe5891a1198194d9c951fd8a5b433be44ce5a9c73d5"
+  },
+  "effects/decor/cropMarks/parameters/accent/description": {
+    "text": "背景とのコントラストが十分な場合、位置合わせの印にアクセント色を使います。",
+    "sourceHash": "05a02afe1f3f338e5a87e40d9adc96a9915a62fa187fb1a7509f4ec8d66024b3"
   }
 }
