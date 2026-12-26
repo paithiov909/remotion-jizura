@@ -95,7 +95,7 @@ execFileSync(path.join(consumer, 'node_modules/.bin/tsc'), ['-p', 'tsconfig.json
 await writeFile(path.join(consumer, 'public-import.mjs'), `import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import * as api from 'remotion-jizura';
-assert.deepEqual(Object.keys(api).sort(), ['JizuraScene','JizuraCut','JizuraError','defineLayoutEffect','defineMotionEffect','defineDecorEffect','resolveScene', 'sliceGlitch', 'getEffectCatalog', 'searchEffects','parseLines','center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','scatter','jitter','brackets','rings','reticle','radar','seigaiha','pushIn','handheld','cropMarks','evaluateCamera','spin','fadeStagger','waveIn','wave','orbitSmall','dangle'].sort());
+assert.deepEqual(Object.keys(api).sort(), ['JizuraScene','JizuraCut','JizuraError','defineLayoutEffect','defineMotionEffect','defineDecorEffect','resolveScene', 'sliceGlitch', 'getEffectCatalog', 'searchEffects','parseLines','center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','scatter','jitter','brackets','rings','reticle','radar','seigaiha','pushIn','handheld','cropMarks','drawBackground','evaluateCamera','spin','fadeStagger','waveIn','wave','orbitSmall','dangle'].sort());
 await assert.rejects(import('remotion-jizura/dist/core/scene-plan.js'), e=>e.code==='ERR_PACKAGE_PATH_NOT_EXPORTED');
 const catalog=api.getEffectCatalog();
 assert.equal(catalog.length,27); assert.equal(catalog.filter(e=>e.autoSelect).length,7);

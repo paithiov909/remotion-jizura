@@ -73,3 +73,21 @@ test('cropMarks stagger clockwise, add registration circles and fade on exit', (
   assert.deepEqual(sample(1,true,1),{lines:[],rings:[]});
   assert.deepEqual(sample(1),full);
 });
+
+test('seigaiha standalone overlays preserve state and follow the supplied clock', async () => {
+  const {drawBackground} = await import('../dist/index.js');
+  let depth = 0;
+  const sample = seconds => {
+    const arcs = [];
+    const ctx = {save() {depth++;}, restore() {depth--;}, beginPath() {}, moveTo() {}, stroke() {},
+      arc(...args) {arcs.push(args);}};
+    drawBackground(ctx, {width: 200, height: 100, seconds, seed: 1,
+      palette: {fg: '#ffffff', accent: '#ff0000', bg: '#000000'}}, {id: 'seigaiha', right: true});
+    assert.equal(depth, 0);
+    return arcs;
+  };
+  const first = sample(0);
+  assert.notDeepEqual(first, sample(1));
+  assert.deepEqual(first, sample(0));
+  assert.throws(() => sample(NaN), RangeError);
+});

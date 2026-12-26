@@ -1,3 +1,4 @@
+import {drawBackground} from '../effects/background.js';
 import {applyCustomMotions, frameContext} from './custom-frame.js';
 import {customRuntime} from '../effects/custom.js';
 import type {CanvasFrame, FrameItem, FramePasses} from './frame.js';
@@ -7,7 +8,7 @@ import {fontCSS} from './fonts.js';
 import {GlyphCache} from './glyphs.js';
 import {applyMotion, driftPiece, PID, type ItemMotion} from '../effects/motion.js';
 import {evaluateCamera, handheldPose} from '../effects/camera.js';
-import {drawCropMarks, drawSeigaiha, drawCheckerStrip, drawKasumi, drawRings, drawScope, drawBrackets, type DecorBag, type DecorEnv} from '../effects/decor.js';
+import {drawCropMarks, drawCheckerStrip, drawKasumi, drawRings, drawScope, drawBrackets, type DecorBag, type DecorEnv} from '../effects/decor.js';
 import {fail} from '../core/validation.js';
 import {E, DEG, lerp} from '../effects/math.js';
 
@@ -107,7 +108,9 @@ export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeomet
   }
   fixed(passes?.background);
   for (const effect of cut.decor) {
-    if (effect.id === 'seigaiha' && effect.customKey === undefined) fixed(() => drawSeigaiha(env, Boolean(effect.params.right)));
+    if (effect.customKey !== undefined) continue;
+    const frame = {width: env.W, height: env.H, seconds: env.lt, seed: effect.seed, palette: env.sc};
+    if (effect.id === 'seigaiha') drawBackground(ctx, frame, {id: effect.id, right: Boolean(effect.params.right)});
   }
   ctx.save();
   try {

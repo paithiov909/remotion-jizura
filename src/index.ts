@@ -13,3 +13,4 @@ export {sliceGlitch, type SliceGlitchParams} from './effects/slice-glitch.js';
 export {getEffectCatalog, searchEffects} from './catalog.js';
 export type * from './catalog-types.js';
 export {evaluateCamera, type CameraFrame, type CameraPose} from './effects/camera.js';
+export {drawBackground, type BackgroundFrame, type BackgroundPattern} from './effects/background.js';

@@ -107,6 +107,17 @@ Read [Effect composition](REFERENCE-EFFECTS.md#effect-composition) for layers an
 Use `getEffectCatalog()` for individual parameter meaning, bounds, defaults, requirements, and limitations.
 Use `resolveScene()` to inspect actual text/decor parameters after seed resolution.
 
+### Screen-space backgrounds
+
+Use `decor={[seigaiha()]}` for a pattern that restarts on each Cut and disappears in gaps.
+For a continuous layer, clear a separate Canvas each frame and call `drawBackground` from `remotion-jizura`
+before drawing content. The palette describes colors for contrast. Set the base fill separately.
+
+```ts
+drawBackground(ctx, {width, height, seconds: frame / fps, seed: 42, palette: {accent: "#ffcc88"}},
+  {id: "seigaiha", right: true});
+```
+
 ### Camera movement
 
 Use `decor={[pushIn({params: {zoom: 1.2}})]}` to enlarge a Cut's text and decorations together.
