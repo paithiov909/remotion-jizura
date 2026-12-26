@@ -63,6 +63,8 @@ export const portCases: readonly PortCase[] = [
   c('jitter-high', 'jitter', 'Upper displacement bound on portrait/multiline text.', {jitterAmount: 4, width: 360, height: 640, text: '朝ABC\n*希望*かな'}),
   c('jitter-zero', 'jitter', 'Zero motion amount; invariant hold geometry.', {jitterAmount: 0}),
   c('jitter-quantized', 'jitter', 'Same/adjacent quantized steps, reverse seeks and parallel.', {motionFps: 12, seed: 4294967295, extraFrames: [7, 8, 9, 10], parallel: true}),
+  c('cropMarks', 'cropMarks', 'Clockwise trim marks with registration circles.', {text: '印刷*見本*', legacy: false, video: true, exit: 6, extraFrames: [2, 4, 7, 15, 28]}),
+  c('cropMarks-short', 'cropMarks', 'Transparent portrait with plain crosses.', {text: '版', legacy: false, width: 360, height: 640, duration: 9, background: null, extraFrames: [1, 3, 6, 8]}),
   c('handheld', 'handheld', 'Shake text and brackets over screen-space waves.', {text: '揺れる*街*', legacy: false, video: true, seed: 1234, extraFrames: [1, 14, 29]}),
   c('handheld-short', 'handheld', 'Transparent portrait shake.', {text: '夜空', legacy: false, width: 360, height: 640, duration: 5, background: null, extraFrames: [1, 2, 4]}),
   c('pushIn', 'pushIn', 'Zoom brackets and text over screen-space waves.', {legacy: false, video: true, extraFrames: [1, 14, 29]}),

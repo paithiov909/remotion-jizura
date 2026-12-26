@@ -7,7 +7,7 @@ import {fontCSS} from './fonts.js';
 import {GlyphCache} from './glyphs.js';
 import {applyMotion, driftPiece, PID, type ItemMotion} from '../effects/motion.js';
 import {evaluateCamera, handheldPose} from '../effects/camera.js';
-import {drawSeigaiha, drawCheckerStrip, drawKasumi, drawRings, drawScope, drawBrackets, type DecorBag, type DecorEnv} from '../effects/decor.js';
+import {drawCropMarks, drawSeigaiha, drawCheckerStrip, drawKasumi, drawRings, drawScope, drawBrackets, type DecorBag, type DecorEnv} from '../effects/decor.js';
 import {fail} from '../core/validation.js';
 import {E, DEG, lerp} from '../effects/math.js';
 
@@ -94,6 +94,7 @@ export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeomet
         } else if (effect.id === 'kasumi') drawKasumi(env, bb, p);
         else if (effect.id === 'checkerStrip') drawCheckerStrip(env, bb, p);
         else if (effect.id === 'brackets') drawBrackets(env, work.box, p);
+        else if (effect.id === 'cropMarks') drawCropMarks(env, bb, Boolean(p.big), p.accent);
         else if (effect.id === 'rings') drawRings(env, bb, p);
         else if (effect.id === 'reticle' || effect.id === 'radar') drawScope(env, bb, p, effect.id);
       } finally {ctx.restore();}

@@ -4,7 +4,7 @@ import type {ResolvedStyle} from '../core/style.js';
 import {E, clamp, r, contrast, lum, lerp} from './math.js';
 import {BRACKETS, KASUMI, CHECKER} from './decor-definitions.js';
 type Point = [number, number];
-export type DecorBag = {seed: number; n: number; v: number; right: boolean; low: boolean; accent: boolean; pad?: number; stroke?: number};
+export type DecorBag = {big?: boolean; seed: number; n: number; v: number; right: boolean; low: boolean; accent: boolean; pad?: number; stroke?: number};
 export type DecorEnv = {W: number; H: number; sc: ResolvedStyle['palette']; ctx: CanvasRenderingContext2D; lt: number; ltb: number; pOut: number; pass: 'main'};
 const U = (env: DecorEnv) => Math.min(env.W, env.H) / 1080;
 const MG = (env: DecorEnv) => Math.round(Math.min(env.W, env.H) * 0.05);
@@ -234,4 +234,42 @@ export function drawSeigaiha(env: DecorEnv, right: boolean) {
     }
   }
   ctx.stroke();
+}
+
+export function drawCropMarks(env: DecorEnv, box: Box, big: boolean, accent: boolean) {
+  const opacity = outE(env);
+  if (opacity <= 0.003) return;
+  const {W, H, lt, sc} = env, u = U(env), bb = getBB(env, box);
+  const w = bb.x1 - bb.x0, h = bb.y1 - bb.y0, short = Math.min(w, h);
+  const pad = 19 * u + short * 0.08, gap = 8 * u, length = 26 * u + short * 0.05;
+  const margin = gap + length + u, line = Math.max(1, u);
+  const left = Math.max(margin, bb.x0 - pad), right = Math.min(W - margin, bb.x1 + pad);
+  const top = Math.max(margin, bb.y0 - pad), bottom = Math.min(H - margin, bb.y1 + pad);
+  if (right <= left || bottom <= top) return;
+
+  // Draw both trim lines at each corner before advancing clockwise.
+  [[-1,-1], [1,-1], [1,1], [-1,1]].forEach(([sx, sy], index) => {
+    const progress = E.outExpo((lt - index * 0.05) / 0.45);
+    if (!progress) return;
+    const x = sx < 0 ? left : right, y = sy < 0 ? top : bottom;
+    const end = gap + length * progress;
+    for (const offset of [0, 9 * u]) {
+      const xx = x + sx * offset, yy = y + sy * offset;
+      segs(env, [[x + sx * gap, yy, x + sx * end, yy], [xx, y + sy * gap, xx, y + sy * end]],
+        sc.fg, line, opacity * (offset ? 0.55 : 0.9));
+    }
+  });
+
+  const progress = E.outExpo((lt - 0.15) / 0.45);
+  if (!progress) return;
+  const cx = (left + right) / 2, cy = (top + bottom) / 2;
+  const marks = [[cx, top - gap, 0, -1], [cx, bottom + gap, 0, 1]];
+  if (big || h > w) marks.push([left - gap, cy, -1, 0], [right + gap, cy, 1, 0]);
+  const size = 20 * u * progress, color = accent ? ACC(env) : sc.fg;
+  for (const [x, y, dx, dy] of marks) {
+    const mx = x + dx * size * 0.55, my = y + dy * size * 0.55, arm = size * 0.45;
+    segs(env, [[x, y, x + dx * size, y + dy * size],
+      [mx - dy * arm, my - dx * arm, mx + dy * arm, my + dx * arm]], color, line, 0.85 * opacity);
+    if (big) arc(env, mx, my, 6 * u * progress, 0, Math.PI * 2, color, 0.85 * opacity, line);
+  }
 }

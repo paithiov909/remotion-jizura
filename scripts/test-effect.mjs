@@ -1,6 +1,6 @@
 // Opt-in Node equations/geometry/endpoint checks. Routine tests use a separate list.
 import {spawnSync} from 'node:child_process';
-const effects = ['center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','scatter','jitter','brackets','rings','reticle','radar','seigaiha','pushIn','handheld','sliceGlitch','spin','fadeStagger','waveIn','wave','orbitSmall','dangle','offsetLines','glyphWave','boxRule','blur'];
+const effects = ['center','pop','wipe','drift','breathe','kasumi','checkerStrip','mixed','slideLeft','shrink','scatter','jitter','brackets','rings','reticle','radar','seigaiha','pushIn','handheld','cropMarks','sliceGlitch','spin','fadeStagger','waveIn','wave','orbitSmall','dangle','offsetLines','glyphWave','boxRule','blur'];
 const args = process.argv.slice(2);
 const effectArg = args.find(a => a.startsWith('--effect='));
 const batchArg = args.find(a => a.startsWith('--batch='));
@@ -28,7 +28,7 @@ for (const id of selected) {
   run(['catalog-individual'],null,id);
   if (id === 'pushIn') run(['frame'],id,id);
   if (id === 'handheld') run(['camera'],id,id);
-  if (['rings','reticle','radar','seigaiha'].includes(id)) run(['circular-decor-individual'],id,id);
+  if (['rings','reticle','radar','seigaiha','cropMarks'].includes(id)) run(['circular-decor-individual'],id,id);
   if (!['offsetLines','glyphWave','boxRule','blur'].includes(id)) run(['shared-definitions'],null,id);
   if (['mixed', 'kasumi', 'brackets'].includes(id)) run(['pilot-definitions'],null,id);
   if (formula[id]) run([['mixed','slideLeft','shrink','scatter','jitter'].includes(id)?'batch-individual':'effects-individual'],formula[id],id);

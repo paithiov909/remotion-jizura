@@ -23,7 +23,7 @@ const effectPresets = {center: ['center'], pop: ['pop'], wipe: ['wipe'], drift: 
   kasumi: ['kasumi'], checkerStrip: ['checker'], mixed: ['mixed'], slideLeft: ['slideLeft'], shrink: ['shrink'], scatter: ['scatter'],
   wave: ['wave'], orbitSmall: ['orbitSmall'], dangle: ['dangle'],
   spin: ['spin'], fadeStagger: ['fadeStagger'], waveIn: ['waveIn'],
-  rings: ['rings'], reticle: ['reticle'], radar: ['radar'], handheld: ['handheld'], pushIn: ['pushIn'], seigaiha: ['seigaiha'],
+  rings: ['rings'], reticle: ['reticle'], radar: ['radar'], cropMarks: ['cropMarks'], handheld: ['handheld'], pushIn: ['pushIn'], seigaiha: ['seigaiha'],
   jitter: ['jitter'], brackets: ['brackets','brackets-pop'], offsetLines: ['custom'], glyphWave: ['custom'], boxRule: ['custom']};
 const effectsFor = spec => spec.kind === 'image'
   ? [...(spec.image.mode !== 'standard' ? ['sliceGlitch'] : []), ...(spec.image.mode !== 'glitch' ? ['blur'] : [])]

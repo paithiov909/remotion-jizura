@@ -1,7 +1,7 @@
 import React from 'react';
 import {CanvasImage, HtmlInCanvas, staticFile, useCurrentFrame} from 'remotion';
 import {blur} from '@remotion/effects/blur';
-import {JizuraScene, JizuraCut, center, pop, wipe, drift, breathe, kasumi, checkerStrip, sliceGlitch, mixed, slideLeft, shrink, scatter, jitter, brackets, rings, reticle, radar, seigaiha, pushIn, handheld,
+import {JizuraScene, JizuraCut, center, pop, wipe, drift, breathe, kasumi, checkerStrip, sliceGlitch, mixed, slideLeft, shrink, scatter, jitter, brackets, rings, reticle, radar, seigaiha, pushIn, handheld, cropMarks,
   spin, fadeStagger, waveIn, wave, orbitSmall, dangle, defineLayoutEffect, type JizuraCutProps, type JizuraSceneProps} from 'remotion-jizura';
 import {offsetLines, glyphWave, boxRule} from '../examples/custom/effects.tsx';
 import {imageSource} from '../examples/image-effects/ImageEffects.tsx';
@@ -47,6 +47,10 @@ export function portInputs(spec: PortCase, edit = false, fontSrc = '/NotoSansJP.
   if (p === 'jitter' || p === 'batch') cut.hold = jitter({seed: spec.seed, params: {amount: spec.jitterAmount ?? 1}});
   if (p === 'pushIn') cut.decor = [...(spec.background ? [seigaiha()] : []), pushIn({params: {zoom: 1.2}}), brackets()];
   if (p === 'handheld') cut.decor = [...(spec.background ? [seigaiha()] : []), handheld({seed: spec.seed, params: {amount: 2, speed: 1.5}}), brackets()];
+  if (p === 'cropMarks') {
+    cut.decor = [cropMarks({params: {big: spec.background !== null, accent: spec.background !== null}})];
+    if (spec.exit) cut.exit = shrink();
+  }
   if (p === 'seigaiha' && spec.enter) cut.enter = pop({seed: spec.seed});
   if (p === 'seigaiha' && spec.exit) cut.exit = shrink({seed: spec.seed});
   if (p === 'seigaiha') cut.decor = [seigaiha({params: {right: spec.decor?.right ?? true}})];

@@ -130,4 +130,11 @@ export const circularDefinitions = freeze<BuiltinDefinition[]>([
       speed: {type: 'number', min: 0.25, max: 3, unit: 'ratio', default: {kind: 'fixed', value: 1},
         usage: 'effective', description: 'Playback speed of the seeded camera movement.'},
     }},
+  {...circularDecor, id: 'cropMarks', name: 'Crop marks',
+    description: 'Draw double trim lines clockwise around the text, followed by registration crosses.',
+    constraints: ['The marks follow the text bounds and can overlap text near the frame edges.'],
+    parameters: {
+      big: {...cornerDecor.parameters.right, description: 'Add circles and show crosses on all four sides.'},
+      accent: {...cornerDecor.parameters.right, description: 'Use the accent color for registration marks when contrast allows.'},
+    }},
 ] satisfies BuiltinDefinition[]);
