@@ -1,7 +1,7 @@
 import type {
   CenterParams, DecorParams, EffectOptions, NoParams, CenterEffect, PopEffect,
   WaveParams, OrbitSmallParams, DangleParams, WaveEffect, OrbitSmallEffect, DangleEffect, SpinEffect, FadeStaggerEffect, WaveInEffect, WipeEffect, DriftEffect, BreatheEffect, KasumiEffect, CheckerStripEffect,
-  MixedParams, MixedEffect, SlideLeftEffect, ShrinkEffect, ScatterEffect, JitterParams, JitterEffect, RingsParams, RingsEffect, ReticleParams, ReticleEffect, RadarParams, RadarEffect, CropMarksParams, CropMarksEffect, HandheldParams, HandheldEffect, PushInParams, PushInEffect, SeigaihaParams, SeigaihaEffect, BracketsParams, BracketsEffect,
+  MixedParams, MixedEffect, SlideLeftEffect, ShrinkEffect, ScatterEffect, JitterParams, JitterEffect, RingsParams, RingsEffect, ReticleParams, ReticleEffect, RadarParams, RadarEffect, CropMarksParams, CropMarksEffect, HandheldParams, HandheldEffect, PushInParams, PushInEffect, StarfieldParams, StarfieldEffect, SeigaihaParams, SeigaihaEffect, BracketsParams, BracketsEffect,
 } from '../types.js';
 import {builtinDefinitions} from './builtin-definitions.js';
 import {resolveBuiltinParams, validateBuiltinParams, type BuiltinDefinition} from './definition.js';
@@ -21,7 +21,7 @@ export type ResolvedEffect = Readonly<{
 // Candidate order/weights remain the API v1 equal-probability selection.
 export const CANDIDATES = freeze({layout: ['center'], enter: ['pop', 'wipe'], exit: ['drift'], hold: ['breathe'], decor: ['kasumi', 'checkerStrip']});
 // Accepted IDs are separate from the unchanged automatic candidate list.
-export const SUPPORTED = freeze({layout: ['center', 'mixed'], enter: ['pop', 'wipe', 'slideLeft', 'spin', 'fadeStagger', 'waveIn'], exit: ['drift', 'shrink', 'scatter'], hold: ['breathe', 'jitter', 'wave', 'orbitSmall', 'dangle'], decor: ['kasumi', 'checkerStrip', 'brackets', 'rings', 'reticle', 'radar', 'seigaiha', 'pushIn', 'handheld', 'cropMarks']});
+export const SUPPORTED = freeze({layout: ['center', 'mixed'], enter: ['pop', 'wipe', 'slideLeft', 'spin', 'fadeStagger', 'waveIn'], exit: ['drift', 'shrink', 'scatter'], hold: ['breathe', 'jitter', 'wave', 'orbitSmall', 'dangle'], decor: ['kasumi', 'checkerStrip', 'brackets', 'rings', 'reticle', 'radar', 'starfield', 'seigaiha', 'pushIn', 'handheld', 'cropMarks']});
 function builtinDefinition(group: Group, id: string): BuiltinDefinition {
   const definition = builtinDefinitions.find(definition => definition.group === group && definition.id === id);
   if (!definition) throw new Error(`Missing built-in definition: ${group}/${id}`);
@@ -64,6 +64,7 @@ export function brackets(o?: EffectOptions<BracketsParams>): BracketsEffect {ret
 export function rings(o?: EffectOptions<RingsParams>): RingsEffect {return factory('decor', 'rings', o) as RingsEffect;}
 export function reticle(o?: EffectOptions<ReticleParams>): ReticleEffect {return factory('decor', 'reticle', o) as ReticleEffect;}
 export function radar(o?: EffectOptions<RadarParams>): RadarEffect {return factory('decor', 'radar', o) as RadarEffect;}
+export function starfield(o?: EffectOptions<StarfieldParams>): StarfieldEffect {return factory('decor', 'starfield', o) as StarfieldEffect;}
 export function seigaiha(o?: EffectOptions<SeigaihaParams>): SeigaihaEffect {return factory('decor', 'seigaiha', o) as SeigaihaEffect;}
 export function spin(o?: EffectOptions<NoParams>): SpinEffect {return factory('enter', 'spin', o) as SpinEffect;}
 export function fadeStagger(o?: EffectOptions<NoParams>): FadeStaggerEffect {return factory('enter', 'fadeStagger', o) as FadeStaggerEffect;}

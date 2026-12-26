@@ -86,7 +86,7 @@ export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeomet
   const env: DecorEnv = {ctx, W: canvas.width, H: canvas.height, sc: cut.style.palette, lt: work.state.evaluationSeconds!, ltb: work.state.evaluationSeconds!, pOut: work.state.pOut, pass: 'main'};
   const isCamera = (id: string) => id === 'pushIn' || id === 'handheld';
   const decor = (layer: 'back' | 'front') => {
-    for (const effect of cut.decor) if (effect.layer === layer && (effect.customKey !== undefined || (effect.id !== 'seigaiha' && !isCamera(effect.id)))) {
+    for (const effect of cut.decor) if (effect.layer === layer && (effect.customKey !== undefined || (effect.id !== 'starfield' && effect.id !== 'seigaiha' && !isCamera(effect.id)))) {
       const p = {...effect.params, seed: effect.seed} as DecorBag;
       ctx.save(); try {const custom = customRuntime(effect);
         if (custom?.draw) {
@@ -110,6 +110,7 @@ export function drawEffects(canvas: HTMLCanvasElement, plan: ScenePlan<CutGeomet
   for (const effect of cut.decor) {
     if (effect.customKey !== undefined) continue;
     const frame = {width: env.W, height: env.H, seconds: env.lt, seed: effect.seed, palette: env.sc};
+    if (effect.id === 'starfield') drawBackground(ctx, frame, {id: effect.id, speed: Number(effect.params.speed), shoot: Boolean(effect.params.shoot)});
     if (effect.id === 'seigaiha') drawBackground(ctx, frame, {id: effect.id, right: Boolean(effect.params.right)});
   }
   ctx.save();

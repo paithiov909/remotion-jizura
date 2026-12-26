@@ -91,3 +91,29 @@ test('seigaiha standalone overlays preserve state and follow the supplied clock'
   assert.deepEqual(first, sample(0));
   assert.throws(() => sample(NaN), RangeError);
 });
+
+test('starfield parallax, meteor window and seed are independent of seeking', async () => {
+  const {drawBackground, starfield} = await import('../dist/index.js');
+  const sky = (seconds, seed = 42, speed = 1, shoot = true) => {
+    const stars = [];
+    const ctx = {save() {}, restore() {}, translate() {}, rotate() {},
+      createLinearGradient() {return {addColorStop() {}};},
+      fillRect(...rect) {stars.push([...rect, this.globalAlpha]);}};
+    drawBackground(ctx, {width: 640, height: 360, seconds, seed, palette: {}}, {id: 'starfield', speed, shoot});
+    return stars;
+  };
+  const start = sky(0), mid = sky(0.65);
+  assert.equal(start.length, 154 + 18);
+  assert.equal(mid.length, start.length + 1);
+  assert.equal(sky(0.65, 42, 1, false).length, start.length);
+  assert.equal(sky(1.05).length, start.length);
+  assert.deepEqual(sky(0.325, 42, 2), mid);
+  assert.notDeepEqual(sky(0, 43), start);
+  assert.deepEqual(sky(0), start);
+  for (const [index, velocity] of [[0, 0.006], [90, 0.018], [136, 0.045]]) {
+    const dx = (mid[index][0] - start[index][0] + 704) % 704;
+    assert.ok(Math.abs(dx - 0.65 * velocity * 360 * 1.1) < 1e-9);
+  }
+  assert.throws(() => starfield({params: {speed: 4}}));
+  assert.throws(() => starfield({params: {shoot: 1}}));
+});

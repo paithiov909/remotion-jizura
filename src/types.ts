@@ -50,6 +50,8 @@ export type RadarParams = ReticleParams;
 export type CropMarksParams = {big: boolean; accent: boolean};
 export type HandheldParams = {amount: number; speed: number};
 export type PushInParams = {zoom: number};
+export type StarfieldParams = {speed: number; shoot: boolean};
+export type StarfieldEffect = EffectDeclaration<'decor', 'starfield', StarfieldParams>;
 export type SeigaihaParams = {right: boolean};
 export type BracketsParams = {pad: number; stroke: number; accent: boolean};
 export type MixedEffect = EffectDeclaration<'layout', 'mixed', MixedParams>;
@@ -85,7 +87,7 @@ export type LayoutInput = CustomEffect<"layout"> | "center" | "mixed" | CenterEf
 export type EnterInput = CustomEffect<"enter"> | "pop" | "wipe" | "slideLeft" | PopEffect | WipeEffect | SlideLeftEffect | "spin" | "fadeStagger" | "waveIn" | SpinEffect | FadeStaggerEffect | WaveInEffect | null;
 export type ExitInput = CustomEffect<"exit"> | "drift" | "shrink" | "scatter" | ScatterEffect | DriftEffect | ShrinkEffect | null;
 export type HoldInput = CustomEffect<"hold"> | "breathe" | "jitter" | BreatheEffect | JitterEffect | "wave" | "orbitSmall" | "dangle" | WaveEffect | OrbitSmallEffect | DangleEffect | null;
-export type DecorInput = CustomEffect<"decor"> | "kasumi" | "checkerStrip" | "brackets" | KasumiEffect | CheckerStripEffect | "rings" | RingsEffect | "reticle" | ReticleEffect | "radar" | RadarEffect | "cropMarks" | CropMarksEffect | "handheld" | HandheldEffect | "pushIn" | PushInEffect | "seigaiha" | SeigaihaEffect | BracketsEffect;
+export type DecorInput = CustomEffect<"decor"> | "kasumi" | "checkerStrip" | "brackets" | KasumiEffect | CheckerStripEffect | "rings" | RingsEffect | "reticle" | ReticleEffect | "radar" | RadarEffect | "cropMarks" | CropMarksEffect | "handheld" | HandheldEffect | "pushIn" | PushInEffect | "starfield" | StarfieldEffect | "seigaiha" | SeigaihaEffect | BracketsEffect;
 export type EffectOptions<P> = Readonly<{seed?: Seed; params?: Readonly<Partial<P>>}>;
 
 export type JizuraCutProps = Readonly<{

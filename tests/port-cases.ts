@@ -69,6 +69,8 @@ export const portCases: readonly PortCase[] = [
   c('handheld-short', 'handheld', 'Transparent portrait shake.', {text: '夜空', legacy: false, width: 360, height: 640, duration: 5, background: null, extraFrames: [1, 2, 4]}),
   c('pushIn', 'pushIn', 'Zoom brackets and text over screen-space waves.', {legacy: false, video: true, extraFrames: [1, 14, 29]}),
   c('pushIn-short', 'pushIn', 'Transparent portrait push.', {legacy: false, width: 360, height: 640, duration: 5, background: null, extraFrames: [1, 2, 4]}),
+  c('starfield', 'starfield', 'Parallax and meteor.', {legacy: false, video: true, extraFrames: [4, 12, 16, 21, 27]}),
+  c('starfield-short', 'starfield', 'Transparent sky without a meteor.', {legacy: false, width: 360, height: 640, duration: 9, background: null, extraFrames: [1, 3, 6, 8]}),
   c('seigaiha', 'seigaiha', 'Fixed wave field moving right.', {legacy: false, video: true, extraFrames: [4, 12, 21, 27]}),
   c('seigaiha-short', 'seigaiha', 'Transparent portrait moving left.', {legacy: false, decor: {right: false}, width: 360, height: 640, duration: 9, enter: 3, exit: 3, background: null, extraFrames: [1, 3, 6, 8]}),
   ...['rings', 'reticle', 'radar'].flatMap(id => [
