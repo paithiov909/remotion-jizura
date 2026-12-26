@@ -32,6 +32,7 @@ export const demos = [
   entry('decor', 'reticle', {right: true, low: false}),
   entry('decor', 'radar', {right: false, low: true}),
   entry('decor', 'seigaiha', {right: true}),
+  entry('decor', 'starfield', {speed: 1, shoot: true}, 16, '星を*たどる*'),
   entry('decor', 'pushIn', {zoom: 1.3}, 60, '近づく*景色*'),
   entry('decor', 'handheld', {amount: 2, speed: 1.5}, 40, '揺れる*街*'),
   entry('decor', 'cropMarks', {big: true, accent: true}, 18, '印刷*見本*'),

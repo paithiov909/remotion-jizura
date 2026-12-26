@@ -1430,5 +1430,33 @@
   "effects/decor/cropMarks/parameters/accent/description": {
     "text": "背景とのコントラストが十分な場合、位置合わせの印にアクセント色を使います。",
     "sourceHash": "05a02afe1f3f338e5a87e40d9adc96a9915a62fa187fb1a7509f4ec8d66024b3"
+  },
+  "effects/decor/starfield/name": {
+    "text": "星空",
+    "sourceHash": "2d804834845e083e20e98494103cd8435985560e16c15553d810f98b7911de1d"
+  },
+  "effects/decor/starfield/description": {
+    "text": "奥行きの違う3層の星がまたたきながら移動し、ときおり流れ星が横切ります。",
+    "sourceHash": "53d24d2b2417d985e8c81a8ba11a904859fb74966d59aed5cfe14500f49cc3a6"
+  },
+  "effects/decor/starfield/conditions/0": {
+    "text": "JizuraScene 内の Cut",
+    "sourceHash": "1af593f2e0224c6e3e2826d90301a383ccb94c92da11b54b50d1aaff542a6d1a"
+  },
+  "effects/decor/starfield/conditions/1": {
+    "text": "読み込み済みのフォントと Canvas 2D",
+    "sourceHash": "c24aff2de2ae2d5688a0c130186e0cac995688daa2ce7939ef38118f8fbbf543"
+  },
+  "effects/decor/starfield/constraints/0": {
+    "text": "星空はカメラの動きに影響されず、Cut ごとに最初から再生されます。",
+    "sourceHash": "c24213958e0f7c52823a3700b0c1cd3a45b742bbd5ad87e46a56fa69b511a64a"
+  },
+  "effects/decor/starfield/parameters/speed/description": {
+    "text": "星空全体の再生速度です。",
+    "sourceHash": "9292666b635a927ab528dba3966ffa88f9ef042d648305ac3496f878afe9c446"
+  },
+  "effects/decor/starfield/parameters/shoot/description": {
+    "text": "標準速度で3秒ごとに、画面上部に流れ星を描きます。",
+    "sourceHash": "3db26bebc27704221faf4ed653e751aed36a20717e3c45c5ec542e530ffd4701"
   }
 }
